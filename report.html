@@ -4,16 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>State of Agents 2026 — Full Report</title>
-    <meta name="description" content="The first annual report mapping AI agents on public blockchains. Covering $13.5B in agent token volume, x402 machine payments, framework consolidation, and the chains where agents live.">
-    
-    <meta property="og:title" content="State of Agents 2026 — Full Report">
-    <meta property="og:description" content="The first annual report mapping AI agents on public blockchains.">
-    <meta property="og:image" content="https://stateofagents.com/slides/agent_report_v3_01_cover.png">
-    
+    <meta name="description" content="The first annual report mapping AI agents on public blockchains.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -27,8 +21,9 @@
 
         body {
             font-family: 'Inter', -apple-system, sans-serif;
-            background: #0a0a0f;
-            color: #fff;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.7;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -39,81 +34,302 @@
             left: 0;
             right: 0;
             z-index: 100;
-            padding: 16px 24px;
-            background: rgba(10, 10, 15, 0.9);
+            padding: 16px 40px;
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(20px);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid #eee;
         }
 
         .nav-logo {
             font-weight: 700;
             font-size: 16px;
-            color: #fff;
+            color: #1a1a1a;
             text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 24px;
         }
 
         .nav-links a {
-            color: #888;
+            color: #666;
             text-decoration: none;
+            margin-left: 32px;
             font-size: 14px;
             transition: color 0.2s;
         }
 
         .nav-links a:hover {
-            color: #fff;
+            color: #1a1a1a;
         }
 
         .nav-cta {
-            background: #4A90D9;
+            background: #1a1a1a !important;
             color: #fff !important;
             padding: 8px 16px;
             border-radius: 6px;
-            font-weight: 500;
         }
 
-        .nav-cta:hover {
-            background: #5a9de6;
-        }
-
-        /* Slide Container */
-        .slides {
-            padding-top: 60px;
-        }
-
-        .slide {
-            width: 100%;
+        /* Hero */
+        .hero {
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 20px;
+            justify-content: center;
+            padding: 120px 40px;
+            background: linear-gradient(180deg, #0a0a0f 0%, #1a1a2e 100%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 10vw, 88px);
+            font-weight: 900;
+            letter-spacing: -3px;
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 48px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 60px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #4A90D9;
+        }
+
+        .hero-stat .label {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 8px;
+        }
+
+        /* Section */
+        .section {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-number {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #4A90D9;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #1a1a1a;
+        }
+
+        /* Slide Row */
+        .slide-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(40px);
             transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .slide.visible {
+        .slide-row.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .slide img {
-            max-width: 100%;
-            max-height: 90vh;
-            width: auto;
-            height: auto;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        .slide-row.reverse {
+            direction: rtl;
         }
 
-        /* Progress Bar */
+        .slide-row.reverse > * {
+            direction: ltr;
+        }
+
+        .slide-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .slide-text {
+            padding: 20px;
+        }
+
+        .slide-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #4A90D9;
+            background: rgba(74, 144, 217, 0.1);
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .slide-headline {
+            font-size: clamp(24px, 3vw, 36px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .slide-body {
+            font-size: 17px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .slide-body p {
+            margin-bottom: 16px;
+        }
+
+        .slide-body strong {
+            color: #1a1a1a;
+        }
+
+        .slide-source {
+            font-size: 13px;
+            color: #999;
+            margin-top: 24px;
+        }
+
+        /* Callout */
+        .callout {
+            background: #f5f5f5;
+            border-left: 4px solid #4A90D9;
+            padding: 20px 24px;
+            margin: 24px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout p {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        /* Divider */
+        .divider {
+            padding: 120px 40px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0f 100%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .divider .section-number {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .divider .section-title {
+            color: #fff;
+            font-size: clamp(40px, 7vw, 64px);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 40px;
+            background: #0a0a0f;
+            color: #fff;
+            text-align: center;
+        }
+
+        .footer h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 32px;
+        }
+
+        .footer .btn {
+            display: inline-block;
+            background: #4A90D9;
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            margin-top: 60px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .slide-row {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .slide-row.reverse {
+                direction: ltr;
+            }
+
+            .section {
+                padding: 60px 24px;
+            }
+
+            .nav {
+                padding: 16px 24px;
+            }
+
+            .hero {
+                padding: 100px 24px;
+            }
+
+            .hero-stats {
+                gap: 32px;
+            }
+
+            .hero-stat .number {
+                font-size: 36px;
+            }
+        }
+
+        /* Progress */
         .progress {
             position: fixed;
             top: 60px;
@@ -122,112 +338,6 @@
             background: #4A90D9;
             z-index: 99;
             transition: width 0.1s;
-        }
-
-        /* Slide Counter */
-        .counter {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: rgba(10, 10, 15, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            color: #888;
-            z-index: 100;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .counter strong {
-            color: #fff;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 80px 24px;
-            color: #666;
-            font-size: 14px;
-        }
-
-        .footer a {
-            color: #4A90D9;
-            text-decoration: none;
-        }
-
-        /* Download Button */
-        .download-section {
-            text-align: center;
-            padding: 60px 24px;
-            background: rgba(255,255,255,0.02);
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .download-section h2 {
-            font-size: 28px;
-            margin-bottom: 16px;
-        }
-
-        .download-section p {
-            color: #888;
-            margin-bottom: 24px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #4A90D9;
-            color: #fff;
-            padding: 14px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-
-        .btn:hover {
-            background: #5a9de6;
-            transform: translateY(-2px);
-        }
-
-        /* Keyboard hint */
-        .keyboard-hint {
-            position: fixed;
-            bottom: 24px;
-            left: 24px;
-            background: rgba(10, 10, 15, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 12px;
-            color: #666;
-            z-index: 100;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .keyboard-hint kbd {
-            background: rgba(255,255,255,0.1);
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin: 0 2px;
-        }
-
-        @media (max-width: 768px) {
-            .slide {
-                padding: 10px;
-            }
-
-            .slide img {
-                border-radius: 8px;
-            }
-
-            .keyboard-hint {
-                display: none;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
         }
     </style>
 </head>
@@ -242,109 +352,331 @@
 
     <div class="progress" id="progress"></div>
 
-    <div class="slides" id="slides">
-        <!-- Slides loaded in order -->
-        <div class="slide"><img src="slides/agent_report_v3_01_cover.png" alt="Cover" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_02_section_01.png" alt="Section 1" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_03_volume.png" alt="Trading Volume" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_04_wallets.png" alt="Wallet Adoption" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v3_05_cycle.png" alt="Market Cycle" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_06_section_02.png" alt="Section 2" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v3_07_graduation.png" alt="Graduation Rate" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_08_concentration.png" alt="Market Concentration" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_09_section_03.png" alt="Section 3" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_10_payments.png" alt="Machine Payments" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_11_usdc.png" alt="USDC Dominance" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v3_12_integrations.png" alt="Integrations" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_13_section_04.png" alt="Section 4" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v3_14_frameworks.png" alt="Frameworks" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_15_section_05.png" alt="Section 5" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_16_chains.png" alt="Chain Distribution" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_17_section_06.png" alt="Section 6" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v3_18_measurement.png" alt="Measurement" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v3_new_coinbase_stack.png" alt="Coinbase Stack" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v3_new_two_chain.png" alt="Two Chain Race" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_19_section_07.png" alt="Section 7" loading="lazy"></div>
-        <div class="slide"><img src="slides/agent_report_v2_20_predictions.png" alt="Predictions" loading="lazy"></div>
+    <!-- HERO -->
+    <header class="hero">
+        <div>
+            <h1>STATE OF AGENTS</h1>
+            <p class="hero-subtitle">The First Annual Report on the Onchain Agent Economy</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="number">$1.54M</div>
+                    <div class="label">Machine Payments</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">182K</div>
+                    <div class="label">Transactions</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">15,965</div>
+                    <div class="label">Verified Agents</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">4</div>
+                    <div class="label">Active Frameworks</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: SPECULATION VS INFRASTRUCTURE -->
+    <div class="divider">
+        <p class="section-number">Section 01</p>
+        <h2 class="section-title">Two Economies</h2>
     </div>
 
-    <section class="download-section" id="download">
-        <h2>Download the Full Report</h2>
-        <p>Get the complete State of Agents 2026 report as a PDF.</p>
-        <a href="#" class="btn">Download PDF (Coming Soon)</a>
+    <section class="section">
+        <div class="slide-row visible">
+            <div class="slide-image">
+                <img src="slides/agent_report_v2_03_volume.png" alt="Trading Volume">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Speculative Economy</span>
+                <h3 class="slide-headline">$13.5B in agent token trading — but it's mostly speculation</h3>
+                <div class="slide-body">
+                    <p>Virtuals Protocol launched in late 2024 as the first AI agent token launchpad. Anyone can create an agent, tokenize it, and launch through a bonding curve.</p>
+                    <p>The result: <strong>15,652 agent tokens launched</strong> and $13.5B in trading volume.</p>
+                    <div class="callout">
+                        <p>But these are essentially meme coins with agent branding. The trading volume reflects speculation, not agent utility.</p>
+                    </div>
+                </div>
+                <p class="slide-source">Source: Dune Analytics (@virtual_protocol)</p>
+            </div>
+        </div>
+
+        <div class="slide-row reverse">
+            <div class="slide-image">
+                <img src="slides/agent_report_v2_10_payments.png" alt="Machine Payments">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Infrastructure Economy</span>
+                <h3 class="slide-headline">$1.54M in actual machine-to-machine payments</h3>
+                <div class="slide-body">
+                    <p>x402 extends HTTP's dormant "Payment Required" status code into working infrastructure. When an agent requests a resource, the server returns payment requirements. The agent pays automatically.</p>
+                    <p><strong>182,073 transactions. $7 average. 98.6% in USDC.</strong></p>
+                    <p>These aren't trades — they're payments for services. The first real evidence of what a machine economy looks like onchain.</p>
+                </div>
+                <p class="slide-source">Source: Dune Analytics (Query #6685854) — independently verified</p>
+            </div>
+        </div>
     </section>
 
-    <footer class="footer">
-        <p>State of Agents 2026 · <a href="/">stateofagents.com</a></p>
-        <p style="margin-top: 8px;">Published March 2026</p>
+    <!-- SECTION 2: SPECULATION DEEP DIVE -->
+    <div class="divider">
+        <p class="section-number">Section 02</p>
+        <h2 class="section-title">The Speculative Cycle</h2>
+    </div>
+
+    <section class="section">
+        <div class="slide-row">
+            <div class="slide-image">
+                <img src="slides/agent_report_v3_05_cycle.png" alt="Market Cycle">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Market Cycles</span>
+                <h3 class="slide-headline">The agent token market ran a full cycle in 12 months</h3>
+                <div class="slide-body">
+                    <p>$VIRTUAL launched near zero, peaked at $5.07 in January 2025, and stabilized at $0.54 by February 2026.</p>
+                    <p>The entire price discovery cycle — launch, peak, correction, baseline — completed in under a year. <strong>Faster than ICOs (18 months). Comparable to NFTs.</strong></p>
+                    <p>The speculation played out. A real baseline market remains.</p>
+                </div>
+                <p class="slide-source">Source: CoinGecko, Dune Analytics</p>
+            </div>
+        </div>
+
+        <div class="slide-row reverse">
+            <div class="slide-image">
+                <img src="slides/agent_report_v3_07_graduation.png" alt="Graduation Rate">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Experimentation</span>
+                <h3 class="slide-headline">15,652 launched. 399 graduated.</h3>
+                <div class="slide-body">
+                    <p>Virtuals made launching an agent as easy as a tweet. Most launches were experiments, tests, or MVPs.</p>
+                    <p>The <strong>2.3% graduation rate</strong> matches Y Combinator's acceptance rate (~1.5–2%) and App Store breakout rates.</p>
+                    <div class="callout">
+                        <p>Average graduation time: <strong>4.62 days</strong>. If you didn't make it in a week, you weren't going to.</p>
+                    </div>
+                    <p>Permissionless platforms have low barriers and fast filters.</p>
+                </div>
+                <p class="slide-source">Source: Dune Analytics (@virtual_protocol)</p>
+            </div>
+        </div>
+
+        <div class="slide-row">
+            <div class="slide-image">
+                <img src="slides/agent_report_v2_08_concentration.png" alt="Concentration">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Market Structure</span>
+                <h3 class="slide-headline">Five agents captured 50%+ of value</h3>
+                <div class="slide-body">
+                    <p>The top 5 agents account for over half of total agent market cap. The remaining 15,000+ tokens hold near-zero value.</p>
+                    <p>This concentration mirrors every platform economy: <strong>a few winners, a massive experimentation layer.</strong></p>
+                </div>
+                <p class="slide-source">Source: Dune Analytics, CoinGecko</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: INFRASTRUCTURE -->
+    <div class="divider">
+        <p class="section-number">Section 03</p>
+        <h2 class="section-title">Machines Paying Machines</h2>
+    </div>
+
+    <section class="section">
+        <div class="slide-row">
+            <div class="slide-image">
+                <img src="slides/agent_report_v2_11_usdc.png" alt="USDC Dominance">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Currency</span>
+                <h3 class="slide-headline">When machines pay machines, they use dollars</h3>
+                <div class="slide-body">
+                    <p><strong>98.6% of agent payments are in USDC.</strong></p>
+                    <p>x402 supports multiple tokens across 9+ chains. But agents overwhelmingly choose USDC.</p>
+                    <div class="callout">
+                        <p>The speculative economy runs on volatile tokens. The infrastructure economy runs on stablecoins. When machines make economic decisions, they choose stability.</p>
+                    </div>
+                </div>
+                <p class="slide-source">Source: Dune Analytics (Query #6681278)</p>
+            </div>
+        </div>
+
+        <div class="slide-row reverse">
+            <div class="slide-image">
+                <img src="slides/agent_report_v3_12_integrations.png" alt="Integrations">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Ecosystem</span>
+                <h3 class="slide-headline">22 projects integrated machine payments in four months</h3>
+                <div class="slide-body">
+                    <p><strong>Tier 1 Infrastructure:</strong> Coinbase, thirdweb, PayAI, Open X402</p>
+                    <p><strong>Agent Platforms:</strong> Virtuals Protocol, DayDreams, AurraCloud, Heurist</p>
+                    <p>Top two facilitators (Dexter ~65%, PayAI ~25%) account for ~90% of activity. The rails are being built. Agent adoption needs to catch up.</p>
+                </div>
+                <p class="slide-source">Source: x402 ecosystem data</p>
+            </div>
+        </div>
+
+        <div class="slide-row">
+            <div class="slide-image">
+                <img src="slides/agent_report_v2_16_chains.png" alt="Chains">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Infrastructure</span>
+                <h3 class="slide-headline">82% of payments happen on L2s</h3>
+                <div class="slide-body">
+                    <p>When your average transaction is $7, you can't afford $2+ gas.</p>
+                    <p><strong>Agents are rational economic actors — they optimize for cost.</strong></p>
+                    <p>Base: 82.1% of payments. Solana: 17.9%. The agent economy runs where transactions are nearly free.</p>
+                </div>
+                <p class="slide-source">Source: Dune Analytics (Query #6681278)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: STACK -->
+    <div class="divider">
+        <p class="section-number">Section 04</p>
+        <h2 class="section-title">The Infrastructure Stack</h2>
+    </div>
+
+    <section class="section">
+        <div class="slide-row">
+            <div class="slide-image">
+                <img src="slides/agent_report_v3_14_frameworks.png" alt="Frameworks">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Developer Tools</span>
+                <h3 class="slide-headline">Four frameworks have emerged as the infrastructure layer</h3>
+                <div class="slide-body">
+                    <p><strong>ElizaOS</strong> — 17,513 stars, dominant developer mindshare</p>
+                    <p><strong>Coinbase AgentKit</strong> — integrated commercial stack</p>
+                    <p><strong>Solana Agent Kit</strong> — Solana ecosystem anchor</p>
+                    <p><strong>Olas</strong> — 313 verified onchain agents, deepest engineering (13,590 commits)</p>
+                    <p>GOAT SDK and ZerePy have gone quiet. The stack is consolidating — a sign of maturation.</p>
+                </div>
+                <p class="slide-source">Source: GitHub API, February 2026</p>
+            </div>
+        </div>
+
+        <div class="slide-row reverse">
+            <div class="slide-image">
+                <img src="slides/agent_report_v3_new_coinbase_stack.png" alt="Coinbase Stack">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Vertical Integration</span>
+                <h3 class="slide-headline">Coinbase is building the full agent stack</h3>
+                <div class="slide-body">
+                    <p><strong>Build</strong> → AgentKit</p>
+                    <p><strong>Launch</strong> → Virtuals (on Base)</p>
+                    <p><strong>Pay</strong> → x402</p>
+                    <p><strong>Settle</strong> → Base</p>
+                    <p><strong>Identity</strong> → Smart Wallets</p>
+                    <p>The most complete agent infrastructure stack belongs to one company.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-row">
+            <div class="slide-image">
+                <img src="slides/agent_report_v3_new_two_chain.png" alt="Two Chain Race">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Competition</span>
+                <h3 class="slide-headline">A two-chain race is emerging</h3>
+                <div class="slide-body">
+                    <p><strong>Base:</strong> 82% of x402 payments, Virtuals launchpad, AgentKit</p>
+                    <p><strong>Solana:</strong> 18% of x402 payments, Agents AI launchpad, Solana Agent Kit</p>
+                    <p>Two ecosystems. Two approaches. The agent infrastructure is consolidating around these chains.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: MEASUREMENT -->
+    <div class="divider">
+        <p class="section-number">Section 05</p>
+        <h2 class="section-title">Measuring the Agent Economy</h2>
+    </div>
+
+    <section class="section">
+        <div class="slide-row">
+            <div class="slide-image">
+                <img src="slides/agent_report_v3_18_measurement.png" alt="Measurement">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Measurement Gap</span>
+                <h3 class="slide-headline">15,965 verified agents — with thousands more undetected</h3>
+                <div class="slide-body">
+                    <p><strong>What we can count:</strong> Virtuals (15,652) + Olas (313) = 15,965 verified agents</p>
+                    <p><strong>What we can't count:</strong> ElizaOS agents, AgentKit agents, independent agents</p>
+                    <div class="callout">
+                        <p>The most popular framework (ElizaOS) and commercial stack (AgentKit) produce agents that are <strong>invisible onchain</strong>. That's the measurement gap.</p>
+                    </div>
+                    <p>Behavioral signals — sub-dollar transactions, machine timing patterns — point to far more agents than registries capture.</p>
+                </div>
+                <p class="slide-source">Source: stateofagents.com methodology</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: OUTLOOK -->
+    <div class="divider">
+        <p class="section-number">Section 06</p>
+        <h2 class="section-title">Outlook</h2>
+    </div>
+
+    <section class="section">
+        <div class="slide-row">
+            <div class="slide-image">
+                <img src="slides/agent_report_v2_20_predictions.png" alt="Predictions">
+            </div>
+            <div class="slide-text">
+                <span class="slide-label">Predictions</span>
+                <h3 class="slide-headline">5 predictions for the agent economy</h3>
+                <div class="slide-body">
+                    <p><strong>1.</strong> Speculative market won't return to Jan 2025 levels. Future tokens will need utility.</p>
+                    <p><strong>2.</strong> Machine payments grow 10x+, driven by AI agent proliferation.</p>
+                    <p><strong>3.</strong> Frameworks consolidate to 2–3 actively maintained.</p>
+                    <p><strong>4.</strong> Major non-crypto AI company deploys agents onchain.</p>
+                    <p><strong>5.</strong> Base maintains chain lead, Solana competes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="download">
+        <h2>Download the Report</h2>
+        <p>Get the complete State of Agents 2026 as a PDF</p>
+        <a href="#" class="btn">Download PDF (Coming Soon)</a>
+        <div class="footer-links">
+            <p>State of Agents 2026 · <a href="/">stateofagents.com</a> · Published March 2026</p>
+        </div>
     </footer>
 
-    <div class="counter">
-        <strong id="current">1</strong> / <span id="total">22</span>
-    </div>
-
-    <div class="keyboard-hint">
-        <kbd>↓</kbd> <kbd>↑</kbd> or scroll to navigate
-    </div>
-
     <script>
-        const slides = document.querySelectorAll('.slide');
-        const progress = document.getElementById('progress');
-        const currentEl = document.getElementById('current');
-        const totalEl = document.getElementById('total');
+        // Scroll animations
+        const rows = document.querySelectorAll('.slide-row');
         
-        totalEl.textContent = slides.length;
-
-        // Intersection Observer for fade-in
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
                 }
             });
-        }, {
-            threshold: 0.2,
-            rootMargin: '-50px'
-        });
+        }, { threshold: 0.15 });
 
-        slides.forEach(slide => observer.observe(slide));
+        rows.forEach(row => observer.observe(row));
 
-        // Update progress and counter on scroll
+        // Progress bar
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const scrollPercent = (scrollTop / docHeight) * 100;
-            
-            progress.style.width = scrollPercent + '%';
-
-            // Find current slide
-            let current = 1;
-            slides.forEach((slide, index) => {
-                const rect = slide.getBoundingClientRect();
-                if (rect.top < window.innerHeight / 2) {
-                    current = index + 1;
-                }
-            });
-            currentEl.textContent = current;
-        });
-
-        // Keyboard navigation
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown' || e.key === ' ') {
-                e.preventDefault();
-                window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                window.scrollBy({ top: -window.innerHeight * 0.8, behavior: 'smooth' });
-            }
-        });
-
-        // Initial visibility check
-        slides.forEach(slide => {
-            const rect = slide.getBoundingClientRect();
-            if (rect.top < window.innerHeight) {
-                slide.classList.add('visible');
-            }
+            document.getElementById('progress').style.width = scrollPercent + '%';
         });
     </script>
 </body>
