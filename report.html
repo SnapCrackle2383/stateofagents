@@ -4,24 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>State of Agents 2026 — Full Report</title>
-    <meta name="description" content="The first annual report mapping AI agents on public blockchains.">
+    <meta name="description" content="The first annual report mapping AI agents on public blockchains. Covering $13.5B in agent token volume, x402 machine payments, framework consolidation, and the chains where agents live.">
+    
+    <meta property="og:title" content="State of Agents 2026 — Full Report">
+    <meta property="og:description" content="The first annual report mapping AI agents on public blockchains.">
+    <meta property="og:image" content="https://stateofagents.com/slides/agent_report_v3_01_cover.png">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        :root {
-            --bg-dark: #0a0a0f;
-            --bg-section: #12121a;
-            --text-white: #ffffff;
-            --text-muted: #8b8b9e;
-            --blue: #4A90D9;
-            --orange: #F97316;
-            --purple: #8B5CF6;
-            --green: #10B981;
-            --pink: #EC4899;
-            --cyan: #06B6D4;
-        }
-
         * {
             margin: 0;
             padding: 0;
@@ -34,598 +27,207 @@
 
         body {
             font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-white);
-            line-height: 1.6;
+            background: #0a0a0f;
+            color: #fff;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Slide Base */
-        .slide {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .slide-content {
-            max-width: 1200px;
-            width: 100%;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .slide.visible .slide-content {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Labels */
-        .label {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            padding: 8px 16px;
-            border-radius: 4px;
-            margin-bottom: 32px;
-        }
-
-        .label-blue { background: rgba(74, 144, 217, 0.2); color: var(--blue); }
-        .label-orange { background: rgba(249, 115, 22, 0.2); color: var(--orange); }
-        .label-purple { background: rgba(139, 92, 246, 0.2); color: var(--purple); }
-        .label-green { background: rgba(16, 185, 129, 0.2); color: var(--green); }
-        .label-pink { background: rgba(236, 72, 153, 0.2); color: var(--pink); }
-        .label-cyan { background: rgba(6, 182, 212, 0.2); color: var(--cyan); }
-
-        /* Headlines */
-        h1 {
-            font-size: clamp(48px, 10vw, 96px);
-            font-weight: 900;
-            letter-spacing: -3px;
-            line-height: 1;
-            margin-bottom: 24px;
-        }
-
-        h2 {
-            font-size: clamp(32px, 5vw, 56px);
-            font-weight: 800;
-            letter-spacing: -2px;
-            line-height: 1.1;
-            margin-bottom: 32px;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .subtitle {
-            font-size: clamp(18px, 3vw, 24px);
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Hero Numbers */
-        .hero-number {
-            font-size: clamp(80px, 20vw, 180px);
-            font-weight: 900;
-            letter-spacing: -6px;
-            line-height: 0.9;
-            margin-bottom: 24px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .hero-number.blue { color: var(--blue); }
-        .hero-number.orange { color: var(--orange); }
-        .hero-number.purple { color: var(--purple); }
-        .hero-number.green { color: var(--green); }
-        .hero-number.pink { color: var(--pink); }
-        .hero-number.cyan { color: var(--cyan); }
-        .hero-number.white { color: var(--text-white); }
-
-        .stat-label {
-            font-size: 18px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-        }
-
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-top: 60px;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-item .number {
-            font-size: clamp(36px, 6vw, 56px);
-            font-weight: 800;
-            letter-spacing: -2px;
-        }
-
-        .stat-item .label {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-top: 8px;
-            padding: 0;
-            background: none;
-        }
-
-        /* Section Dividers */
-        .section-divider {
-            background: linear-gradient(135deg, var(--bg-section) 0%, var(--bg-dark) 100%);
-        }
-
-        .section-number {
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            margin-bottom: 16px;
-            opacity: 0.6;
-        }
-
-        .section-title {
-            font-size: clamp(40px, 8vw, 80px);
-            font-weight: 900;
-            letter-spacing: -3px;
-            line-height: 1;
-        }
-
-        /* Insight Text */
-        .insight {
-            font-size: clamp(20px, 3vw, 28px);
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.5;
-        }
-
-        /* Charts */
-        .chart-container {
-            margin: 48px 0;
-            padding: 40px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 24px;
-            border: 1px solid rgba(255,255,255,0.06);
-        }
-
-        /* Bar Chart */
-        .bar-chart {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .bar-item {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .bar-label {
-            width: 120px;
-            text-align: right;
-            font-weight: 600;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-
-        .bar-track {
-            flex: 1;
-            height: 48px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 8px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .bar-fill {
-            height: 100%;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 16px;
-            font-weight: 700;
-            font-size: 16px;
-            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .bar-fill.blue { background: linear-gradient(90deg, var(--blue) 0%, #6ba3e0 100%); }
-        .bar-fill.orange { background: linear-gradient(90deg, var(--orange) 0%, #fb923c 100%); }
-        .bar-fill.purple { background: linear-gradient(90deg, var(--purple) 0%, #a78bfa 100%); }
-        .bar-fill.green { background: linear-gradient(90deg, var(--green) 0%, #34d399 100%); }
-
-        /* Funnel */
-        .funnel {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0;
-        }
-
-        .funnel-top {
-            width: 400px;
-            height: 120px;
-            background: var(--blue);
-            border-radius: 12px 12px 0 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-        }
-
-        .funnel-middle {
-            width: 0;
-            height: 0;
-            border-left: 200px solid transparent;
-            border-right: 200px solid transparent;
-            border-top: 100px solid var(--blue);
-        }
-
-        .funnel-bottom {
-            width: 80px;
-            height: 80px;
-            background: var(--green);
-            border-radius: 0 0 12px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            margin-top: -1px;
-        }
-
-        .funnel-number {
-            font-size: 32px;
-            font-weight: 800;
-        }
-
-        .funnel-label {
-            font-size: 12px;
-            opacity: 0.8;
-        }
-
-        /* Donut Chart */
-        .donut-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 60px;
-            flex-wrap: wrap;
-        }
-
-        .donut {
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            background: conic-gradient(var(--blue) 0deg 355deg, var(--text-muted) 355deg 360deg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .donut-inner {
-            width: 150px;
-            height: 150px;
-            background: var(--bg-dark);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-        }
-
-        .donut-number {
-            font-size: 36px;
-            font-weight: 800;
-        }
-
-        .donut-label {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        /* Tier Grid */
-        .tier-grid {
-            text-align: left;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .tier {
-            margin-bottom: 40px;
-        }
-
-        .tier-label {
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-
-        .tier-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .tier-item {
-            padding: 12px 20px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 8px;
-            font-weight: 500;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .tier-item.highlight {
-            background: rgba(74, 144, 217, 0.2);
-            border-color: var(--blue);
-            color: var(--blue);
-        }
-
-        /* Stack Diagram */
-        .stack {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .stack-layer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 32px;
-            background: rgba(74, 144, 217, 0.1);
-            border: 1px solid rgba(74, 144, 217, 0.3);
-            border-radius: 12px;
-        }
-
-        .stack-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .stack-value {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--blue);
-        }
-
-        /* Two Column Compare */
-        .compare {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            max-width: 800px;
-            margin: 40px auto;
-        }
-
-        .compare-col {
-            padding: 40px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .compare-header {
-            font-size: 32px;
-            font-weight: 800;
-            margin-bottom: 24px;
-        }
-
-        .compare-stat {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .compare-stat:last-child {
-            border-bottom: none;
-        }
-
-        /* Callout Box */
-        .callout {
-            display: inline-block;
-            padding: 16px 24px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 12px;
-            border-left: 4px solid var(--blue);
-            margin: 24px 0;
-            text-align: left;
-        }
-
-        /* Framework Status */
-        .framework-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .framework-item {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 20px 24px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 12px;
-        }
-
-        .framework-status {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .framework-status.active { background: var(--green); }
-        .framework-status.stalled { background: var(--orange); }
-        .framework-status.inactive { background: #ef4444; }
-
-        .framework-name {
-            font-weight: 700;
-            font-size: 18px;
-            flex: 1;
-        }
-
-        .framework-stars {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        /* Predictions */
-        .predictions {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: left;
-        }
-
-        .prediction {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-        }
-
-        .prediction-number {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 20px;
-            flex-shrink: 0;
-        }
-
-        .prediction-text {
-            font-size: 20px;
-            line-height: 1.4;
-            padding-top: 8px;
-        }
-
-        /* Cover Specific */
-        .cover {
-            background: linear-gradient(180deg, #0f0f1a 0%, var(--bg-dark) 100%);
-        }
-
-        .cover::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            height: 60%;
-            background: radial-gradient(ellipse at 50% 0%, rgba(74, 144, 217, 0.15) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        /* Footer */
-        .footer-links {
-            margin-top: 48px;
-            font-size: 18px;
-            color: var(--text-muted);
-        }
-
-        .footer-links a {
-            color: var(--blue);
-            text-decoration: none;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .slide {
-                padding: 60px 24px;
-            }
-
-            .compare {
-                grid-template-columns: 1fr;
-            }
-
-            .bar-label {
-                width: 80px;
-                font-size: 12px;
-            }
-
-            .funnel-top {
-                width: 280px;
-            }
-
-            .funnel-middle {
-                border-left-width: 140px;
-                border-right-width: 140px;
-                border-top-width: 70px;
-            }
-
-            .tier-items {
-                flex-direction: column;
-            }
-
-            .donut-container {
-                flex-direction: column;
-            }
-        }
-
-        /* Nav */
+        /* Navigation */
         .nav {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 100;
-            padding: 20px 40px;
-            background: rgba(10, 10, 15, 0.8);
+            padding: 16px 24px;
+            background: rgba(10, 10, 15, 0.9);
             backdrop-filter: blur(20px);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
         .nav-logo {
             font-weight: 700;
             font-size: 16px;
-            color: var(--text-white);
+            color: #fff;
             text-decoration: none;
         }
 
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
         .nav-links a {
-            color: var(--text-muted);
+            color: #888;
             text-decoration: none;
-            margin-left: 32px;
             font-size: 14px;
             transition: color 0.2s;
         }
 
         .nav-links a:hover {
-            color: var(--text-white);
+            color: #fff;
+        }
+
+        .nav-cta {
+            background: #4A90D9;
+            color: #fff !important;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .nav-cta:hover {
+            background: #5a9de6;
+        }
+
+        /* Slide Container */
+        .slides {
+            padding-top: 60px;
+        }
+
+        .slide {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        /* Progress Bar */
+        .progress {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            height: 3px;
+            background: #4A90D9;
+            z-index: 99;
+            transition: width 0.1s;
+        }
+
+        /* Slide Counter */
+        .counter {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #888;
+            z-index: 100;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .counter strong {
+            color: #fff;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 80px 24px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #4A90D9;
+            text-decoration: none;
+        }
+
+        /* Download Button */
+        .download-section {
+            text-align: center;
+            padding: 60px 24px;
+            background: rgba(255,255,255,0.02);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .download-section h2 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .download-section p {
+            color: #888;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #4A90D9;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #5a9de6;
+            transform: translateY(-2px);
+        }
+
+        /* Keyboard hint */
+        .keyboard-hint {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #666;
+            z-index: 100;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .keyboard-hint kbd {
+            background: rgba(255,255,255,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin: 0 2px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 10px;
+            }
+
+            .slide img {
+                border-radius: 8px;
+            }
+
+            .keyboard-hint {
+                display: none;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
         }
     </style>
 </head>
@@ -633,550 +235,67 @@
     <nav class="nav">
         <a href="/" class="nav-logo">State of Agents</a>
         <div class="nav-links">
-            <a href="#methodology">Methodology</a>
-            <a href="/">Subscribe</a>
+            <a href="/">Home</a>
+            <a href="#download" class="nav-cta">Download PDF</a>
         </div>
     </nav>
 
-    <!-- SLIDE 01: COVER -->
-    <section class="slide cover visible">
-        <div class="slide-content">
-            <h1>STATE OF<br>AGENTS</h1>
-            <p class="subtitle">The First Annual Report on the Onchain Agent Economy</p>
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="number" style="color: var(--blue)">$13.5B</div>
-                    <div class="label">Trading Volume</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" style="color: var(--purple)">15,652</div>
-                    <div class="label">Agents Launched</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" style="color: var(--green)">$1.54M</div>
-                    <div class="label">Machine Payments</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" style="color: var(--orange)">$68.9M</div>
-                    <div class="label">Revenue Generated</div>
-                </div>
-            </div>
-            <p class="footer-links">stateofagents.com · March 2026</p>
-        </div>
+    <div class="progress" id="progress"></div>
+
+    <div class="slides" id="slides">
+        <!-- Slides loaded in order -->
+        <div class="slide"><img src="slides/agent_report_v3_01_cover.png" alt="Cover" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_02_section_01.png" alt="Section 1" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_03_volume.png" alt="Trading Volume" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_04_wallets.png" alt="Wallet Adoption" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v3_05_cycle.png" alt="Market Cycle" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_06_section_02.png" alt="Section 2" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v3_07_graduation.png" alt="Graduation Rate" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_08_concentration.png" alt="Market Concentration" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_09_section_03.png" alt="Section 3" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_10_payments.png" alt="Machine Payments" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_11_usdc.png" alt="USDC Dominance" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v3_12_integrations.png" alt="Integrations" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_13_section_04.png" alt="Section 4" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v3_14_frameworks.png" alt="Frameworks" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_15_section_05.png" alt="Section 5" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_16_chains.png" alt="Chain Distribution" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_17_section_06.png" alt="Section 6" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v3_18_measurement.png" alt="Measurement" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v3_new_coinbase_stack.png" alt="Coinbase Stack" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v3_new_two_chain.png" alt="Two Chain Race" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_19_section_07.png" alt="Section 7" loading="lazy"></div>
+        <div class="slide"><img src="slides/agent_report_v2_20_predictions.png" alt="Predictions" loading="lazy"></div>
+    </div>
+
+    <section class="download-section" id="download">
+        <h2>Download the Full Report</h2>
+        <p>Get the complete State of Agents 2026 report as a PDF.</p>
+        <a href="#" class="btn">Download PDF (Coming Soon)</a>
     </section>
 
-    <!-- SLIDE 02: SECTION 01 -->
-    <section class="slide section-divider" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, var(--bg-dark) 100%);">
-        <div class="slide-content">
-            <p class="section-number">Section 01</p>
-            <h2 class="section-title" style="color: var(--orange)">THE AGENT<br>ECONOMY IS HERE</h2>
-        </div>
-    </section>
+    <footer class="footer">
+        <p>State of Agents 2026 · <a href="/">stateofagents.com</a></p>
+        <p style="margin-top: 8px;">Published March 2026</p>
+    </footer>
 
-    <!-- SLIDE 03: TRADING VOLUME -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-blue">Market Size</span>
-            <div class="hero-number blue">$13.5B</div>
-            <p class="insight">in onchain trading volume in the first year — Virtuals Protocol alone</p>
-            <div class="stats-grid" style="margin-top: 80px;">
-                <div class="stat-item">
-                    <div class="number" style="color: var(--text-white)">15,652</div>
-                    <div class="label">Tokens Launched</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" style="color: var(--text-white)">$68.9M</div>
-                    <div class="label">Trading Revenue</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" style="color: var(--text-white)">60K</div>
-                    <div class="label">Peak Daily Wallets</div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="counter">
+        <strong id="current">1</strong> / <span id="total">22</span>
+    </div>
 
-    <!-- SLIDE 04: WALLETS -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-green">Adoption</span>
-            <div class="hero-number green">120K+</div>
-            <p class="insight">wallets hold AI agent tokens</p>
-            <div class="callout" style="border-color: var(--green); margin-top: 48px;">
-                <strong>Base & Ethereum:</strong> 118,452 wallets<br>
-                <strong>Solana:</strong> 2,719 wallets
-            </div>
-            <p style="color: var(--text-muted); margin-top: 24px;">Activity settled, not collapsed. A real baseline market exists.</p>
-        </div>
-    </section>
-
-    <!-- SLIDE 05: MARKET CYCLE -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-purple">Market Cycles</span>
-            <h2>The agent token market completed a full cycle in 12 months — and found its floor</h2>
-            <div class="compare">
-                <div class="compare-col" style="text-align: center;">
-                    <div style="font-size: 64px; font-weight: 800; color: var(--green);">$5.07</div>
-                    <div style="color: var(--text-muted);">Peak · Jan 2025</div>
-                </div>
-                <div class="compare-col" style="text-align: center;">
-                    <div style="font-size: 64px; font-weight: 800; color: var(--purple);">$0.54</div>
-                    <div style="color: var(--text-muted);">Current · Feb 2026</div>
-                </div>
-            </div>
-            <p style="color: var(--text-muted); margin-top: 32px;">Faster than ICOs (18 months). Comparable to NFTs. The speculation played out. A real market remains.</p>
-        </div>
-    </section>
-
-    <!-- SLIDE 06: SECTION 02 -->
-    <section class="slide section-divider" style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, var(--bg-dark) 100%);">
-        <div class="slide-content">
-            <p class="section-number">Section 02</p>
-            <h2 class="section-title" style="color: var(--pink)">PERMISSIONLESS<br>EXPERIMENTATION</h2>
-        </div>
-    </section>
-
-    <!-- SLIDE 07: GRADUATION -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-blue">Graduation Rate</span>
-            <h2>15,652 agent tokens launched.<br>399 found enough traction to graduate.</h2>
-            <div style="display: flex; justify-content: center; gap: 60px; margin: 60px 0; flex-wrap: wrap;">
-                <div style="text-align: center;">
-                    <div style="font-size: 80px; font-weight: 800; color: var(--blue);">15,652</div>
-                    <div style="color: var(--text-muted);">Launched</div>
-                </div>
-                <div style="font-size: 80px; color: var(--text-muted);">→</div>
-                <div style="text-align: center;">
-                    <div style="font-size: 80px; font-weight: 800; color: var(--green);">399</div>
-                    <div style="color: var(--text-muted);">Graduated (2.3%)</div>
-                </div>
-            </div>
-            <div class="callout">
-                Comparable to Y Combinator acceptance rate (~1.5–2%)<br>
-                Average graduation time: <strong>4.62 days</strong>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 08: CONCENTRATION -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-orange">Market Concentration</span>
-            <h2>Five agents captured 50%+ of market value</h2>
-            <div class="chart-container">
-                <div class="bar-chart">
-                    <div class="bar-item">
-                        <span class="bar-label">AIXBT</span>
-                        <div class="bar-track">
-                            <div class="bar-fill blue" style="width: 84%;">42%</div>
-                        </div>
-                    </div>
-                    <div class="bar-item">
-                        <span class="bar-label">GAME</span>
-                        <div class="bar-track">
-                            <div class="bar-fill purple" style="width: 56%;">28%</div>
-                        </div>
-                    </div>
-                    <div class="bar-item">
-                        <span class="bar-label">WORK</span>
-                        <div class="bar-track">
-                            <div class="bar-fill green" style="width: 30%;">15%</div>
-                        </div>
-                    </div>
-                    <div class="bar-item">
-                        <span class="bar-label">REPPO</span>
-                        <div class="bar-track">
-                            <div class="bar-fill orange" style="width: 14%;">7%</div>
-                        </div>
-                    </div>
-                    <div class="bar-item">
-                        <span class="bar-label">15K+ others</span>
-                        <div class="bar-track">
-                            <div class="bar-fill" style="width: 10%; background: var(--text-muted);">5%</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p style="color: var(--text-muted);">Platform economics at work: a few winners, a massive experimentation layer.</p>
-        </div>
-    </section>
-
-    <!-- SLIDE 09: SECTION 03 -->
-    <section class="slide section-divider" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-dark) 100%);">
-        <div class="slide-content">
-            <p class="section-number">Section 03</p>
-            <h2 class="section-title" style="color: var(--green)">MACHINES ARE<br>PAYING MACHINES</h2>
-        </div>
-    </section>
-
-    <!-- SLIDE 10: x402 PAYMENTS -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-green">Machine Payments</span>
-            <div class="hero-number green">$1.54M</div>
-            <p class="insight">processed by x402 — the first machine-to-machine payment protocol — in four months</p>
-            <div class="stats-grid" style="margin-top: 60px;">
-                <div class="stat-item">
-                    <div class="number" style="color: var(--text-white)">182,073</div>
-                    <div class="label">Transactions</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" style="color: var(--text-white)">$7</div>
-                    <div class="label">Average Payment</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" style="color: var(--text-white)">98.6%</div>
-                    <div class="label">USDC</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 11: USDC -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-blue">Currency</span>
-            <h2>When machines pay machines, they use dollars</h2>
-            <div class="hero-number blue" style="font-size: clamp(60px, 15vw, 120px);">98.6%</div>
-            <p class="insight">of agent payments are in USDC</p>
-            <p style="color: var(--text-muted); margin-top: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                The speculative agent economy runs on volatile tokens.<br>
-                The infrastructure agent economy runs on stablecoins.
-            </p>
-        </div>
-    </section>
-
-    <!-- SLIDE 12: INTEGRATIONS -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-purple">Infrastructure</span>
-            <h2>22 projects integrated machine payments in four months</h2>
-            <div class="tier-grid" style="margin-top: 48px;">
-                <div class="tier">
-                    <div class="tier-label">Tier 1 — Infrastructure</div>
-                    <div class="tier-items">
-                        <span class="tier-item highlight">Coinbase</span>
-                        <span class="tier-item highlight">thirdweb</span>
-                        <span class="tier-item highlight">PayAI</span>
-                        <span class="tier-item highlight">Open X402</span>
-                    </div>
-                </div>
-                <div class="tier">
-                    <div class="tier-label">Tier 2 — Agent Platforms</div>
-                    <div class="tier-items">
-                        <span class="tier-item">Virtuals Protocol</span>
-                        <span class="tier-item">DayDreams</span>
-                        <span class="tier-item">AurraCloud</span>
-                        <span class="tier-item">Heurist</span>
-                    </div>
-                </div>
-                <div class="tier">
-                    <div class="tier-label">Tier 3 — Integrations</div>
-                    <div class="tier-items">
-                        <span class="tier-item">Dexter</span>
-                        <span class="tier-item">Corbits</span>
-                        <span class="tier-item">B402</span>
-                        <span class="tier-item">Mogami</span>
-                        <span class="tier-item">Polygon</span>
-                        <span class="tier-item">Questflow</span>
-                        <span class="tier-item">+ more</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 13: SECTION 04 -->
-    <section class="slide section-divider" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, var(--bg-dark) 100%);">
-        <div class="slide-content">
-            <p class="section-number">Section 04</p>
-            <h2 class="section-title" style="color: var(--purple)">THE INFRASTRUCTURE<br>STACK</h2>
-        </div>
-    </section>
-
-    <!-- SLIDE 14: FRAMEWORKS -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-blue">Developer Tools</span>
-            <h2>Four frameworks have emerged as the agent infrastructure layer</h2>
-            <div class="framework-list" style="margin-top: 48px;">
-                <div class="framework-item">
-                    <span class="framework-status active"></span>
-                    <span class="framework-name">ElizaOS</span>
-                    <span class="framework-stars">17,513 ⭐</span>
-                </div>
-                <div class="framework-item">
-                    <span class="framework-status active"></span>
-                    <span class="framework-name">Coinbase AgentKit</span>
-                    <span class="framework-stars">Active</span>
-                </div>
-                <div class="framework-item">
-                    <span class="framework-status active"></span>
-                    <span class="framework-name">Solana Agent Kit</span>
-                    <span class="framework-stars">1,606 ⭐</span>
-                </div>
-                <div class="framework-item">
-                    <span class="framework-status active"></span>
-                    <span class="framework-name">Olas</span>
-                    <span class="framework-stars">114 ⭐ · 13,590 commits</span>
-                </div>
-                <div class="framework-item" style="opacity: 0.5;">
-                    <span class="framework-status stalled"></span>
-                    <span class="framework-name">GOAT SDK</span>
-                    <span class="framework-stars">Stalled</span>
-                </div>
-                <div class="framework-item" style="opacity: 0.5;">
-                    <span class="framework-status inactive"></span>
-                    <span class="framework-name">ZerePy</span>
-                    <span class="framework-stars">Inactive</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 15: SECTION 05 -->
-    <section class="slide section-divider" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, var(--bg-dark) 100%);">
-        <div class="slide-content">
-            <p class="section-number">Section 05</p>
-            <h2 class="section-title" style="color: var(--cyan)">WHERE<br>AGENTS LIVE</h2>
-        </div>
-    </section>
-
-    <!-- SLIDE 16: CHAINS -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-cyan">Blockchain Infrastructure</span>
-            <h2>82% of machine payments happen on L2s</h2>
-            <p class="insight" style="margin-bottom: 48px;">Agents are rational economic actors — they optimise for cost</p>
-            <div class="chart-container" style="max-width: 700px; margin: 0 auto;">
-                <div class="bar-chart">
-                    <div class="bar-item">
-                        <span class="bar-label">Base</span>
-                        <div class="bar-track">
-                            <div class="bar-fill blue" style="width: 82%;">82.1%</div>
-                        </div>
-                    </div>
-                    <div class="bar-item">
-                        <span class="bar-label">Solana</span>
-                        <div class="bar-track">
-                            <div class="bar-fill orange" style="width: 18%;">17.9%</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p style="color: var(--text-muted); margin-top: 32px;">Average payment: $7. You can't afford $2+ gas.</p>
-        </div>
-    </section>
-
-    <!-- SLIDE 17: SECTION 06 -->
-    <section class="slide section-divider" style="background: linear-gradient(135deg, rgba(74, 144, 217, 0.1) 0%, var(--bg-dark) 100%);">
-        <div class="slide-content">
-            <p class="section-number">Section 06</p>
-            <h2 class="section-title" style="color: var(--blue)">MEASURING THE<br>AGENT ECONOMY</h2>
-        </div>
-    </section>
-
-    <!-- SLIDE 18: MEASUREMENT -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-blue">Measurement</span>
-            <div class="hero-number white">15,965</div>
-            <p class="insight">verified agents onchain — with thousands more operating undetected</p>
-            <div class="compare" style="margin-top: 60px;">
-                <div class="compare-col">
-                    <div class="compare-header" style="color: var(--green);">What we can count ✓</div>
-                    <div class="compare-stat">
-                        <span>Virtuals</span>
-                        <strong>15,652</strong>
-                    </div>
-                    <div class="compare-stat">
-                        <span>Olas</span>
-                        <strong>313</strong>
-                    </div>
-                </div>
-                <div class="compare-col">
-                    <div class="compare-header" style="color: var(--text-muted);">Detectable but unverified</div>
-                    <div class="compare-stat">
-                        <span>ElizaOS agents</span>
-                        <span style="color: var(--text-muted);">?</span>
-                    </div>
-                    <div class="compare-stat">
-                        <span>Independent agents</span>
-                        <span style="color: var(--text-muted);">?</span>
-                    </div>
-                    <div class="compare-stat">
-                        <span>Micro-tx wallets</span>
-                        <span style="color: var(--text-muted);">?</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 19: COINBASE STACK -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-blue">Ecosystem</span>
-            <h2>Coinbase is building the vertically integrated agent stack</h2>
-            <div class="stack" style="margin-top: 48px;">
-                <div class="stack-layer">
-                    <span class="stack-label">Build</span>
-                    <span class="stack-value">AgentKit</span>
-                </div>
-                <div class="stack-layer">
-                    <span class="stack-label">Launch</span>
-                    <span class="stack-value">Virtuals</span>
-                </div>
-                <div class="stack-layer">
-                    <span class="stack-label">Pay</span>
-                    <span class="stack-value">x402</span>
-                </div>
-                <div class="stack-layer">
-                    <span class="stack-label">Settle</span>
-                    <span class="stack-value">Base</span>
-                </div>
-                <div class="stack-layer">
-                    <span class="stack-label">Identity</span>
-                    <span class="stack-value">Smart Wallets</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 20: TWO CHAIN RACE -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-purple">Competition</span>
-            <h2>A two-chain race is emerging</h2>
-            <div class="compare" style="margin-top: 48px;">
-                <div class="compare-col" style="border-color: var(--blue);">
-                    <div class="compare-header" style="color: var(--blue);">Base</div>
-                    <div class="compare-stat">
-                        <span>x402 payments</span>
-                        <strong>82%</strong>
-                    </div>
-                    <div class="compare-stat">
-                        <span>Launchpad</span>
-                        <strong>Virtuals</strong>
-                    </div>
-                    <div class="compare-stat">
-                        <span>Framework</span>
-                        <strong>AgentKit</strong>
-                    </div>
-                </div>
-                <div class="compare-col" style="border-color: var(--orange);">
-                    <div class="compare-header" style="color: var(--orange);">Solana</div>
-                    <div class="compare-stat">
-                        <span>x402 payments</span>
-                        <strong>18%</strong>
-                    </div>
-                    <div class="compare-stat">
-                        <span>Launchpad</span>
-                        <strong>Agents AI</strong>
-                    </div>
-                    <div class="compare-stat">
-                        <span>Framework</span>
-                        <strong>Solana Agent Kit</strong>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 21: SECTION 07 -->
-    <section class="slide section-divider" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, var(--bg-dark) 100%);">
-        <div class="slide-content">
-            <p class="section-number">Section 07</p>
-            <h2 class="section-title" style="color: var(--orange)">OUTLOOK</h2>
-        </div>
-    </section>
-
-    <!-- SLIDE 22: PREDICTIONS -->
-    <section class="slide">
-        <div class="slide-content">
-            <span class="label label-orange">Outlook</span>
-            <h2>5 predictions for the agent economy</h2>
-            <div class="predictions" style="margin-top: 48px;">
-                <div class="prediction">
-                    <div class="prediction-number" style="background: rgba(249, 115, 22, 0.2); color: var(--orange);">1</div>
-                    <div class="prediction-text">Speculative market won't return to Jan 2025 levels. Future tokens will need utility.</div>
-                </div>
-                <div class="prediction">
-                    <div class="prediction-number" style="background: rgba(16, 185, 129, 0.2); color: var(--green);">2</div>
-                    <div class="prediction-text">Machine payments grow 10x+, driven by AI agent proliferation.</div>
-                </div>
-                <div class="prediction">
-                    <div class="prediction-number" style="background: rgba(74, 144, 217, 0.2); color: var(--blue);">3</div>
-                    <div class="prediction-text">Frameworks consolidate to 2–3 actively maintained.</div>
-                </div>
-                <div class="prediction">
-                    <div class="prediction-number" style="background: rgba(139, 92, 246, 0.2); color: var(--purple);">4</div>
-                    <div class="prediction-text">Major non-crypto AI company deploys agents onchain.</div>
-                </div>
-                <div class="prediction">
-                    <div class="prediction-number" style="background: rgba(6, 182, 212, 0.2); color: var(--cyan);">5</div>
-                    <div class="prediction-text">Base maintains chain lead, Solana competes.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SLIDE 23: METHODOLOGY -->
-    <section class="slide" id="methodology">
-        <div class="slide-content">
-            <span class="label label-blue">Methodology</span>
-            <h2>How we verified the data</h2>
-            <div class="tier-grid" style="margin-top: 48px;">
-                <div class="tier">
-                    <div class="tier-label">Independently Verified</div>
-                    <div class="tier-items">
-                        <span class="tier-item">$VIRTUAL DEX volume</span>
-                        <span class="tier-item">x402 USDC volume</span>
-                        <span class="tier-item">Chain distribution</span>
-                    </div>
-                </div>
-                <div class="tier">
-                    <div class="tier-label">Team-Reported</div>
-                    <div class="tier-items">
-                        <span class="tier-item">Virtuals agent count</span>
-                        <span class="tier-item">Trading revenue</span>
-                        <span class="tier-item">Protocol revenue</span>
-                    </div>
-                </div>
-                <div class="tier">
-                    <div class="tier-label">Community Data</div>
-                    <div class="tier-items">
-                        <span class="tier-item">Olas metrics</span>
-                        <span class="tier-item">CoinGecko</span>
-                        <span class="tier-item">GitHub stats</span>
-                    </div>
-                </div>
-            </div>
-            <p style="color: var(--text-muted); margin-top: 48px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                All data verified by forking Dune queries, inspecting SQL, and running fresh queries. Dashboard summaries were not trusted without query-level verification.
-            </p>
-        </div>
-    </section>
-
-    <!-- SLIDE 24: CLOSE -->
-    <section class="slide cover">
-        <div class="slide-content">
-            <h1>STATE OF<br>AGENTS</h1>
-            <p class="subtitle">The First Annual Report on the Onchain Agent Economy</p>
-            <div class="footer-links" style="margin-top: 60px;">
-                <a href="https://stateofagents.com">stateofagents.com</a><br>
-                <span style="color: var(--text-muted);">hello@stateofagents.com</span><br><br>
-                <span style="color: var(--text-muted);">Published March 2026</span>
-            </div>
-        </div>
-    </section>
+    <div class="keyboard-hint">
+        <kbd>↓</kbd> <kbd>↑</kbd> or scroll to navigate
+    </div>
 
     <script>
-        // Scroll-triggered animations
         const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+        const currentEl = document.getElementById('current');
+        const totalEl = document.getElementById('total');
         
+        totalEl.textContent = slides.length;
+
+        // Intersection Observer for fade-in
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1188,9 +307,43 @@
             rootMargin: '-50px'
         });
 
+        slides.forEach(slide => observer.observe(slide));
+
+        // Update progress and counter on scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            
+            progress.style.width = scrollPercent + '%';
+
+            // Find current slide
+            let current = 1;
+            slides.forEach((slide, index) => {
+                const rect = slide.getBoundingClientRect();
+                if (rect.top < window.innerHeight / 2) {
+                    current = index + 1;
+                }
+            });
+            currentEl.textContent = current;
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault();
+                window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                window.scrollBy({ top: -window.innerHeight * 0.8, behavior: 'smooth' });
+            }
+        });
+
+        // Initial visibility check
         slides.forEach(slide => {
-            if (!slide.classList.contains('visible')) {
-                observer.observe(slide);
+            const rect = slide.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                slide.classList.add('visible');
             }
         });
     </script>
