@@ -9,7 +9,7 @@ Every page and every future edit follows this file. If a change needs something 
 ## 1. Principles
 
 1. **Show the working.** A number never appears alone if it was derived. Wherever we contest a figure, the reconciliation (claimed, adjustments, verified) is on the page.
-2. **One bold move.** The strike-through in correction red, with its ticked counterpart, is the only signature device. It is used only where a claimed figure is reduced to a verified one: the opening, finding 1 and finding 2. Everywhere else the page is quiet.
+2. **One bold move.** The strike-through in correction red, with its ticked counterpart, is the only signature device. It is used only where we reduce our own count of one population, step by step, to a verified figure: the opening and finding 1. Never strike a figure someone else published to measure something different (a protocol's total volume, another firm's estimate). Those go in a measures table. Everywhere else the page is quiet.
 3. **Numbers are set like accounts.** Tabular figures, right-aligned in columns, with a consistent number of decimals in any one column. Units are always stated.
 4. **The chart title is the claim.** Each chart answers one question. The title (in HTML, never baked into the image) states the finding; the line under it states the measure and units; the source sits under the chart.
 5. **Readable by machines.** Every chart has its data in a real HTML table on the page, and the page carries schema.org JSON-LD. Text is never rendered inside images unless it is also in the HTML.
@@ -99,6 +99,7 @@ Commerce (TRM Labs)             $25.6M  ✓ (ledger green tick)
 
 - **Index (the short version):** a two-column ledger: finding (grotesk 17px, linked to its section) and its key figure right-aligned. Rules between rows. Not a bulleted list, not cards.
 - **Quote:** serif italic 24px in the notes margin or the main column, preceded by a 2px `--graphite` rule 32px long; attribution below in grotesk 15px with a link to the timestamped source.
+- **Measures table:** for figures from different counters or windows that must not be read as deductions. Columns: measure (with who counted and what it covers as a sublabel), value right-aligned. No strike, no tick, no double rule. Our own figures sit in their own group under a thin graphite rule, labeled "Enterprise Onchain". The caption says plainly that the lines are not deductions.
 - **Predictions:** a table with columns Prediction, Confidence, Test (how we will know). Confidence is a word (High, Medium, Lower), never a color badge.
 - **Buttons:** only one, the subscribe action, as a graphite text link with underline or the host platform's own signup form. No pill buttons.
 

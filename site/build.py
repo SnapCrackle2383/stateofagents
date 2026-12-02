@@ -217,7 +217,7 @@ def build():
 <div class="ref">Enterprise Onchain<br>State of Agents</div>
 <div class="main">
 <h1 class="title" id="top-h">State of Agents 2026</h1>
-<p class="lede">x402 lets AI agents pay for things on the web in stablecoins, a few cents at a time. Dashboards count every payment. Most of that money is not an agent buying anything. Here is November on Base, line by line.</p>
+<p class="lede">x402 lets AI agents pay for things on the web in stablecoins, a few cents at a time. Dashboards count every payment. On Base, more than half of that money since October 2025 was not anyone buying anything. Here is November, line by line.</p>
 <table class="recon big" style="margin-top:40px"><caption>x402 payments on Base, November 2026, US$ millions</caption><tbody>{recon_rows(NOV_RECON)}</tbody></table>
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
@@ -226,7 +226,7 @@ def build():
 </div></section>''')
 
     idx = [("experimentation", "Most of the money was experimentation. That share fell from 73% in May to under a fifth.", "17%"),
-           ("headline", "Headline numbers are ten times the commerce underneath them.", "$25.6M"),
+           ("headline", "About half of x402 volume has been commerce. Since May, a third or less.", "42%"),
            ("concentration", "Fewer than 1% of recipients take three quarters of the money, most of it one merchant.", "69"),
            ("purchases", "Agents buy compute, trading signals and token roasts, a cent at a time.", "$123K"),
            ("trust", "Onchain, payments are getting smaller. Nobody trusts an agent with real money there yet.", "95%+"),
@@ -263,18 +263,27 @@ def build():
         quote('ragsdale')))
 
     # 2
-    lt = [(a, v, C['ledger'] if k == 'verified' else (C['graphite'] if k == 'note' else C['pencil'])) for a, s, v, k in LIFETIME]
-    lab2 = 'Lifetime x402 value by who is counting and what they count, US$ millions'
-    rec2 = ''.join(
-        f'<tr class="{"claimed" if k == "claimed" else ("verified" if k == "verified" else "note")}"><td class="lbl">{e(a)}<small>{e(s)}</small></td>'
-        f'<td class="amt">{"<span class=strike>" if k == "claimed" else ""}{fig(f"${v:,.1f}M")}{"</span>" if k == "claimed" else ""}</td><td class="tk">{TICK if k == "verified" else ""}</td></tr>'
-        for a, s, v, k in LIFETIME)
-    S.append(section('headline', 2, 'Is it real?', 'The headline numbers are ten times the commerce underneath them',
-        f'''<table class="recon" style="margin-top:28px"><caption>Lifetime x402 value, by who is counting. Each line is a narrower measure, not an arithmetic deduction.</caption><tbody>{rec2}</tbody></table>
-<p>The counts cover different windows and chains, so the gap is not exact. Protocol totals measure activity, not demand. TRM asks whether the buyer is an agent; this report asks whether the money is commerce, because a script paying for an API is still a customer to the seller. Both land in the same place: organic agent commerce on Base runs at $200,000 to $260,000 a month.</p>''',
+    eo_total = sum(TOTAL)
+    eo_comm = sum(ORGANIC) - sum(MERCHANT)
+    eo_share = round(100 * eo_comm / eo_total)
+    assert eo_share == 42, 'update the index figure for finding 2'
+    since_may = [(o - m) / t for o, m, t in zip(ORGANIC[7:], MERCHANT[7:], TOTAL[7:])]
+    assert max(since_may) < 0.37, 'the "a third or less" line no longer holds'
+    def mrow(label, sub, v, pre=''):
+        return (f'<tr class="m"><td class="lbl">{e(label)}<small>{e(sub)}</small></td>'
+                f'<td class="amt">{e(pre)}{fig(f"${v:,.0f}M" if v >= 100 else f"${v:,.1f}M")}</td></tr>')
+    m_others = ''.join(mrow(*r) for r in MEASURES_OTHERS)
+    m_eo = (mrow('Settled on Base by known facilitators', f'October 2025 to November 2026. The 129 facilitators in the x402scan registry.', eo_total)
+            + mrow(f'Of which commerce ({eo_share}%)', 'Payments to sellers with three or more buyers, after removing money that came back to the payer and leaving out one unlisted merchant.', eo_comm))
+    S.append(section('headline', 2, 'Is it real?', 'About half of x402 volume has been commerce. Since May, a third or less',
+        f'''<p class="figure-line">Two independent filters land close together: TRM Labs keeps <strong>$25.6M</strong> of $52.7M as commerce. Ours keeps <strong class="v">{fig(f"${eo_comm:,.1f}M")}</strong> of {fig(f"${eo_total:,.1f}M")} on Base.</p>
+<table class="measures" style="margin-top:28px"><caption>x402 by who is counting and what they count, US$ millions. These are separate measures with different windows and chains, not deductions from one another.</caption>
+<tbody>{m_others}<tr class="grp"><th colspan="2" scope="rowgroup">Enterprise Onchain</th></tr>{m_eo}</tbody></table>
+<p>The protocol’s creator puts total payment volume at about $250M, and nothing here disputes that: it is the right number for how much money x402 has moved. It is not a measure of demand. A seller paying its own buyers, or a script testing an endpoint, moves money without anyone buying anything. Filter for commerce and roughly half the value is left, by TRM’s method and by ours. Since May 2026 it has been a third or less in every month. Organic agent commerce on Base now runs at $200,000 to $260,000 a month.</p>
+<details class="data"><summary>Show the numbers</summary><table class="d"><caption class="small" style="text-align:left;padding:6px 0">Enterprise Onchain, x402 on Base, US$ millions</caption><thead><tr><th scope="col">Month</th><th scope="col">Settled</th><th scope="col">Commerce</th><th scope="col">Share</th></tr></thead><tbody>{''.join(f'<tr><td>{mo}</td><td>{t:.2f}</td><td>{o - m:.2f}</td><td>{round(100 * (o - m) / t)}%</td></tr>' for mo, t, o, m in zip(MONTHS, TOTAL, ORGANIC, MERCHANT))}<tr><td><b>Total</b></td><td><b>{eo_total:.2f}</b></td><td><b>{eo_comm:.2f}</b></td><td><b>{eo_share}%</b></td></tr></tbody></table></details>''',
         note('In March, a16z’s Noah Levine showed a widely reported $24M month of x402 shrinking to $1.6M after a wash filter.') +
         note('In October, Coinbase’s CFO told investors payments are “not yet material” to its financials.') +
-        note('Sources: Erik Reppel at Ai4, October 30, 2026; <a href="https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026.')))
+        note(f'Sources: <a href="{REPPEL_SRC}">Erik Reppel at Ai4</a>, October 30, 2026; <a href="{TRM_SRC}">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026; Enterprise Onchain analysis of Base, as of {AS_OF}.')))
 
     # 3
     conc = [(CONCENTRATION[0][0], CONCENTRATION[0][1], C['ledger']), (CONCENTRATION[1][0], CONCENTRATION[1][1], '#6E9A84'), (CONCENTRATION[2][0], CONCENTRATION[2][1], C['pencil'])]

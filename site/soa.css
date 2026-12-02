@@ -57,6 +57,12 @@
 .soa table.recon tr.note td{color:var(--graphite-2);border-bottom:0;font-size:16px}
 .soa table.recon.big td{font-size:24px;line-height:32px;padding:12px 0}
 .soa table.recon.big tr.less td,.soa table.recon.big tr.set td{font-size:19px;line-height:26px}
+.soa table.measures{border-collapse:collapse;width:100%;font-family:var(--grot);font-variant-numeric:lining-nums}
+.soa table.measures caption{caption-side:top;text-align:left;font-size:14px;line-height:20px;font-weight:500;color:var(--graphite-2);padding-bottom:10px}
+.soa table.measures td{padding:12px 0;border-bottom:1px solid var(--rule);font-size:19px;line-height:26px;font-weight:500;vertical-align:top}
+.soa table.measures td.amt{text-align:right;white-space:nowrap;padding-left:24px;width:1%}
+.soa table.measures .lbl small{display:block;font-size:14px;line-height:20px;color:var(--graphite-2);font-weight:500;margin-top:2px;max-width:52ch}
+.soa table.measures tr.grp th{text-align:left;font-size:14px;line-height:20px;font-weight:600;color:var(--graphite);padding:28px 0 8px;border-bottom:1px solid var(--graphite)}
 .soa .tick{display:inline-block;width:16px;height:16px;vertical-align:-1px}
 .soa .tick path{stroke:var(--ledger);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .soa .strike{position:relative;text-decoration:line-through;text-decoration-color:var(--correction);text-decoration-thickness:2px}
@@ -140,7 +146,7 @@
   .soa h2{font-size:23px;line-height:30px}
   .soa .lede{font-size:19px;line-height:29px}
   .soa .figure-line{font-size:19px;line-height:27px}
-  .soa table.recon td{font-size:16px;line-height:23px}
+  .soa table.recon td,.soa table.measures td{font-size:16px;line-height:23px}
   .soa table.recon.big td{font-size:19px;line-height:26px}
   .soa table.recon.big tr.less td,.soa table.recon.big tr.set td{font-size:16px;line-height:23px}
   .soa table.recon tr.less td.lbl{padding-left:12px}

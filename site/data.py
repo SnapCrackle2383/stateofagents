@@ -27,12 +27,15 @@ COMES_BACK = [1.064, 3.286, 1.637, 0.673, 1.123, 0.418, 0.242, 0.754, 0.490, 0.5
 MERCHANT = [0] * 13 + [1.2]
 
 # Finding 2: narrowing measures of lifetime x402 value, $M (not arithmetic deductions)
-LIFETIME = [
-    ("Claimed lifetime volume", "x402 creator, October 2026", 250.0, "claimed"),
-    ("Settled by known facilitators", "TRM Labs, since May 2025", 52.7, "claimed"),
-    ("After TRM's screen of self-payments, bulk payers and thin sellers", "TRM Labs", 25.6, "verified"),
-    ("Of which plausibly sent by AI agents, upper bound", "TRM Labs", 1.9, "note"),
+# Finding 2: different counts of x402, not deductions from one another. Values in US$ millions.
+MEASURES_OTHERS = [
+    ("All x402 payment volume, his estimate", "Erik Reppel, creator of x402, at Ai4, October 30, 2026. All chains, since launch in May 2025.", 250.0, "about "),
+    ("Settled by known facilitators", "TRM Labs, September 9, 2026. Base, Solana and Polygon since May 2025.", 52.7, ""),
+    ("Of which commerce, after TRM's screen", "Removes self-payments, flows dominated by one or two payers, and sellers with fewer than ten buyers.", 25.6, ""),
+    ("Of which plausibly sent by AI agents", "TRM's upper bound, 7.5% of screened commerce.", 1.9, "up to "),
 ]
+REPPEL_SRC = "https://www.youtube.com/watch?v=09JLVuCbXGM&t=303s"
+TRM_SRC = "https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain"
 
 # Finding 3: November value split, % of x402 value on Base
 CONCENTRATION = [("One unlisted merchant", 61), ("68 other sellers with 3+ buyers", 15), ("11,485 other recipients", 24)]
