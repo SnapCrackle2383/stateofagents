@@ -6,14 +6,14 @@ PUBLISHED = "December 2, 2026"
 # Opening reconciliation: x402 on Base, November 2026, $ millions. Exact arithmetic.
 NOV_RECON = [
     ("Dashboard total, x402 on Base", 1.986, "claimed",
-     "Every x402 payment on Base. What dashboards show."),
-    ("Money that comes back to the payer", -0.137, "less",
-     "Seller sends it back to its own buyers. Testing or farming."),
-    ("One-off transfers, nothing bought", -0.401, "less",
-     "Wallets with fewer than three buyers. No real customers."),
-    ("One unlisted merchant", -1.200, "set",
-     "Real buyers, unknown seller. Kept out of the headline."),
-    ("Organic agent commerce", 0.248, "verified",
+     "Every x402 payment on Base."),
+    ("Money sent back to the buyer", -0.137, "less",
+     "The seller pays its own buyers. Tests or rewards farming."),
+    ("Test payments, nothing bought", -0.401, "less",
+     "Wallets with fewer than three buyers all month."),
+    ("One anonymous seller", -1.200, "set",
+     "Real buyers, unknown seller. Counted separately."),
+    ("Real buying by agents", 0.248, "verified",
      "Sellers with three or more real customers. $1 in every $8."),
 ]
 
@@ -29,20 +29,20 @@ MERCHANT = [0] * 13 + [1.2]
 # Finding 2: narrowing measures of lifetime x402 value, $M (not arithmetic deductions)
 # Finding 2: different counts of x402, not deductions from one another. Values in US$ millions.
 MEASURES_OTHERS = [
-    ("All x402 payment volume, his estimate", "Erik Reppel, creator of x402, at Ai4, October 30, 2026. All chains, since launch in May 2025.", 250.0, "about "),
-    ("Settled by known facilitators", "TRM Labs, September 9, 2026. Base, Solana and Polygon since May 2025.", 52.7, ""),
-    ("Of which commerce, after TRM's screen", "Removes self-payments, flows dominated by one or two payers, and sellers with fewer than ten buyers.", 25.6, ""),
-    ("Of which plausibly sent by AI agents", "TRM's upper bound, 7.5% of screened commerce.", 1.9, "up to "),
+    ("All money moved by x402, his estimate", "Erik Reppel, creator of x402, October 30, 2026. All blockchains, since May 2025.", 250.0, "about "),
+    ("Processed by known payment companies", "TRM Labs, September 9, 2026. Base, Solana and Polygon since May 2025.", 52.7, ""),
+    ("Of which real buying, after TRM's filter", "Removes wallets paying themselves, flows run by one or two payers, and sellers with fewer than ten buyers.", 25.6, ""),
+    ("Of which likely sent by AI agents", "TRM's upper limit: 7.5% of real buying.", 1.9, "up to "),
 ]
 REPPEL_SRC = "https://www.youtube.com/watch?v=09JLVuCbXGM&t=303s"
 TRM_SRC = "https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain"
 
 # Finding 3: November value split, % of x402 value on Base
-CONCENTRATION = [("One unlisted merchant", 61), ("68 other sellers with 3+ buyers", 15), ("11,485 other recipients", 24)]
+CONCENTRATION = [("One anonymous seller", 61), ("68 other sellers with 3+ buyers", 15), ("11,485 other wallets", 24)]
 
 # Finding 4: Sep to Nov 2026, $K
-CATEGORIES = [("AI compute and inference", 123), ("Token research (AX1)", 70), ("DeFi and trading agents", 63),
-              ("Gaming and prediction", 35), ("Wallet and payment tools", 10), ("Data enrichment", 4.4),
+CATEGORIES = [("AI computing", 123), ("Crypto token ratings (AX1)", 70), ("Trading tools", 63),
+              ("Games and predictions", 35), ("Wallet and payment tools", 10), ("Data lookups", 4.4),
               ("Agent tools", 4.1), ("Gift cards (Bitrefill)", 2.9)]
 
 # Finding 5: share of x402 payments on Base under 10 cents, %
