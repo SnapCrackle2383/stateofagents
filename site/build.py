@@ -98,25 +98,26 @@ def columns(labels, series, W, H, label, ymax, yticks, yfmt, xlab_every=1, short
             base += v
         lab = (short or labels)[i]
         if i % xlab_every == 0 or i == n - 1:
-            o.append(t(x + bw / 2, H - 18, lab, fs, anchor='middle'))
+            o.append(t(x + bw / 2, H - (18 if short else 4), lab, fs, anchor='middle'))
         if short and (i == 0 or labels[i].startswith('Jan')):
             o.append(t(x + bw / 2, H - 2, labels[i][-4:], fs, C['graphite'], anchor='middle', weight=600))
     o.append(f'<line x1="{L}" x2="{W}" y1="{T + ph}" y2="{T + ph}" stroke="{C["graphite"]}" stroke-width="1"/>')
     return svg(W, H, o, label, 'm' if mobile else 'd')
 
 
-def line(labels, vals, W, H, label, ymax, yticks, yfmt, col, endfmt, startfmt=None, short=None, xlab_every=1):
+def line(labels, vals, W, H, label, ymax, yticks, yfmt, col, endfmt, startfmt=None, short=None, xlab_every=1, ymin=0):
     mobile = W < 500
     fs = 12 if mobile else 13
     L, B, T, R = (34 if mobile else 44), (36 if short else 22), 14, (40 if mobile else 52)
     pw, ph = W - L - R, H - B - T
     n = len(vals)
     xs = [L + pw * i / (n - 1) for i in range(n)]
-    ys = [T + ph - ph * v / ymax for v in vals]
+    sy = lambda v: T + ph - ph * (v - ymin) / (ymax - ymin)
+    ys = [sy(v) for v in vals]
     o = []
     for v in yticks:
-        y = T + ph - ph * v / ymax
-        if v:
+        y = sy(v)
+        if v != ymin:
             o.append(f'<line x1="{L}" x2="{L + pw}" y1="{y:.1f}" y2="{y:.1f}" stroke="{C["rule"]}" stroke-width="1"/>')
         o.append(t(L - 8, y + 4, yfmt(v), fs, anchor='end'))
     o.append(f'<line x1="{L}" x2="{L + pw}" y1="{T + ph}" y2="{T + ph}" stroke="{C["graphite"]}" stroke-width="1"/>')
@@ -129,7 +130,7 @@ def line(labels, vals, W, H, label, ymax, yticks, yfmt, col, endfmt, startfmt=No
         o.append(t(xs[0] + 8, ys[0] + 16, startfmt(vals[0]), fs, C['graphite'], weight=600))
     for i, lab in enumerate(short or labels):
         if i % xlab_every == 0 or i == n - 1:
-            o.append(t(xs[i], H - 18, lab, fs, anchor='middle'))
+            o.append(t(xs[i], H - (18 if short else 4), lab, fs, anchor='middle'))
         if short and (i == 0 or labels[i].startswith('Jan')):
             o.append(t(xs[i], H - 2, labels[i][-4:], fs, C['graphite'], anchor='middle', weight=600))
     return svg(W, H, o, label, 'm' if mobile else 'd')
@@ -320,19 +321,21 @@ def build():
     lab6c = 'Agent commerce, annualized, US$ millions: Stripe Link versus organic x402 on Base'
     bf = [(a, v, C['graphite'] if v > 100 else C['pencil']) for a, v in LINK_BFCM]
     lab6b = 'Daily Link agentic transaction volume, index, October average = 100'
+    lab6r = 'Share of Link agent shoppers making at least one more agentic purchase, by purchases already made'
     facts = ''.join(f'<tr><td class="k num">{fig(k)}</td><td>{e(v)}</td></tr>' for k, v in LINK_FACTS)
     S.append(section('cards', 6, 'Off-chain', 'Off-chain, agents already shop at scale, on cards',
         f'''<p class="figure-line"><strong>More than $1 billion</strong> a year: Stripe’s run rate for purchases agents complete with Link, three months after launch. Organic onchain agent commerce runs at about <strong class="v">$3 million</strong>.</p>
-<p>People are trusting agents with real money, just not on chains. Stripe’s Link wallet for agents lets a person approve a card purchase their agent makes, and by the end of November it was carrying flights, hotels, furniture and electronics. This is the walled garden I expected: card rails, an approved wallet, a merchant already on Stripe. The open onchain market is a rounding error beside it.</p>
+<p>People are trusting agents with real money, just not on chains. Stripe’s Link wallet for agents, which pays for personal agents including {LINK_AGENTS}, lets a person approve a card purchase their agent makes. By the end of November it was carrying flights, hotels, furniture and electronics, and the people using it keep coming back. This is the walled garden I expected: card rails, an approved wallet, a merchant already on Stripe. The open onchain market is a rounding error beside it.</p>
 {chart('The card rail is hundreds of times the onchain one', 'Agent commerce, annualized, US$ millions',
        hbars(cmp_rows, 620, lab6c, lambda v: f'>${v:,.0f}M' if v >= 1000 else f'${v:.0f}M', lw=270, bar=22), hbars(cmp_rows, 350, lab6c, lambda v: f'>${v:,.0f}M' if v >= 1000 else f'${v:.0f}M', bar=20),
        f'Sources: Stripe analysis, posted by <a href="{LINK_SRC}">Ernie Tedeschi</a>, Stripe’s head of economic insights and research, December 2, 2026; Enterprise Onchain analysis (Base, $200K to $260K a month, annualized).',
        dtable('Annualized agent commerce', ['Rail', 'US$ millions'], [['Stripe Link, agent-completed purchases', 'more than 1,000'], ['x402 on Base, organic commerce', 'about 3']]))}
 <table class="facts"><tbody>{facts}</tbody></table>
-{chart('Black Friday was the busiest day yet for agent shopping', 'Daily Link agentic transaction volume, index, October average = 100',
-       hbars(bf, 620, lab6b, lambda v: f'{v}', maxv=450, lw=250, bar=20), hbars(bf, 350, lab6b, lambda v: f'{v}', maxv=450, bar=18),
-       'Source: Stripe analysis, December 2, 2026.',
-       dtable('Link agentic volume, index', ['Day', 'Index'], [[a, v] for a, v in LINK_BFCM]))}''',
+{chart('The more people buy through an agent, the more they come back', 'Share making at least one more agentic purchase, by purchases already made, %. Axis starts at 50%',
+       line([str(n) for n, _ in LINK_REPEAT], [v for _, v in LINK_REPEAT], 620, 200, lab6r, 80, [50, 60, 70, 80], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', ymin=50),
+       line([str(n) for n, _ in LINK_REPEAT], [v for _, v in LINK_REPEAT], 350, 170, lab6r, 80, [50, 65, 80], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', ymin=50),
+       f'Customers whose first agentic purchase was before October 15, data through November 15, 2026. Horizontal axis: agentic purchases already made. Source: Stripe data, posted by <a href="{LINK_NOV20_SRC}">Ernie Tedeschi</a>, November 20, 2026.',
+       dtable('Repeat agentic purchases on Link', ['Purchases already made', 'Made at least one more'], [[n, f'{v}%'] for n, v in LINK_REPEAT]))}''',
         note('These are Stripe’s own figures. Stripe has not said what window the run rate is annualized from, and it counts only purchases agents complete, so it is not comparable line for line with onchain settlement.') +
         note('Link is Stripe’s consumer wallet, with more than 250 million users. Stripe launched Link wallets for agents at Sessions 2026.')))
 
@@ -398,6 +401,7 @@ def build():
        line(RET_M, RET, 350, 190, lab10, 40, [0, 20, 40], lambda v: f'{v}%', C['ledger'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', short=rs, xlab_every=2),
        'Sources: Enterprise Onchain analysis; <a href="https://www.chainalysis.com/blog/north-america-crypto-adoption-2026/">Chainalysis</a>, October 14, 2026.',
        dtable('Three-month seller survival', ['First month', 'Still earning'], [[m, f'{v}%'] for m, v in zip(RET_M, RET)]))}''',
+        note('Off-chain buyers stick too: 56% of people who buy once through Stripe’s Link agent wallet buy again.') +
         note('Retention can rise for a bad reason: if tourists leave and nobody new arrives, survivors look stickier while the market shrinks. The test is whether each new cohort is at least as big as the last.')))
 
     # 11

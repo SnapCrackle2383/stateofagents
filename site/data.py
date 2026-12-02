@@ -83,6 +83,13 @@ LINK_RUN_RATE_M = 1000          # "more than a billion-dollar annual run rate"; 
 ONCHAIN_ANNUAL_M = 3.0          # organic x402 commerce on Base, $200K-$260K a month, annualized
 LINK_BFCM = [("October daily average", 100), ("Black Friday", 450), ("Cyber Monday", 380)]  # index, Oct avg = 100
 LINK_FACTS = [("115×", "agentic spend versus September 1 levels"),
+              ("4.5×", "Black Friday volume versus the October daily average; Cyber Monday was 3.8×"),
               ("41%", "of agentic shoppers over Black Friday to Cyber Monday were new"),
-              ("31%", "of shoppers made at least two purchases over the same four days"),
+              ("56%", "of people who made one agentic purchase made a second; after nine purchases, 78% made a tenth"),
               ("63%", "retail share of spend on Black Friday; airfare and travel was a third before November")]
+
+# Stripe, Ernie Tedeschi on LinkedIn, November 20, 2026 ("The agentic story on the eve of the 2026 holiday season").
+# Customers whose first agentic purchase was before October 15, data through November 15, 2026.
+LINK_NOV20_SRC = "https://www.linkedin.com/in/ernie-tedeschi-74ba48b/"
+LINK_REPEAT = [(1, 56), (2, 63), (3, 67), (4, 70), (5, 73), (6, 74), (7, 75), (8, 77), (9, 78)]  # % making at least one more
+LINK_AGENTS = "Muse, Instinct and Grok"
