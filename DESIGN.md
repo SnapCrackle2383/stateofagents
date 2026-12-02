@@ -2,14 +2,14 @@
 
 Direction: **Reconciliation**. Approved by James Smith on December 2, 2026.
 
-State of Agents is a standing report on what AI agents actually pay for onchain, published by Enterprise Onchain. The readers are people on bank digital-asset and treasury teams, payments and AI founders, journalists, and the LLMs that will quote it. The report's argument is that headline agent-payment numbers are mostly noise, and that what is left after filtering is small and real. So the design does what an auditor's working paper does: it shows the working. Headline numbers are struck through, the adjustments are listed, and the number that survives is ticked.
+State of Agents is a standing report on what AI agents actually pay for onchain, published by Enterprise Onchain. The readers are people on bank digital-asset and treasury teams, payments and AI founders, journalists, and the LLMs that will quote it. The report's argument is that headline agent-payment numbers are mostly noise, and that what is left after filtering is small and real. So the design does what an auditor's working paper does: it shows the working. A total is listed, each adjustment is listed under it with a plain explanation, and the number that is left sits under a double rule in ledger green. Nothing is struck through: readers found strikes confusing, and a strike reads as calling someone's number false.
 
 Every page and every future edit follows this file. If a change needs something this file does not cover, extend this file first.
 
 ## 1. Principles
 
-1. **Show the working.** A number never appears alone if it was derived. Wherever we contest a figure, the reconciliation (claimed, adjustments, verified) is on the page.
-2. **One bold move.** The strike-through in correction red, with its ticked counterpart, is the only signature device. It is used only where we reduce our own count of one population, step by step, to a verified figure: the opening and finding 1. Never strike a figure someone else published to measure something different (a protocol's total volume, another firm's estimate). Those go in a measures table. Everywhere else the page is quiet.
+1. **Show the working.** A number never appears alone if it was derived. Wherever we filter a figure, the reconciliation (total, adjustments, what is left) is on the page.
+2. **One bold move.** The reconciliation itself, set like accounts: total, indented adjustments, and a ledger-green result under a double rule. It is used only where we take our own count of one population down, step by step: the opening. Figures from other counters or windows go in a measures table. No strike-throughs and no ticks anywhere. Everywhere else the page is quiet.
 3. **Numbers are set like accounts.** Tabular figures, right-aligned in columns, with a consistent number of decimals in any one column. Units are always stated.
 4. **The chart title is the claim.** Each chart answers one question. The title (in HTML, never baked into the image) states the finding; the line under it states the measure and units; the source sits under the chart.
 5. **Readable by machines.** Every chart has its data in a real HTML table on the page, and the page carries schema.org JSON-LD. Text is never rendered inside images unless it is also in the HTML.
@@ -24,8 +24,8 @@ Every page and every future edit follows this file. If a change needs something 
 | `--graphite-2` | `#5E5E58` | Secondary text: sources, notes, captions (6.1:1 on paper). |
 | `--pencil` | `#9A9A94` | Non-focal chart data and hairlines only. Never used for text. |
 | `--rule` | `#DCDCD5` | Table rules and section dividers. |
-| `--ledger` | `#2F6B4F` | What is real: organic commerce, verified figures, ticks. |
-| `--correction` | `#C8352B` | What was removed: struck figures, experimentation, noise. |
+| `--ledger` | `#2F6B4F` | What is real: organic commerce, the result line of a reconciliation. |
+| `--correction` | `#C8352B` | What was removed in charts: experimentation, noise. |
 
 Rules:
 - Green and red carry meaning (real vs removed). Do not use them for anything else, including links.
@@ -74,16 +74,16 @@ A working-paper grid: a narrow reference margin, a main column and a notes margi
 ## 5. The reconciliation (signature component)
 
 ```
-Claimed lifetime volume        $250.0M   (struck, correction red)
-  less: self-payments and bulk  −197.3
+Dashboard total                $1.99
+  less: money that comes back   −0.14
   less: …                        …
-Commerce (TRM Labs)             $25.6M  ✓ (ledger green tick)
+Organic agent commerce          $0.25    (ledger green, 600, double rule above and below)
 ```
 
 - A real `<table>` with a `<caption>`. Label column left, amount column right-aligned, tabular figures.
-- Struck amounts: `text-decoration: line-through 2px var(--correction)`, color graphite-2. The verified amount: graphite 600, followed by a hand-drawn tick SVG (14px, `--ledger`, stroke 2px), with `aria-label="verified"`.
-- The strike line may draw once on page load (420ms, ease-out). This is the only animation on the page, and it is removed under `prefers-reduced-motion`.
-- Used only where a claimed figure is reduced to a verified one.
+- The total and adjustments are graphite (adjustments graphite-2, indented). The result: label graphite 600, amount `--ledger` 600, with a 1px graphite rule above and a 3px double rule below.
+- No strike-through, no tick and no animation. The page has no motion.
+- Used only where our own count is reduced, step by step, to what is left.
 - Every row carries a plain-language explanation under its label (Grotesk 15/22 or 14/20, graphite-2): what the line counts and why it is removed. A reader who has never heard of x402 should be able to follow the table without scrolling. Keep each to one or two short sentences.
 
 ## 6. Charts
@@ -99,7 +99,7 @@ Commerce (TRM Labs)             $25.6M  ✓ (ledger green tick)
 
 - **Index (the short version):** a two-column ledger: finding (grotesk 17px, linked to its section) and its key figure right-aligned. Rules between rows. Not a bulleted list, not cards.
 - **Quote:** serif italic 24px in the notes margin or the main column, preceded by a 2px `--graphite` rule 32px long; attribution below in grotesk 15px with a link to the timestamped source.
-- **Measures table:** for figures from different counters or windows that must not be read as deductions. Columns: measure (with who counted and what it covers as a sublabel), value right-aligned. No strike, no tick, no double rule. Our own figures sit in their own group under a thin graphite rule, labeled "Enterprise Onchain". The caption says plainly that the lines are not deductions.
+- **Measures table:** for figures from different counters or windows that must not be read as deductions. Columns: measure (with who counted and what it covers as a sublabel), value right-aligned. No double rule and no green. Our own figures sit in their own group under a thin graphite rule, labeled "Enterprise Onchain". The caption says plainly that the lines are not deductions.
 - **Predictions:** a table with columns Prediction, Confidence, Test (how we will know). Confidence is a word (High, Medium, Lower), never a color badge.
 - **Buttons:** only one, the subscribe action, as a graphite text link with underline or the host platform's own signup form. No pill buttons.
 

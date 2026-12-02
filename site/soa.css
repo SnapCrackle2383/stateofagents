@@ -51,9 +51,8 @@
 .soa table.recon td.amt,.soa table.recon td.tk{vertical-align:top}
 .soa table.recon tr.less td.lbl{padding-left:20px;color:var(--graphite-2)}
 .soa table.recon tr.less td.amt{color:var(--graphite-2)}
-.soa table.recon tr.claimed td.amt .strike{color:var(--graphite-2)}
 .soa table.recon tr.verified td{border-bottom:3px double var(--graphite);border-top:1px solid var(--graphite)}
-.soa table.recon tr.verified td.lbl,.soa table.recon tr.verified td.amt{font-weight:600;color:var(--graphite)}
+.soa table.recon tr.verified td.lbl{font-weight:600;color:var(--graphite)}.soa table.recon tr.verified td.amt{font-weight:600;color:var(--ledger)}
 .soa table.recon tr.note td{color:var(--graphite-2);border-bottom:0;font-size:16px}
 .soa table.recon.big td{font-size:24px;line-height:32px;padding:12px 0}
 .soa table.recon.big tr.less td,.soa table.recon.big tr.set td{font-size:19px;line-height:26px}
@@ -63,14 +62,6 @@
 .soa table.measures td.amt{text-align:right;white-space:nowrap;padding-left:24px;width:1%}
 .soa table.measures .lbl small{display:block;font-size:14px;line-height:20px;color:var(--graphite-2);font-weight:500;margin-top:2px;max-width:52ch}
 .soa table.measures tr.grp th{text-align:left;font-size:14px;line-height:20px;font-weight:600;color:var(--graphite);padding:28px 0 8px;border-bottom:1px solid var(--graphite)}
-.soa .tick{display:inline-block;width:16px;height:16px;vertical-align:-1px}
-.soa .tick path{stroke:var(--ledger);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.soa .strike{position:relative;text-decoration:line-through;text-decoration-color:var(--correction);text-decoration-thickness:2px}
-@media (prefers-reduced-motion:no-preference){
-  .soa .strike{text-decoration:none}
-  .soa .strike::after{content:"";position:absolute;left:-3px;right:-3px;top:54%;height:2px;background:var(--correction);transform:scaleX(0);transform-origin:left center;animation:soa-strike .42s .35s ease-out forwards}
-  @keyframes soa-strike{to{transform:scaleX(1)}}
-}
 
 /* Charts */
 .soa figure.chart{margin-top:32px}

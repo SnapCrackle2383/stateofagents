@@ -16,7 +16,6 @@ def fig(x):
     return '<span class="fig">' + re.sub(r'([.,:])', r'<span class="p">\1</span>', x) + '</span>'
 
 
-TICK = '<svg class="tick" viewBox="0 0 16 16" role="img" aria-label="verified"><path d="M2.5 8.8 6.2 12.4 13.6 3.6"/></svg>'
 
 
 # ---------- chart primitives (inline SVG, DESIGN.md section 6) ----------
@@ -197,7 +196,7 @@ def recon_rows(rows, big=False):
         lab, v, kind = row[:3]
         why = row[3] if len(row) > 3 else ''
         if kind == 'claimed':
-            amt = f'<span class="strike">{fig(f"${v:.2f}")}</span>'
+            amt = fig(f"${v:.2f}")
         elif kind == 'verified':
             amt = fig(f"${v:.2f}")
         else:
@@ -205,8 +204,7 @@ def recon_rows(rows, big=False):
         cls = {'claimed': 'claimed', 'less': 'less', 'set': 'less', 'verified': 'verified'}[kind]
         prefix = {'less': 'Less ', 'set': 'Set aside: '}.get(kind, '')
         labtxt = prefix + (lab[0].lower() + lab[1:] if prefix else lab)
-        tk = TICK if kind == 'verified' else ''
-        out.append(f'<tr class="{cls}"><td class="lbl">{e(labtxt)}{f'<small class="why">{e(why)}</small>' if why else ''}</td><td class="amt">{amt}</td><td class="tk">{tk}</td></tr>')
+        out.append(f'<tr class="{cls}"><td class="lbl">{e(labtxt)}{f'<small class="why">{e(why)}</small>' if why else ''}</td><td class="amt">{amt}</td></tr>')
     return ''.join(out)
 
 
@@ -222,7 +220,7 @@ def build():
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
 <aside class="notes">{note("<b>Why set one merchant aside?</b> It took about $1.2M from more than 400 payers in November, nearly five times the organic commerce of every other seller combined. It has no public listing. One unknown merchant should not set the number for an industry.")}
-{note("<b>How to read this page.</b> Struck figures are claimed. Ticked figures survive the filter. Every chart has its numbers underneath.")}</aside>
+{note("<b>How to read this page.</b> Tables start from the total and take out what is not commerce, line by line. The green figure is what is left. Every chart has its numbers underneath.")}</aside>
 </div></section>''')
 
     idx = [("experimentation", "Most of the money was experimentation. That share fell from 73% in May to under a fifth.", "17%"),
