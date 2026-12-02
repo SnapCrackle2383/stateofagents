@@ -9,7 +9,9 @@ Standing report on AI agent payments onchain, by Enterprise Onchain (James Smith
 ## Building
 
 - Source lives in `site/`: `data.py` (every number on the page), `build.py` (renders charts as inline SVG and writes the HTML), `soa.css` (all styles, scoped under `.soa`).
-- `python3 site/build.py` writes `dist/embed.html` (the fragment pasted into the Beehiiv page's custom HTML embed) and `dist/preview.html` (a standalone page for review).
+- `python3 site/build.py` writes `dist/embed.html` (the full page fragment) and `dist/preview.html` (a standalone page for review).
+- The Beehiiv page at enterpriseonchain.com/state-of-agents holds two sections: a custom HTML block containing `dist/loader.html`, which fetches `dist/embed.html` from jsDelivr at a pinned commit, and a native plain-text section of the twelve findings for search and AI readers.
+- To update the page: rebuild, commit and push, then change the commit hash in the loader on the Beehiiv block, update the plain-text section if any finding changed, and publish in Beehiiv.
 - Review with Playwright: `python3 site/shoot.py` renders `dist/preview.html` at 1440px and 390px into `dist/shots/`. Look at the screenshots before shipping.
 
 ## Content rules
