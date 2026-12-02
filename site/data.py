@@ -8,12 +8,12 @@ NOV_RECON = [
     ("Dashboard total, x402 on Base", 1.986, "claimed",
      "Every x402 payment on Base."),
     ("Money sent back to the buyer", -0.137, "less",
-     "The seller pays its own buyers. Tests or rewards farming."),
+     "The seller pays its own buyers. Tests or chasing token rewards."),
     ("Test payments, nothing bought", -0.401, "less",
      "Wallets with fewer than three buyers all month."),
     ("One anonymous seller", -1.200, "set",
      "Real buyers, unknown seller. Counted separately."),
-    ("Real buying by agents", 0.248, "verified",
+    ("Real buying", 0.248, "verified",
      "Sellers with three or more real customers. $1 in every $8."),
 ]
 
@@ -24,7 +24,7 @@ SHORT_M = ["O", "N", "D", "J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N"]
 TOTAL = [3.634, 4.972, 3.250, 1.203, 2.067, 2.276, 1.938, 1.030, 0.789, 0.795, 1.318, 0.723, 1.227, 1.986]
 ORGANIC = [2.409, 1.404, 1.431, 0.485, 0.926, 1.576, 1.409, 0.206, 0.194, 0.233, 0.419, 0.262, 0.205, 1.448]
 COMES_BACK = [1.064, 3.286, 1.637, 0.673, 1.123, 0.418, 0.242, 0.754, 0.490, 0.518, 0.702, 0.263, 0.159, 0.137]
-MERCHANT = [0] * 13 + [1.2]
+MERCHANT = [0] * 13 + [1.2]   # NOTE: ORGANIC for Nov 2026 includes this merchant; subtract MERCHANT before summing
 
 # Finding 2: narrowing measures of lifetime x402 value, $M (not arithmetic deductions)
 # Finding 2: different counts of x402, not deductions from one another. Values in US$ millions.
@@ -38,7 +38,7 @@ REPPEL_SRC = "https://www.youtube.com/watch?v=09JLVuCbXGM&t=303s"
 TRM_SRC = "https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain"
 
 # Finding 3: November value split, % of x402 value on Base
-CONCENTRATION = [("One anonymous seller", 61), ("68 other sellers with 3+ buyers", 15), ("11,485 other wallets", 24)]
+CONCENTRATION = [("One anonymous seller", 60), ("68 other sellers with 3+ buyers", 15), ("11,485 other wallets", 25)]
 
 # Finding 4: Sep to Nov 2026, $K
 CATEGORIES = [("AI computing", 123), ("Crypto token ratings (AX1)", 70), ("Trading tools", 63),
@@ -49,7 +49,7 @@ CATEGORIES = [("AI computing", 123), ("Crypto token ratings (AX1)", 70), ("Tradi
 UNDER10 = [39.3, 47.6, 90.9, 81.4, 62.9, 72.8, 92.1, 89.2, 98.4, 98.1, 97.7, 95.0, 95.8, 98.7]
 
 # Finding 6: weekend day as share of weekday, November 2026
-WEEKEND = [("x402 payments under $1", "8.2M payments", 99), ("Other Base USDC transfers, $10 to $10,000", "62.2M transfers", 76)]
+WEEKEND = [("x402-style payments under $1", "8.2M payments", 99), ("Other Base USDC transfers, $10 to $10,000", "62.2M transfers", 76)]
 
 # Finding 7: facilitator gas, $K and settlements, M
 GAS = [("Oct 2025", 28.1, 4.3), ("Nov 2025", 102.4, 49.1), ("Dec 2025", 16.1, 27.7), ("Jan 2026", 11.5, 6.0),

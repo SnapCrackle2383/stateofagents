@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, '..', 'dist')
 OUT = os.path.join(DIST, 'shots')
 os.makedirs(OUT, exist_ok=True)
-ids = sys.argv[1:] or ['top', 'findings', 'experimentation', 'headline', 'concentration', 'trust', 'cards', 'weekends', 'chains', 'back-office', 'predictions', 'method']
+ids = sys.argv[1:] or ['top', 'findings', 'cards', 'headline', 'experimentation', 'concentration', 'purchases', 'trust', 'chains', 'mpp', 'gas', 'weekends', 'retention', 'back-office', 'predictions', 'method']
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
     for name, vw, vh in [('d', 1440, 900), ('m', 390, 844)]:
