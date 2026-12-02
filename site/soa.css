@@ -1,0 +1,154 @@
+/* State of Agents. Follows DESIGN.md (Reconciliation). Everything is scoped under .soa. */
+.soa{--paper:#F7F7F4;--graphite:#2B2B2B;--graphite-2:#5E5E58;--pencil:#9A9A94;--rule:#DCDCD5;--ledger:#2F6B4F;--correction:#C8352B;
+  --grot:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;--serif:'Source Serif 4',Georgia,serif;
+  background:var(--paper);color:var(--graphite);font-family:var(--serif);font-size:19px;line-height:31px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;text-align:left}
+.soa *,.soa *::before,.soa *::after{box-sizing:border-box}
+.soa h1,.soa h2,.soa h3,.soa p,.soa ol,.soa ul,.soa dl,.soa dd,.soa figure,.soa blockquote,.soa table{margin:0;padding:0}
+.soa a{color:inherit;text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:1px;text-underline-offset:3px}
+.soa a:hover{text-decoration-color:var(--graphite)}
+.soa a:focus-visible,.soa summary:focus-visible{outline:2px solid var(--graphite);outline-offset:3px}
+.soa .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* Grid: ref 2 / main 7 / notes 3 */
+.soa .row{display:grid;grid-template-columns:2fr 7fr 3fr;column-gap:32px}
+.soa .ref{font-family:var(--grot);font-size:14px;line-height:20px;font-weight:500;color:var(--graphite-2);padding-top:7px}
+.soa .ref b{display:block;font-weight:600;color:var(--graphite);font-size:15px}
+.soa .main{min-width:0}
+.soa .notes{min-width:0;padding-top:6px}
+
+/* Type */
+.soa .title{font-family:var(--grot);font-weight:600;font-size:38px;line-height:44px;letter-spacing:-.01em;max-width:20ch}
+.soa h2{font-family:var(--grot);font-weight:600;font-size:28px;line-height:34px;letter-spacing:-.01em;max-width:28ch}
+.soa h3{font-family:var(--grot);font-weight:600;font-size:19px;line-height:26px}
+.soa p{max-width:66ch;font-variant-numeric:oldstyle-nums proportional-nums}
+.soa p+p{margin-top:16px}
+.soa .lede{font-size:21px;line-height:33px;margin-top:20px;max-width:44ch}
+.soa .meta{font-family:var(--grot);font-size:14px;line-height:20px;font-weight:500;color:var(--graphite-2);margin-top:20px;max-width:none}
+.soa .num{font-family:var(--grot)}
+.soa .fig{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.soa .fig .p{font-variant-numeric:proportional-nums lining-nums}
+.soa .small,.soa .source{font-family:var(--grot);font-size:14px;line-height:20px;font-weight:500;color:var(--graphite-2);font-variant-numeric:lining-nums}
+
+/* Sections */
+.soa .sec{padding:96px 0;border-top:1px solid var(--rule)}
+.soa .sec:first-child{border-top:0}
+.soa .open{padding:88px 0 96px}
+.soa .main>h2+*{margin-top:24px}
+.soa .main>*+p,.soa .main>p+*{margin-top:20px}
+.soa .figure-line{font-family:var(--grot);font-size:22px;line-height:30px;font-weight:500;margin-top:20px;max-width:46ch}
+.soa .figure-line strong{font-weight:600}
+.soa .figure-line .v{color:var(--ledger)}
+
+/* Reconciliation (signature) */
+.soa table.recon{border-collapse:collapse;width:100%;font-family:var(--grot);font-variant-numeric:lining-nums}
+.soa table.recon caption{caption-side:top;text-align:left;font-size:14px;line-height:20px;font-weight:500;color:var(--graphite-2);padding-bottom:10px}
+.soa table.recon td{padding:9px 0;border-bottom:1px solid var(--rule);font-size:19px;line-height:26px;font-weight:500;vertical-align:baseline}
+.soa table.recon td.amt{text-align:right;white-space:nowrap;padding-left:24px;width:1%}
+.soa table.recon td.tk{width:28px;padding-left:10px;text-align:left}
+.soa table.recon .lbl small{display:block;font-size:14px;line-height:20px;color:var(--graphite-2);font-weight:500}
+.soa table.recon tr.less td.lbl{padding-left:20px;color:var(--graphite-2)}
+.soa table.recon tr.less td.amt{color:var(--graphite-2)}
+.soa table.recon tr.claimed td.amt .strike{color:var(--graphite-2)}
+.soa table.recon tr.verified td{border-bottom:3px double var(--graphite);border-top:1px solid var(--graphite)}
+.soa table.recon tr.verified td.lbl,.soa table.recon tr.verified td.amt{font-weight:600;color:var(--graphite)}
+.soa table.recon tr.note td{color:var(--graphite-2);border-bottom:0;font-size:16px}
+.soa table.recon.big td{font-size:24px;line-height:32px;padding:12px 0}
+.soa table.recon.big tr.less td,.soa table.recon.big tr.set td{font-size:19px;line-height:26px}
+.soa .tick{display:inline-block;width:16px;height:16px;vertical-align:-1px}
+.soa .tick path{stroke:var(--ledger);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.soa .strike{position:relative;text-decoration:line-through;text-decoration-color:var(--correction);text-decoration-thickness:2px}
+@media (prefers-reduced-motion:no-preference){
+  .soa .strike{text-decoration:none}
+  .soa .strike::after{content:"";position:absolute;left:-3px;right:-3px;top:54%;height:2px;background:var(--correction);transform:scaleX(0);transform-origin:left center;animation:soa-strike .42s .35s ease-out forwards}
+  @keyframes soa-strike{to{transform:scaleX(1)}}
+}
+
+/* Charts */
+.soa figure.chart{margin-top:32px}
+.soa figure.chart .cap{font-family:var(--grot);font-size:15px;line-height:22px;font-weight:600;color:var(--graphite)}
+.soa figure.chart .cap span{display:block;font-weight:500;color:var(--graphite-2);font-size:14px;line-height:20px}
+.soa figure.chart svg{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.soa figure.chart .m{display:none}
+.soa figure.chart figcaption{margin-top:12px}
+.soa figure.chart svg{fill:var(--graphite-2);font-size:13px;font-weight:500}
+.soa figure.chart svg.m{font-size:12px}
+.soa svg text{font-family:var(--grot);font-variant-numeric:lining-nums}
+
+.soa .legend{margin-top:10px;display:flex;flex-wrap:wrap;column-gap:18px;row-gap:2px}
+.soa .legend .li{white-space:nowrap}
+
+/* Data tables */
+.soa details.data{margin-top:12px;font-family:var(--grot);font-size:14px;line-height:20px}
+.soa details.data summary{cursor:pointer;font-weight:600;color:var(--graphite);list-style:none;display:inline-block;text-decoration:underline;text-decoration-color:var(--pencil);text-underline-offset:3px}
+.soa details.data summary::-webkit-details-marker{display:none}
+.soa details.data[open] summary{text-decoration-color:var(--graphite)}
+.soa table.d{border-collapse:collapse;margin-top:12px;width:100%;max-width:560px;font-variant-numeric:lining-nums}
+.soa table.d th,.soa table.d td{text-align:right;padding:5px 0 5px 16px;border-bottom:1px solid var(--rule);font-weight:500}
+.soa table.d th{color:var(--graphite-2);font-weight:500}
+.soa table.d th:first-child,.soa table.d td:first-child{text-align:left;padding-left:0}
+
+/* Notes and quotes */
+.soa .note{font-family:var(--grot);font-size:14px;line-height:21px;font-weight:500;color:var(--graphite-2)}
+.soa .note+.note,.soa .note+blockquote,.soa blockquote+.note{margin-top:24px}
+.soa .note b{color:var(--graphite);font-weight:600}
+.soa blockquote{position:relative;padding-top:18px}
+.soa blockquote::before{content:"";position:absolute;top:0;left:0;width:32px;height:2px;background:var(--graphite)}
+.soa blockquote p{font-family:var(--serif);font-style:italic;font-size:20px;line-height:30px;max-width:none}
+.soa blockquote footer{font-family:var(--grot);font-size:14px;line-height:20px;font-weight:500;color:var(--graphite-2);margin-top:10px}
+.soa .main blockquote{margin-top:40px;max-width:44ch}
+.soa .main blockquote p{font-size:24px;line-height:34px}
+
+/* Index (short version) */
+.soa table.index{border-collapse:collapse;width:100%;font-family:var(--grot);font-variant-numeric:lining-nums}
+.soa table.index td,.soa table.index th{border-bottom:1px solid var(--rule);padding:12px 0;vertical-align:baseline;font-size:17px;line-height:24px;font-weight:500;text-align:left}
+.soa table.index th{font-weight:500;color:var(--graphite-2);width:36px}
+.soa table.index td.k{text-align:right;white-space:nowrap;padding-left:24px;font-weight:600}
+.soa table.index a{text-decoration:none}
+.soa table.index a:hover{text-decoration:underline}
+
+/* Back office figures and predictions */
+.soa table.facts{border-collapse:collapse;width:100%;margin-top:28px;font-family:var(--grot);font-variant-numeric:lining-nums}
+.soa table.facts td{border-bottom:1px solid var(--rule);padding:12px 0;vertical-align:baseline;font-size:17px;line-height:24px;font-weight:500}
+.soa table.facts td.k{font-size:24px;line-height:30px;font-weight:600;width:140px;padding-right:24px}
+.soa table.facts td small{display:block;color:var(--graphite-2);font-size:14px;line-height:20px}
+.soa table.pred{border-collapse:collapse;width:100%;margin-top:28px}
+.soa table.pred th{font-family:var(--grot);font-size:14px;line-height:20px;font-weight:500;color:var(--graphite-2);text-align:left;padding:0 0 10px;border-bottom:1px solid var(--graphite)}
+.soa table.pred td{border-bottom:1px solid var(--rule);padding:16px 24px 16px 0;vertical-align:top;font-size:17px;line-height:27px}
+.soa table.pred td.c{font-family:var(--grot);font-weight:600;font-size:15px;white-space:nowrap}
+.soa table.pred td.t{font-family:var(--grot);font-size:14px;line-height:21px;font-weight:500;color:var(--graphite-2);padding-right:0}
+.soa dl.method{font-family:var(--grot);font-size:15px;line-height:23px;margin-top:24px}
+.soa dl.method dt{font-weight:600;margin-top:16px}
+.soa dl.method dd{color:var(--graphite-2);font-weight:500;max-width:70ch}
+
+/* Responsive */
+@media (max-width:1080px){
+  .soa .row{grid-template-columns:7fr 3fr}
+  .soa .ref{grid-column:1/-1;padding:0 0 16px;display:flex;gap:10px;align-items:baseline}
+  .soa .ref b{display:inline}
+}
+@media (max-width:860px){
+  .soa{font-size:17px;line-height:28px}
+  .soa .wrap{padding:0 20px}
+  .soa .row{grid-template-columns:1fr}
+  .soa .notes{margin-top:32px;padding:0 0 0 20px;border-left:1px solid var(--rule)}
+  .soa .sec{padding:64px 0}
+  .soa .open{padding:48px 0 64px}
+  .soa .title{font-size:30px;line-height:36px}
+  .soa h2{font-size:23px;line-height:30px}
+  .soa .lede{font-size:19px;line-height:29px}
+  .soa .figure-line{font-size:19px;line-height:27px}
+  .soa table.recon td{font-size:16px;line-height:23px}
+  .soa table.recon.big td{font-size:19px;line-height:26px}
+  .soa table.recon.big tr.less td,.soa table.recon.big tr.set td{font-size:16px;line-height:23px}
+  .soa table.recon tr.less td.lbl{padding-left:12px}
+  .soa .main blockquote p{font-size:20px;line-height:30px}
+  .soa table.index td,.soa table.index th{font-size:16px;line-height:23px}
+.soa table.facts td.k{width:84px;font-size:20px;padding-right:14px}
+  .soa table.pred,.soa table.pred tbody,.soa table.pred tr,.soa table.pred td{display:block;width:100%}
+  .soa table.pred thead{display:none}
+  .soa table.pred tr{border-bottom:1px solid var(--rule);padding:14px 0}
+  .soa table.pred td{border:0;padding:2px 0}
+  .soa figure.chart .d{display:none}
+  .soa figure.chart .m{display:block}
+}
