@@ -226,7 +226,7 @@ def build():
 <li><b>About half</b> of agent payment volume is real commerce. TRM Labs and our count agree.</li>
 <li><b>{min(UNDER10[8:]):.0f}%+</b> of onchain agent payments are under 10 cents.</li>
 <li><b>{RET[-1]:.0f}%</b> of new sellers still earn after three months, up from {RET[0]}%.</li>
-<li><b>Next:</b> bank back offices, inside a mandate.</li>
+<li><b>Next:</b> bank back offices, within rules a person sets.</li>
 </ul>
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
@@ -451,18 +451,18 @@ def build():
         note('Retention can rise for a bad reason: if newcomers stop arriving, survivors look stickier. The test is whether each new cohort is at least as big as the last.')))
 
     # 12 Back office
-    S.append(finding('back-office', 12, 'Next', 'The first serious money will move in the back office, inside a mandate', '$4T',
+    S.append(finding('back-office', 12, 'Next', 'The first serious money will move in the back office, within rules a person sets', '$4T',
         'sits in banks’ pre-funded nostro and vostro accounts (Capgemini). Treat it as a ceiling.',
         ['<b>55%</b> of 1,110 large corporates report reconciliation delays (Capgemini).',
          '<b>90%</b> of 90,000 agent approval recommendations were accepted by people (Ramp).',
-         '<b>First pilot:</b> a Hyundai Card agent on JPMorgan’s Kinexys asked for FX quotes under a mandate. No real money moved.'],
+         '<b>First pilot:</b> a Hyundai Card agent on JPMorgan’s Kinexys asked for FX quotes within limits only the company can approve. No real money moved.'],
         '',
         note('Capgemini does not publish its method for the $4 trillion.') +
         note('Kinexys’ own head of insights says agentic commerce “will not scale on autonomy alone.”')))
 
     # Predictions
     pr = [("By December 2027, more than 5,000 wallets spend $10 or more a month on onchain agent services, and more than 90% of payments are still under 10 cents.", "Medium", "Wallets spending $10+ a month. Around 2,000 today."),
-          ("Through 2027, agents in banks and corporate finance mostly reconcile, position cash and prepare payments inside mandates a person approves, before they move meaningful money alone.", "High", "Announced bank deployments and whether they auto-execute."),
+          ("Through 2027, agents in banks and corporate finance mostly reconcile, position cash and prepare payments within rules a person approves, before they move meaningful money alone.", "High", "Announced bank deployments and whether they auto-execute."),
           ("The first bank to put meaningful money through an agent does it through a card network’s agent program or its own deposit-token rail, with stablecoins behind the scenes.", "Lower", "The rail named in the first bank announcement.")]
     prow = ''.join(f'<tr><td>{e(a)}</td><td class="c">{b}</td><td class="t">{e(c)}</td></tr>' for a, b, c in pr)
     S.append(section('predictions', '', 'Next', 'Three predictions for 2027',
