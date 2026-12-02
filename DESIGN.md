@@ -44,7 +44,9 @@ Scale (desktop / mobile), set on a 4px baseline:
 
 | Role | Family | Size / line-height | Weight | Notes |
 |---|---|---|---|---|
-| Report title | Grotesk | 38/44 · 30/36 | 600 | The largest type on the page. No heading is bigger. |
+| Hero figure | Grotesk | 144/136 · 88/84 | 600 | One number per page, in `--ledger`: the big takeaway, a16z style. Tabular, -0.03em. Not a heading. |
+| Hero line | Grotesk | 28/36 · 21/28 | 500 | One sentence under the hero figure saying what it means. |
+| Report title | Grotesk | 38/44 · 30/36 | 600 | The largest heading on the page. Only the hero figure is bigger. |
 | Finding title (h2) | Grotesk | 28/34 · 23/30 | 600 | States the claim in a sentence, sentence case. |
 | Reconciliation figure | Grotesk | 28/34 · 22/28 | 500 | Tabular. The verified figure is 600. |
 | Sub-head (h3) | Grotesk | 19/26 | 600 | |
@@ -104,6 +106,9 @@ Organic agent commerce          $0.25    (ledger green, 600, double rule above a
 - **Buttons:** only one, the subscribe action, as a graphite text link with underline or the host platform's own signup form. No pill buttons.
 
 ## 8. Writing
+
+- **Skimmable first.** Readers skim and screenshot. Lead with the takeaway, then short bullets that each start with a bold number. One idea per line, no throat-clearing, no hedging words. Detail goes lower down or in notes.
+- **Takeaway list:** up to five bullets under the hero, each a figure in Grotesk 600 followed by one plain sentence in Grotesk 500 19/28. Rules between rows, no bullet glyphs.
 
 - US English, sentence case, no em dashes. Dates as December 2, 2026.
 - Headings state findings ("A few dozen sellers take most of the money"), not topics.

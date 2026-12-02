@@ -210,17 +210,26 @@ def recon_rows(rows, big=False):
 
 def build():
     S = []
+    assert round(NOV_RECON[0][1] / NOV_RECON[-1][1]) == 8, "update the $1 in $8 line"
     # Opening: the reconciliation is the hero.
     S.append(f'''<section class="sec open" id="top" aria-labelledby="top-h"><div class="wrap row">
 <div class="ref">Enterprise Onchain<br>State of Agents</div>
 <div class="main">
 <h1 class="title" id="top-h">State of Agents 2026</h1>
-<p class="lede">x402 lets AI agents pay for things on the web in stablecoins, a few cents at a time. Dashboards count every payment. On Base, more than half of that money since October 2025 was not anyone buying anything. Here is November, line by line.</p>
-<table class="recon big" style="margin-top:40px"><caption>x402 payments on Base, November 2026, US$ millions</caption><tbody>{recon_rows(NOV_RECON)}</tbody></table>
+<p class="hero-fig">{fig(f"${NOV_RECON[-1][1] * 1000:,.0f}K")}</p>
+<p class="hero-line">What AI agents spent buying things over x402 on Base in November. Dashboards said {fig(f"${NOV_RECON[0][1]:.2f}M")}.</p>
+<ul class="take">
+<li><b>$1 in $8</b> on the dashboards was commerce we can verify. The rest: testing, money cycling back, one anonymous merchant.</li>
+<li><b>{min(UNDER10[8:]):.0f}%+</b> of payments are under 10 cents. Agents get errands, not big tickets.</li>
+<li><b>$1B+ a year</b> already goes through agents on cards (Stripe). Onchain: about {fig(f"${ONCHAIN_ANNUAL_M:.0f}M")}.</li>
+<li><b>{RET[-1]:.0f}%</b> of new sellers still earn after three months, up from {RET[0]}%. A market is forming.</li>
+<li><b>Next:</b> bank back offices, inside a mandate. Not shopping.</li>
+</ul>
+<table class="recon big" style="margin-top:56px"><caption>How $1.99M becomes $0.25M. x402 on Base, November 2026, US$ millions</caption><tbody>{recon_rows(NOV_RECON)}</tbody></table>
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
-<aside class="notes">{note("<b>Why set one merchant aside?</b> It took about $1.2M from more than 400 payers in November, nearly five times the organic commerce of every other seller combined. It has no public listing. One unknown merchant should not set the number for an industry.")}
-{note("<b>How to read this page.</b> Tables start from the total and take out what is not commerce, line by line. The green figure is what is left. Every chart has its numbers underneath.")}</aside>
+<aside class="notes">{note("<b>Why set one merchant aside?</b> It took $1.2M from 400+ payers, nearly 5× all other real sellers combined, and has no public listing. One unknown seller should not set the number for an industry.")}
+{note("<b>How to read this page.</b> Green is what is left after the filter. Every chart has its numbers underneath.")}</aside>
 </div></section>''')
 
     idx = [("experimentation", "Most of the money was experimentation. That share fell from 73% in May to under a fifth.", "17%"),

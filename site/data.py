@@ -6,15 +6,15 @@ PUBLISHED = "December 2, 2026"
 # Opening reconciliation: x402 on Base, November 2026, $ millions. Exact arithmetic.
 NOV_RECON = [
     ("Dashboard total, x402 on Base", 1.986, "claimed",
-     "Every x402 payment settled on Base in November, the number public dashboards show."),
+     "Every x402 payment on Base. What dashboards show."),
     ("Money that comes back to the payer", -0.137, "less",
-     "The seller sends the money back out to the wallets that paid it. That is testing, sponsored credit or rewards farming, not sales."),
+     "Seller sends it back to its own buyers. Testing or farming."),
     ("One-off transfers, nothing bought", -0.401, "less",
-     "Payments to wallets with fewer than three buyers all month: tests and transfers, not a business with customers."),
+     "Wallets with fewer than three buyers. No real customers."),
     ("One unlisted merchant", -1.200, "set",
-     "Real buyers, but one anonymous seller paid through what looks like an exchange. Counted as commerce, kept out of the headline."),
+     "Real buyers, unknown seller. Kept out of the headline."),
     ("Organic agent commerce", 0.248, "verified",
-     "Software paying sellers that had three or more real customers. About one dollar in eight of the dashboard total."),
+     "Sellers with three or more real customers. $1 in every $8."),
 ]
 
 # Finding 1: monthly x402 value on Base, $M
