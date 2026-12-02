@@ -47,6 +47,7 @@ Scale (desktop / mobile), set on a 4px baseline:
 | Hero figure | Grotesk | 144/136 · 88/84 | 600 | One number per page, in `--ledger`: the big takeaway, a16z style. Tabular, -0.03em. Not a heading. |
 | Hero line | Grotesk | 28/36 · 21/28 | 500 | One sentence under the hero figure saying what it means. |
 | Report title | Grotesk | 38/44 · 30/36 | 600 | The largest heading on the page. Only the hero figure is bigger. |
+| Key figure | Grotesk | 64/64 · 48/48 | 600 | One per finding, in `--ledger`, under the h2, with a one-line label in Grotesk 500 19/26 beside or under it. |
 | Finding title (h2) | Grotesk | 28/34 · 23/30 | 600 | States the claim in a sentence, sentence case. |
 | Reconciliation figure | Grotesk | 28/34 · 22/28 | 500 | Tabular. The verified figure is 600. |
 | Sub-head (h3) | Grotesk | 19/26 | 600 | |
@@ -108,6 +109,7 @@ Organic agent commerce          $0.25    (ledger green, 600, double rule above a
 ## 8. Writing
 
 - **Skimmable first.** Readers skim and screenshot. Lead with the takeaway, then short bullets that each start with a bold number. One idea per line, no throat-clearing, no hedging words. Detail goes lower down or in notes.
+- **Findings:** each finding is h2 claim, key figure with a one-line label, three bullets, one chart, its data table. No prose paragraphs.
 - **Takeaway list:** up to five bullets under the hero, each a figure in Grotesk 600 followed by one plain sentence in Grotesk 500 19/28. Rules between rows, no bullet glyphs.
 
 - US English, sentence case, no em dashes. Dates as December 2, 2026.

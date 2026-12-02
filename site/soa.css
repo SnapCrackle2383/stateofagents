@@ -23,11 +23,19 @@
 .soa h3{font-family:var(--grot);font-weight:600;font-size:19px;line-height:26px}
 .soa p{max-width:66ch;font-variant-numeric:oldstyle-nums proportional-nums}
 .soa p+p{margin-top:16px}
-.soa .hero-fig{font-family:var(--grot);font-weight:600;font-size:144px;line-height:136px;letter-spacing:-.03em;color:var(--ledger);margin-top:28px;max-width:none;font-variant-numeric:tabular-nums lining-nums}
-.soa .hero-line{font-family:var(--grot);font-weight:500;font-size:28px;line-height:36px;margin-top:16px;max-width:30ch;font-variant-numeric:lining-nums}
-.soa ul.take{list-style:none;margin:40px 0 0;padding:0;font-family:var(--grot);max-width:62ch;border-top:1px solid var(--graphite)}
-.soa ul.take li{font-size:19px;line-height:28px;font-weight:500;padding:12px 0;border-bottom:1px solid var(--rule);font-variant-numeric:lining-nums}
-.soa ul.take li b{font-weight:600;margin-right:6px}
+.soa .hero-line{font-family:var(--grot);font-weight:600;font-size:30px;line-height:38px;margin-top:20px;max-width:26ch;letter-spacing:-.01em}
+.soa .hero-pair{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:28px;border-top:1px solid var(--graphite);padding-top:20px}
+.soa .hero-pair .hero-cell{max-width:none;margin:0}
+.soa .hero-fig{display:block;font-family:var(--grot);font-weight:600;font-size:112px;line-height:108px;letter-spacing:-.03em;color:var(--ledger);font-variant-numeric:tabular-nums lining-nums}
+.soa .hero-fig.g{color:var(--graphite)}
+.soa .hero-lab{display:block;font-family:var(--grot);font-weight:500;font-size:19px;line-height:26px;color:var(--graphite-2);margin-top:8px}
+.soa ul.take{list-style:none;margin:36px 0 0;padding:0;font-family:var(--grot);max-width:62ch;border-top:1px solid var(--graphite)}
+.soa ul.take li,.soa ul.pts li{font-size:19px;line-height:28px;font-weight:500;padding:12px 0;border-bottom:1px solid var(--rule);font-variant-numeric:lining-nums}
+.soa ul.take li b,.soa ul.pts li b{font-weight:600}
+.soa ul.pts{list-style:none;margin:24px 0 0;padding:0;font-family:var(--grot);max-width:62ch;border-top:1px solid var(--rule)}
+.soa .key{margin-top:24px;max-width:none}
+.soa .key-fig{display:block;font-family:var(--grot);font-weight:600;font-size:64px;line-height:64px;letter-spacing:-.02em;color:var(--ledger)}
+.soa .key-lab{display:block;font-family:var(--grot);font-weight:500;font-size:19px;line-height:26px;margin-top:8px;max-width:46ch}
 .soa .lede{font-size:21px;line-height:33px;margin-top:20px;max-width:44ch}
 .soa .meta{font-family:var(--grot);font-size:14px;line-height:20px;font-weight:500;color:var(--graphite-2);margin-top:20px;max-width:none}
 .soa .num{font-family:var(--grot)}
@@ -139,9 +147,13 @@
   .soa .sec{padding:64px 0}
   .soa .open{padding:48px 0 64px}
   .soa .title{font-size:30px;line-height:36px}
-  .soa .hero-fig{font-size:88px;line-height:84px;margin-top:20px}
-  .soa .hero-line{font-size:21px;line-height:28px}
-  .soa ul.take li{font-size:17px;line-height:25px}
+  .soa .hero-line{font-size:24px;line-height:30px}
+  .soa .hero-fig{font-size:64px;line-height:64px}
+  .soa .hero-pair{column-gap:16px}
+  .soa .hero-lab{font-size:15px;line-height:21px}
+  .soa ul.take li,.soa ul.pts li{font-size:17px;line-height:25px}
+  .soa .key-fig{font-size:48px;line-height:48px}
+  .soa .key-lab{font-size:17px;line-height:24px}
   .soa h2{font-size:23px;line-height:30px}
   .soa .lede{font-size:19px;line-height:29px}
   .soa .figure-line{font-size:19px;line-height:27px}

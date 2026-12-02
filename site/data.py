@@ -101,3 +101,11 @@ LINK_FACTS = [("115×", "agentic spend versus September 1 levels"),
 LINK_NOV20_SRC = "https://www.linkedin.com/in/ernie-tedeschi-74ba48b/"
 LINK_REPEAT = [(1, 56), (2, 63), (3, 67), (4, 70), (5, 73), (6, 74), (7, 75), (8, 77), (9, 78)]  # % making at least one more
 LINK_AGENTS = "Muse, Instinct and Grok"
+
+# Chains: x402 value through registered x402scan facilitators, US$ millions (Base: TOTAL; Solana: fee-payer match). Nov 2025 to Nov 2026.
+CH_M = MONTHS[1:]
+CH_SHORT = SHORT_M[1:]
+SOL_TOTAL = [1.09, 6.33, 0.763, 0.194, 0.170, 0.133, 0.134, 0.227, 0.087, 0.450, 0.427, 0.393, 0.279]
+USDC_SHARE = 99.3   # Circle, Q2 2026 results, share of x402 payment volume settled in USDC
+USDC_SRC = "https://crypto.news/usdc-powers-99-3-percent-of-x402-ai-agent-payments/"
+FIREBLOCKS_OCT_K = 274   # Fireblocks, agent payments across 12 chains, October 2026, US$ thousands

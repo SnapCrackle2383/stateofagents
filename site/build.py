@@ -210,47 +210,101 @@ def recon_rows(rows, big=False):
 
 def build():
     S = []
-    assert round(NOV_RECON[0][1] / NOV_RECON[-1][1]) == 8, "update the $1 in $8 line"
     # Opening: the reconciliation is the hero.
+    # ---------- Opening: the big takeaway ----------
     S.append(f'''<section class="sec open" id="top" aria-labelledby="top-h"><div class="wrap row">
 <div class="ref">Enterprise Onchain<br>State of Agents</div>
 <div class="main">
 <h1 class="title" id="top-h">State of Agents 2026</h1>
-<p class="hero-fig">{fig(f"${NOV_RECON[-1][1] * 1000:,.0f}K")}</p>
-<p class="hero-line">What AI agents spent buying things over x402 on Base in November. Dashboards said {fig(f"${NOV_RECON[0][1]:.2f}M")}.</p>
+<p class="hero-line">AI agents already shop. Almost none of it happens onchain yet.</p>
+<div class="hero-pair">
+<p class="hero-cell"><span class="hero-fig g">{fig(f"${LINK_RUN_RATE_M / 1000:.0f}B+")}</span><span class="hero-lab">a year on cards (Stripe)</span></p>
+<p class="hero-cell"><span class="hero-fig">{fig(f"${ONCHAIN_ANNUAL_M:.0f}M")}</span><span class="hero-lab">a year onchain, every chain</span></p>
+</div>
 <ul class="take">
-<li><b>$1 in $8</b> on the dashboards was commerce we can verify. The rest: testing, money cycling back, one anonymous merchant.</li>
-<li><b>{min(UNDER10[8:]):.0f}%+</b> of payments are under 10 cents. Agents get errands, not big tickets.</li>
-<li><b>$1B+ a year</b> already goes through agents on cards (Stripe). Onchain: about {fig(f"${ONCHAIN_ANNUAL_M:.0f}M")}.</li>
-<li><b>{RET[-1]:.0f}%</b> of new sellers still earn after three months, up from {RET[0]}%. A market is forming.</li>
-<li><b>Next:</b> bank back offices, inside a mandate. Not shopping.</li>
+<li><b>About $250K a month</b> of real agent commerce onchain. Fireblocks counts the same order across 12 chains.</li>
+<li><b>About half</b> of agent payment volume is real commerce. TRM Labs and our count agree.</li>
+<li><b>{min(UNDER10[8:]):.0f}%+</b> of onchain agent payments are under 10 cents.</li>
+<li><b>{RET[-1]:.0f}%</b> of new sellers still earn after three months, up from {RET[0]}%.</li>
+<li><b>Next:</b> bank back offices, inside a mandate.</li>
 </ul>
-<table class="recon big" style="margin-top:56px"><caption>How $1.99M becomes $0.25M. x402 on Base, November 2026, US$ millions</caption><tbody>{recon_rows(NOV_RECON)}</tbody></table>
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
-<aside class="notes">{note("<b>Why set one merchant aside?</b> It took $1.2M from 400+ payers, nearly 5× all other real sellers combined, and has no public listing. One unknown seller should not set the number for an industry.")}
-{note("<b>How to read this page.</b> Green is what is left after the filter. Every chart has its numbers underneath.")}</aside>
+<aside class="notes">{note("<b>Read the gap as an order of magnitude.</b> Stripe has not said what window its run rate uses, and it counts purchases agents complete. Onchain is organic commerce after filtering, annualized.")}
+{note("<b>How to read this page.</b> Twelve findings, one number each. Every chart has its numbers underneath.")}</aside>
 </div></section>''')
 
-    idx = [("experimentation", "Most of the money was experimentation. That share fell from 73% in May to under a fifth.", "17%"),
-           ("headline", "About half of x402 volume has been commerce. Since May, a third or less.", "42%"),
-           ("concentration", "Fewer than 1% of recipients take three quarters of the money, most of it one merchant.", "69"),
-           ("purchases", "Agents buy compute, trading signals and token roasts, a cent at a time.", "$123K"),
-           ("trust", "Onchain, payments are getting smaller. Nobody trusts an agent with real money there yet.", "95%+"),
-           ("cards", "Off-chain, agents already shop at scale, on cards: Stripe reports a run rate above $1 billion.", ">$1B"),
-           ("weekends", "Agents pay as often at weekends as on weekdays.", "99%"),
-           ("gas", "Facilitators have paid the gas so buyers pay none.", "$246K"),
-           ("chains", "Base is the market. Elsewhere, the counts are farmed.", "$122K"),
-           ("mpp", "MPP on Tempo is a small, steady second rail.", "$11.3K"),
-           ("retention", "Sellers are starting to stick.", "39%"),
-           ("back-office", "The first serious money will move in the back office, inside a mandate.", "$4T")]
+    idx = [("cards", "AI agents already shop at scale, on cards.", ">$1B"),
+           ("headline", "About half of agent payment volume is real commerce.", "~50%"),
+           ("experimentation", "The experiments are fading.", "17%"),
+           ("concentration", "A few dozen sellers take most of the money.", "69"),
+           ("purchases", "Agents buy compute, data and trading signals, a cent at a time.", "$123K"),
+           ("trust", "Payments are getting smaller, not bigger.", "95%+"),
+           ("chains", "Base carries most x402 money, and it settles in USDC.", "88%"),
+           ("mpp", "MPP on Tempo is small and steady.", "$11.3K"),
+           ("gas", "Someone else pays the gas.", "$246K"),
+           ("weekends", "Agent payments don’t take weekends off.", "99%"),
+           ("retention", "The sellers are starting to stick.", "39%"),
+           ("back-office", "The first serious money will move in the back office.", "$4T")]
     rows = ''.join(f'<tr><th scope="row">{i + 1}</th><td><a href="#{a}">{e(s)}</a></td><td class="k">{fig(k)}</td></tr>' for i, (a, s, k) in enumerate(idx))
     S.append(f'''<section class="sec" id="findings" aria-labelledby="findings-h"><div class="wrap row"><div class="ref">Index</div>
-<div class="main"><h2 id="findings-h">Twelve findings from a year of agent payments</h2>
+<div class="main"><h2 id="findings-h">Twelve findings</h2>
 <table class="index" style="margin-top:28px"><tbody>{rows}</tbody></table></div>
-<aside class="notes">{note("Each finding has one chart and one number. The number in the right column is the one to remember.")}</aside></div></section>''')
+<aside class="notes"></aside></div></section>''')
 
-    # 1
+    def finding(sid, n, topic, title, key, label, pts, rest='', notes=''):
+        lis = ''.join(f'<li>{p}</li>' for p in pts)
+        main = (f'<p class="key"><span class="key-fig">{fig(key)}</span><span class="key-lab">{label}</span></p>'
+                f'<ul class="pts">{lis}</ul>{rest}')
+        return section(sid, n, topic, title, main, notes)
+
+    # 1 Cards
+    cmp_rows = [('Stripe Link, purchases agents completed', LINK_RUN_RATE_M, C['graphite']), ('Onchain agent commerce, every chain', ONCHAIN_ANNUAL_M, C['ledger'])]
+    lab6c = 'Agent commerce a year, US$ millions: cards versus onchain'
+    lab6r = 'Share of Link agent shoppers making at least one more agentic purchase, by purchases already made'
+    S.append(finding('cards', 1, 'How big', 'AI agents already shop at scale, on cards', '$1B+',
+        'a year: Stripe’s run rate for purchases agents complete with Link, three months after launch.',
+        [f'<b>About {fig(f"${ONCHAIN_ANNUAL_M:.0f}M")} a year</b> onchain, every chain combined.',
+         '<b>4.5×</b> the October daily average on Black Friday, the busiest day yet. 41% of shoppers were new.',
+         '<b>56%</b> of people who buy once through an agent buy again. After nine purchases, 78% buy a tenth.'],
+        chart('Cards carry hundreds of times more agent spending', 'Agent commerce a year, US$ millions',
+              hbars(cmp_rows, 620, lab6c, lambda v: f'>${v:,.0f}M' if v >= 1000 else f'${v:.0f}M', lw=270, bar=22), hbars(cmp_rows, 350, lab6c, lambda v: f'>${v:,.0f}M' if v >= 1000 else f'${v:.0f}M', bar=20),
+              f'Sources: Stripe, posted by <a href="{LINK_SRC}">Ernie Tedeschi</a>, December 2, 2026; Enterprise Onchain ($200K to $260K a month, annualized).',
+              dtable('Agent commerce a year', ['Rail', 'US$ millions'], [['Stripe Link, agent-completed purchases', 'more than 1,000'], ['Onchain, organic commerce', 'about 3']])) +
+        chart('The more people buy through an agent, the more they come back', 'Share making one more agentic purchase, by purchases already made, %. Axis starts at 50%',
+              line([str(n_) for n_, _ in LINK_REPEAT], [v for _, v in LINK_REPEAT], 620, 200, lab6r, 80, [50, 60, 70, 80], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', ymin=50),
+              line([str(n_) for n_, _ in LINK_REPEAT], [v for _, v in LINK_REPEAT], 350, 170, lab6r, 80, [50, 65, 80], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', ymin=50),
+              f'First agentic purchase before October 15, data to November 15, 2026. Source: Stripe, posted by <a href="{LINK_NOV20_SRC}">Ernie Tedeschi</a>, November 20, 2026.',
+              dtable('Repeat agentic purchases on Link', ['Purchases already made', 'Made at least one more'], [[n_, f'{v}%'] for n_, v in LINK_REPEAT])),
+        note('Stripe has not said what window the run rate is annualized from. Treat the gap as an order of magnitude.') +
+        note(f'Link is Stripe’s wallet, with 250 million+ users. Its agent wallet pays for personal agents including {LINK_AGENTS}.')))
+
+    # 2 Half is real
+    eo_total = sum(TOTAL)
+    eo_comm = sum(ORGANIC) - sum(MERCHANT)
+    eo_share = round(100 * eo_comm / eo_total)
+    assert eo_share == 42
+    since_may = [(o - m) / t for o, m, t in zip(ORGANIC[7:], MERCHANT[7:], TOTAL[7:])]
+    assert max(since_may) < 0.37
+    def mrow(label, sub, v, pre=''):
+        return (f'<tr class="m"><td class="lbl">{e(label)}<small>{e(sub)}</small></td>'
+                f'<td class="amt">{e(pre)}{fig(f"${v:,.0f}M" if v >= 100 else f"${v:,.1f}M")}</td></tr>')
+    m_others = ''.join(mrow(*r) for r in MEASURES_OTHERS)
+    m_eo = (mrow('Settled on Base by known facilitators', 'October 2025 to November 2026.', eo_total)
+            + mrow(f'Of which commerce ({eo_share}%)', 'Sellers with three or more buyers, money that came back removed, one unlisted merchant left out.', eo_comm))
+    S.append(finding('headline', 2, 'Is it real?', 'About half of agent payment volume is real commerce', '~50%',
+        'of x402 value is commerce, by TRM Labs’ filter and by ours.',
+        ['<b>TRM Labs:</b> $25.6M of $52.7M, Base, Solana and Polygon since May 2025.',
+         f'<b>Enterprise Onchain:</b> {fig(f"${eo_comm:,.1f}M")} of {fig(f"${eo_total:,.1f}M")}, Base since October 2025. A third or less every month since May.',
+         '<b>About $250M</b> is x402’s total payment volume, per its creator. That is money moved, not demand.'],
+        f'''<table class="measures" style="margin-top:32px"><caption>x402 by who is counting, US$ millions. Separate measures, not deductions.</caption>
+<tbody>{m_others}<tr class="grp"><th colspan="2" scope="rowgroup">Enterprise Onchain</th></tr>{m_eo}</tbody></table>
+<details class="data"><summary>Show the numbers</summary><table class="d"><caption class="small" style="text-align:left;padding:6px 0">Enterprise Onchain, x402 on Base, US$ millions</caption><thead><tr><th scope="col">Month</th><th scope="col">Settled</th><th scope="col">Commerce</th><th scope="col">Share</th></tr></thead><tbody>{''.join(f'<tr><td>{mo}</td><td>{t:.2f}</td><td>{o - m:.2f}</td><td>{round(100 * (o - m) / t)}%</td></tr>' for mo, t, o, m in zip(MONTHS, TOTAL, ORGANIC, MERCHANT))}<tr><td><b>Total</b></td><td><b>{eo_total:.2f}</b></td><td><b>{eo_comm:.2f}</b></td><td><b>{eo_share}%</b></td></tr></tbody></table></details>''',
+        note('a16z’s Noah Levine showed a reported $24M month of x402 shrinking to $1.6M after a wash filter (March).') +
+        note('Coinbase’s CFO told investors payments are “not yet material” (October).') +
+        note(f'Sources: <a href="{REPPEL_SRC}">Erik Reppel at Ai4</a>, October 30, 2026; <a href="{TRM_SRC}">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026.')))
+
+    # 3 Experiments fading (Base)
     other = [max(tt - o - c, 0) for tt, o, c in zip(TOTAL, ORGANIC, COMES_BACK)]
     org_ex = [o - m for o, m in zip(ORGANIC, MERCHANT)]
     ser = [(org_ex, C['ledger'], 'fill'), (MERCHANT, C['ledger'], 'outline'), (other, C['pencil'], 'fill'), (COMES_BACK, C['correction'], 'fill')]
@@ -260,180 +314,150 @@ def build():
     li = lambda col, g, txt: f'<span class="li"><span style="color:{col}">{g}</span> {txt}</span>'
     legend = ('<p class="small legend">' + li(C['ledger'], '■', 'Organic commerce') + li(C['ledger'], '□', 'One unlisted merchant')
               + li(C['pencil'], '■', 'One-off transfers') + li(C['correction'], '■', 'Money that comes back') + '</p>')
-    S.append(section('experimentation', 1, 'Is it real?', 'Most agent payment volume has been experimentation, and that is fading',
-        f'''<p class="figure-line">Money coming back to the payer was <strong>73%</strong> of x402 value on Base in May. In November it was <strong class="v">17%</strong>, leaving out one large merchant (7% with it).</p>
-<p>A seller's revenue flows out and funds the buyers who paid it: testing, sponsored credit or incentive farming. Count one-off transfers as experimentation too and it is just over half of all value since October 2025. Since May's peak it has fallen to under a fifth. That drop is the first sign of a market.</p>
-{chart('Most of the money came back to the payer, until this summer', 'Monthly x402 value on Base, US$ millions',
-       columns(MONTHS, ser, 620, 260, lab1, 5, [0, 1, 2, 3, 4, 5], lambda v: f'${v}M', short=SHORT_M),
-       columns(MONTHS, ser, 350, 200, lab1, 5, [0, 1, 2, 3, 4, 5], lambda v: f'{v}', xlab_every=2, short=SHORT_M),
-       'Source: Enterprise Onchain analysis of Base USDC settled by the 129 x402scan registry facilitators, as of ' + AS_OF + '.', t1).replace('</div><svg', '</div>' + legend + '<svg', 1)}''',
+    S.append(finding('experimentation', 3, 'Is it real?', 'The experiments are fading', '17%',
+        'of x402 value on Base came back to the payer in November, down from 73% in May.',
+        ['<b>Money that comes back:</b> a seller funds its own buyers. Testing, credits or farming.',
+         '<b>One-off transfers</b> fill part of the gap: $0.40M in November.',
+         '<b>One anonymous merchant</b> took $1.2M from 400+ payers. Set aside, not deleted.'],
+        chart('Most of the money came back to the payer, until this summer', 'Monthly x402 value on Base, US$ millions',
+              columns(MONTHS, ser, 620, 260, lab1, 5, [0, 1, 2, 3, 4, 5], lambda v: f'${v}M', short=SHORT_M),
+              columns(MONTHS, ser, 350, 200, lab1, 5, [0, 1, 2, 3, 4, 5], lambda v: f'{v}', xlab_every=2, short=SHORT_M),
+              'Source: Enterprise Onchain analysis of Base USDC settled by the 129 x402scan registry facilitators, as of ' + AS_OF + '.', t1).replace('</div><svg', '</div>' + legend + '<svg', 1) +
+        f'<table class="recon big" style="margin-top:40px"><caption>November 2026 on Base, line by line, US$ millions</caption><tbody>{recon_rows(NOV_RECON)}</tbody></table>',
         quote('ragsdale')))
 
-    # 2
-    eo_total = sum(TOTAL)
-    eo_comm = sum(ORGANIC) - sum(MERCHANT)
-    eo_share = round(100 * eo_comm / eo_total)
-    assert eo_share == 42, 'update the index figure for finding 2'
-    since_may = [(o - m) / t for o, m, t in zip(ORGANIC[7:], MERCHANT[7:], TOTAL[7:])]
-    assert max(since_may) < 0.37, 'the "a third or less" line no longer holds'
-    def mrow(label, sub, v, pre=''):
-        return (f'<tr class="m"><td class="lbl">{e(label)}<small>{e(sub)}</small></td>'
-                f'<td class="amt">{e(pre)}{fig(f"${v:,.0f}M" if v >= 100 else f"${v:,.1f}M")}</td></tr>')
-    m_others = ''.join(mrow(*r) for r in MEASURES_OTHERS)
-    m_eo = (mrow('Settled on Base by known facilitators', f'October 2025 to November 2026. The 129 facilitators in the x402scan registry.', eo_total)
-            + mrow(f'Of which commerce ({eo_share}%)', 'Payments to sellers with three or more buyers, after removing money that came back to the payer and leaving out one unlisted merchant.', eo_comm))
-    S.append(section('headline', 2, 'Is it real?', 'About half of x402 volume has been commerce. Since May, a third or less',
-        f'''<p class="figure-line">Two independent filters land close together: TRM Labs keeps <strong>$25.6M</strong> of $52.7M as commerce. Ours keeps <strong class="v">{fig(f"${eo_comm:,.1f}M")}</strong> of {fig(f"${eo_total:,.1f}M")} on Base.</p>
-<table class="measures" style="margin-top:28px"><caption>x402 by who is counting and what they count, US$ millions. These are separate measures with different windows and chains, not deductions from one another.</caption>
-<tbody>{m_others}<tr class="grp"><th colspan="2" scope="rowgroup">Enterprise Onchain</th></tr>{m_eo}</tbody></table>
-<p>The protocol’s creator puts total payment volume at about $250M, and nothing here disputes that: it is the right number for how much money x402 has moved. It is not a measure of demand. A seller paying its own buyers, or a script testing an endpoint, moves money without anyone buying anything. Filter for commerce and roughly half the value is left, by TRM’s method and by ours. Since May 2026 it has been a third or less in every month. Organic agent commerce on Base now runs at $200,000 to $260,000 a month.</p>
-<details class="data"><summary>Show the numbers</summary><table class="d"><caption class="small" style="text-align:left;padding:6px 0">Enterprise Onchain, x402 on Base, US$ millions</caption><thead><tr><th scope="col">Month</th><th scope="col">Settled</th><th scope="col">Commerce</th><th scope="col">Share</th></tr></thead><tbody>{''.join(f'<tr><td>{mo}</td><td>{t:.2f}</td><td>{o - m:.2f}</td><td>{round(100 * (o - m) / t)}%</td></tr>' for mo, t, o, m in zip(MONTHS, TOTAL, ORGANIC, MERCHANT))}<tr><td><b>Total</b></td><td><b>{eo_total:.2f}</b></td><td><b>{eo_comm:.2f}</b></td><td><b>{eo_share}%</b></td></tr></tbody></table></details>''',
-        note('In March, a16z’s Noah Levine showed a widely reported $24M month of x402 shrinking to $1.6M after a wash filter.') +
-        note('In October, Coinbase’s CFO told investors payments are “not yet material” to its financials.') +
-        note(f'Sources: <a href="{REPPEL_SRC}">Erik Reppel at Ai4</a>, October 30, 2026; <a href="{TRM_SRC}">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026; Enterprise Onchain analysis of Base, as of {AS_OF}.')))
-
-    # 3
-    conc = [(CONCENTRATION[0][0], CONCENTRATION[0][1], C['ledger']), (CONCENTRATION[1][0], CONCENTRATION[1][1], '#6E9A84'), (CONCENTRATION[2][0], CONCENTRATION[2][1], C['pencil'])]
+    # 4 Concentration
     conc = [(CONCENTRATION[0][0], 61, C['ledger'], 'outline'), (CONCENTRATION[1][0], 15, C['ledger'], 'fill'), (CONCENTRATION[2][0], 24, C['pencil'], 'fill')]
     lab3 = 'Share of November x402 value on Base by recipient group'
-    S.append(section('concentration', 3, 'Who gets paid', 'A few dozen sellers take most of the money',
-        f'''<p class="figure-line"><strong>69 of 11,554</strong> recipients earned $100 from three or more buyers in November. They took 76% of the value, most of it one unlisted merchant. Without it, the other 68 took 39%.</p>
-<p>Thousands of services have put a price on an endpoint. A few dozen have customers. The median recipient earned less than a dollar.</p>
-{chart('One merchant and 68 sellers took three quarters of the value', 'Share of November x402 value on Base, by recipient group',
-       stack100(conc, 620, lab3), stack100(conc, 350, lab3),
-       'Source: Enterprise Onchain analysis of Base x402 settlements, November 2026.',
-       dtable('November 2026', ['Group', 'Recipients', 'Share of value'], [['One unlisted merchant', '1', '61%'], ['Other sellers with $100+ from 3+ buyers', '68', '15%'], ['All other recipients', '11,485', '24%']]))}''',
+    S.append(finding('concentration', 4, 'Who gets paid', 'A few dozen sellers take most of the money', '69',
+        'of 11,554 recipients earned $100 from three or more buyers in November.',
+        ['<b>76%</b> of the value went to them, 61% to one unlisted merchant.',
+         '<b>39%</b> went to the other 68 alone, without that merchant.',
+         '<b>Under $1</b> is what the median recipient earned.'],
+        chart('One merchant and 68 sellers took three quarters of the value', 'Share of November x402 value on Base, by recipient group',
+              stack100(conc, 620, lab3), stack100(conc, 350, lab3),
+              'Source: Enterprise Onchain analysis of Base x402 settlements, November 2026.',
+              dtable('November 2026', ['Group', 'Recipients', 'Share of value'], [['One unlisted merchant', '1', '61%'], ['Other sellers with $100+ from 3+ buyers', '68', '15%'], ['All other recipients', '11,485', '24%']])),
         quote('hamas')))
 
-    # 4
+    # 5 Purchases
     cats = [(a, v, C['ledger']) for a, v in CATEGORIES]
     lab4 = 'Organic agent commerce on Base by category, September to November 2026'
     kf = lambda v: f'${v:,.0f}K' if v >= 10 else f'${v:.1f}K'
-    S.append(section('purchases', 4, 'What agents buy', 'Agents buy compute, trading signals and token roasts',
-        f'''<p class="figure-line"><strong>$123,000</strong> went to AI compute from September to November, most of it one inference gateway with 33 buyers.</p>
-<p>Among trading services, Cluster Protocol took $59,000 from 712 payers. The most-used service is AX1's Token Verdict, which charges 2 cents for an AI grade of a crypto token, roast included. Since launch it has served 5.3 million requests to about 18,300 buyers. About 40% of the value went to sellers with no public listing. The commerce is real. Much of it is still anonymous.</p>
-{chart('Compute leads; trading has the most buyers', 'Organic agent commerce on Base by category, September to November 2026, US$',
-       hbars(cats, 620, lab4, kf, lw=210), hbars(cats, 350, lab4, kf),
-       'Source: Enterprise Onchain analysis; categories from x402scan listings of the top 40 sellers, excluding the unlisted merchant.',
-       dtable('September to November 2026', ['Category', 'Value'], [[a, kf(v)] for a, v in CATEGORIES]))}''',
-        note('A machine paying to have a token roasted is a very 2026 sentence.')))
+    S.append(finding('purchases', 5, 'What agents buy', 'Agents buy compute, data and trading signals, a cent at a time', '$123K',
+        'went to AI compute from September to November, most of it one inference gateway.',
+        ['<b>5.3M requests</b> to the most-used service, AX1’s Token Verdict: 2 cents for an AI grade of a crypto token.',
+         '<b>$59K</b> from 712 payers to Cluster Protocol, the top trading service.',
+         '<b>~40%</b> of the value went to sellers with no public listing.'],
+        chart('Compute leads; trading has the most buyers', 'Organic agent commerce on Base by category, September to November 2026, US$',
+              hbars(cats, 620, lab4, kf, lw=210), hbars(cats, 350, lab4, kf),
+              'Source: Enterprise Onchain analysis; categories from x402scan listings of the top 40 sellers, excluding the unlisted merchant.',
+              dtable('September to November 2026', ['Category', 'Value'], [[a, kf(v)] for a, v in CATEGORIES]))))
 
-    # 5
+    # 6 Payment size
     lab5 = 'Share of x402 payments on Base under 10 cents, by month'
-    S.append(section('trust', 5, 'Trust', 'Onchain, payments are getting smaller, not bigger',
-        f'''<p class="figure-line"><strong>95% or more</strong> of x402 payments have been under 10 cents in every month since June. In October 2025 it was 39%.</p>
-<p>If owners trusted agents more, payments would get bigger. They got smaller. The median paying wallet spends 5 to 40 cents a month; about 2,000 wallets spend $10 or more. Visa and Artemis found about 4,000 wallets drive 90% of adjusted x402 spending. Only 23% of Americans trust AI to make payments for them.</p>
-{chart('Agent payments shrank to cents', 'Share of x402 payments on Base under 10 cents, %',
-       line(MONTHS, UNDER10, 620, 240, lab5, 100, [0, 25, 50, 75, 100], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v:.0f}%', short=SHORT_M),
-       line(MONTHS, UNDER10, 350, 190, lab5, 100, [0, 50, 100], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v:.0f}%', short=SHORT_M, xlab_every=2),
-       'Sources: Enterprise Onchain analysis of Base x402; <a href="https://investor.visa.com/news/news-details/2026/New-Visa-Research-Finds-Consumer-Trust-is-Accelerating-the-Path-to-Agentic-Commerce/default.aspx">Visa Trust Index</a>, September 9, 2026.',
-       dtable('Share of payments under 10 cents', ['Month', 'Share'], [[m, f'{v}%'] for m, v in zip(MONTHS, UNDER10)]))}
-{quote('neville')}''',
-        note('Uber counted four agent-booked rides in a Halloween week of about 320 million trips.') +
-        note('JPMorgan stopped AI agents from using customers’ Chase credit cards in November.') +
-        note('Anchorage Digital’s agent wallet, with Pakt’s spending guardrails, buys a bitcoin price feed at 1 cent a call. Its trading runs elsewhere.')))
+    S.append(finding('trust', 6, 'Trust', 'Payments are getting smaller, not bigger', '95%+',
+        'of x402 payments have been under 10 cents every month since June. October 2025: 39%.',
+        ['<b>5 to 40 cents</b> a month is what the median paying wallet spends.',
+         '<b>About 2,000</b> wallets spend $10 or more a month.',
+         '<b>23%</b> of Americans trust AI to make payments for them (Visa).'],
+        chart('Agent payments shrank to cents', 'Share of x402 payments on Base under 10 cents, %',
+              line(MONTHS, UNDER10, 620, 240, lab5, 100, [0, 25, 50, 75, 100], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v:.0f}%', short=SHORT_M),
+              line(MONTHS, UNDER10, 350, 190, lab5, 100, [0, 50, 100], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v:.0f}%', short=SHORT_M, xlab_every=2),
+              'Sources: Enterprise Onchain analysis of Base x402; <a href="https://investor.visa.com/news/news-details/2026/New-Visa-Research-Finds-Consumer-Trust-is-Accelerating-the-Path-to-Agentic-Commerce/default.aspx">Visa Trust Index</a>, September 9, 2026.',
+              dtable('Share of payments under 10 cents', ['Month', 'Share'], [[m, f'{v}%'] for m, v in zip(MONTHS, UNDER10)])),
+        quote('neville') +
+        note('JPMorgan stopped AI agents from using customers’ Chase credit cards in November.')))
 
+    # 7 Base and USDC
+    base_ch = TOTAL[1:]
+    share = [round(100 * b / (b + s_)) for b, s_ in zip(base_ch, SOL_TOTAL)]
+    assert share[-3:] == [63, 76, 88], share
+    lab7c = 'Monthly x402 value through registered facilitators, Base and Solana, November 2025 to November 2026'
+    sers = [(base_ch, C['ledger'], 'fill'), (SOL_TOTAL, C['pencil'], 'fill')]
+    leg7 = '<p class="small legend">' + li(C['ledger'], '■', 'Base') + li(C['pencil'], '■', 'Solana') + '</p>'
+    S.append(finding('chains', 7, 'Where', 'Base carries most x402 money, and it settles in USDC', f'{share[-1]}%',
+        f'of x402 value went through Base in November, up from {share[-3]}% in September and {share[1]}% last December.',
+        ['<b>Solana led in December 2025</b>, on one facilitator’s micro-payments, then fell back.',
+         f'<b>{USDC_SHARE}%</b> of x402 volume settled in USDC (Circle, Q2 2026). On EVM chains x402 uses signed USDC transfers, so agents need no gas token.',
+         '<b>Counts get farmed everywhere</b>, Base included. Compare value, not transactions.'],
+        chart('Base is back on top after Solana’s December spike', 'Monthly x402 value through registered facilitators, US$ millions',
+              columns(CH_M, sers, 620, 240, lab7c, 10, [0, 2, 4, 6, 8, 10], lambda v: f'${v}M', short=CH_SHORT),
+              columns(CH_M, sers, 350, 190, lab7c, 10, [0, 5, 10], lambda v: f'{v}', xlab_every=2, short=CH_SHORT),
+              f'Sources: Enterprise Onchain analysis of the x402scan facilitator registry (129 Base, 27 Solana addresses); <a href="{USDC_SRC}">Circle</a>, Q2 2026 results.',
+              dtable('x402 value through registered facilitators, US$ millions', ['Month', 'Base', 'Solana', 'Base share'],
+                     [[m, f'{b:.2f}', f'{s_:.2f}', f'{sh}%'] for m, b, s_, sh in zip(CH_M, base_ch, SOL_TOTAL, share)])).replace('</div><svg', '</div>' + leg7 + '<svg', 1) +
+        f'''<details class="data"><summary>Payments under $1 by chain, November 2026</summary>{''.join([])}<table class="d"><thead><tr><th scope="col">Chain</th><th scope="col">Sub-$1 value, US$</th></tr></thead><tbody>{''.join(f'<tr><td>{a}</td><td>{v:,}</td></tr>' for a, v, k in CHAINS)}</tbody></table></details>''',
+        note('Polygon’s $57K of sub-$1 payments in November came from relayers each sending about 237,500 one-cent payments among 38 payers.') +
+        note('Base’s ERC-8004 agent registry logged 1.05 million registrations from 1.05 million owners in October.')))
 
-    # 6: off-chain, on cards
-    cmp_rows = [('Stripe Link, purchases agents completed', LINK_RUN_RATE_M, C['graphite']), ('x402 on Base, organic agent commerce', ONCHAIN_ANNUAL_M, C['ledger'])]
-    lab6c = 'Agent commerce, annualized, US$ millions: Stripe Link versus organic x402 on Base'
-    bf = [(a, v, C['graphite'] if v > 100 else C['pencil']) for a, v in LINK_BFCM]
-    lab6b = 'Daily Link agentic transaction volume, index, October average = 100'
-    lab6r = 'Share of Link agent shoppers making at least one more agentic purchase, by purchases already made'
-    facts = ''.join(f'<tr><td class="k num">{fig(k)}</td><td>{e(v)}</td></tr>' for k, v in LINK_FACTS)
-    S.append(section('cards', 6, 'Off-chain', 'Off-chain, agents already shop at scale, on cards',
-        f'''<p class="figure-line"><strong>More than $1 billion</strong> a year: Stripe’s run rate for purchases agents complete with Link, three months after launch. Organic onchain agent commerce runs at about <strong class="v">$3 million</strong>.</p>
-<p>People are trusting agents with real money, just not on chains. Stripe’s Link wallet for agents, which pays for personal agents including {LINK_AGENTS}, lets a person approve a card purchase their agent makes. By the end of November it was carrying flights, hotels, furniture and electronics, and the people using it keep coming back. This is the walled garden I expected: card rails, an approved wallet, a merchant already on Stripe. The open onchain market is a rounding error beside it.</p>
-{chart('The card rail is hundreds of times the onchain one', 'Agent commerce, annualized, US$ millions',
-       hbars(cmp_rows, 620, lab6c, lambda v: f'>${v:,.0f}M' if v >= 1000 else f'${v:.0f}M', lw=270, bar=22), hbars(cmp_rows, 350, lab6c, lambda v: f'>${v:,.0f}M' if v >= 1000 else f'${v:.0f}M', bar=20),
-       f'Sources: Stripe analysis, posted by <a href="{LINK_SRC}">Ernie Tedeschi</a>, Stripe’s head of economic insights and research, December 2, 2026; Enterprise Onchain analysis (Base, $200K to $260K a month, annualized).',
-       dtable('Annualized agent commerce', ['Rail', 'US$ millions'], [['Stripe Link, agent-completed purchases', 'more than 1,000'], ['x402 on Base, organic commerce', 'about 3']]))}
-<table class="facts"><tbody>{facts}</tbody></table>
-{chart('The more people buy through an agent, the more they come back', 'Share making at least one more agentic purchase, by purchases already made, %. Axis starts at 50%',
-       line([str(n) for n, _ in LINK_REPEAT], [v for _, v in LINK_REPEAT], 620, 200, lab6r, 80, [50, 60, 70, 80], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', ymin=50),
-       line([str(n) for n, _ in LINK_REPEAT], [v for _, v in LINK_REPEAT], 350, 170, lab6r, 80, [50, 65, 80], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', ymin=50),
-       f'Customers whose first agentic purchase was before October 15, data through November 15, 2026. Horizontal axis: agentic purchases already made. Source: Stripe data, posted by <a href="{LINK_NOV20_SRC}">Ernie Tedeschi</a>, November 20, 2026.',
-       dtable('Repeat agentic purchases on Link', ['Purchases already made', 'Made at least one more'], [[n, f'{v}%'] for n, v in LINK_REPEAT]))}''',
-        note('These are Stripe’s own figures. Stripe has not said what window the run rate is annualized from, and it counts only purchases agents complete, so it is not comparable line for line with onchain settlement.') +
-        note('Link is Stripe’s consumer wallet, with more than 250 million users. Stripe launched Link wallets for agents at Sessions 2026.')))
+    # 8 MPP
+    lab9 = 'Monthly MPP charge payments on Tempo, US$ thousands'
+    ms = [m[0] for m in MPP_M]
+    S.append(finding('mpp', 8, 'Second rail', 'MPP on Tempo is small and steady', '$11.3K',
+        'of Machine Payments Protocol charges on Tempo in November, excluding one self-funded program.',
+        ['<b>$7K to $16K</b> a month since April, without that program.',
+         '<b>$335K</b> went round in a loop: one wallet funded 194,000 wallets to pay one seller, who sent it back. April to August.',
+         '<b>Card payments</b> through Stripe’s MPP never touch a chain.'],
+        chart('Strip out one program and MPP is flat', 'MPP charges on Tempo, US$ thousands per month',
+              columns(MPP_M, [(MPP_REAL, C['ledger'], 'fill'), (MPP_LOOP, C['correction'], 'fill')], 620, 240, lab9, 140, [0, 35, 70, 105, 140], lambda v: f'${v}K', short=ms),
+              columns(MPP_M, [(MPP_REAL, C['ledger'], 'fill'), (MPP_LOOP, C['correction'], 'fill')], 350, 190, lab9, 140, [0, 70, 140], lambda v: f'{v}', short=ms),
+              f'<span style="color:{C["ledger"]}">■</span> Charges excluding the program &nbsp; <span style="color:{C["correction"]}">■</span> One self-funded program. Source: Enterprise Onchain analysis of TIP-20 transfers carrying MPP memos.',
+              dtable('MPP on Tempo, US$ thousands', ['Month', 'Excluding program', 'Self-funded program'], [[m, f'{a:.1f}', f'{b:.1f}'] for m, a, b in zip(MPP_M, MPP_REAL, MPP_LOOP)])),
+        note('Apify read MPPscan on stage in late November at about $3,700 a week, which is consistent.')))
 
-    # 7
-    wk = [(f'{a}', v, C['ledger'] if i == 0 else C['pencil']) for i, (a, n_, v) in enumerate(WEEKEND)]
-    lab6 = 'Average weekend day as a share of average weekday, Base, November 2026'
-    S.append(section('weekends', 7, 'Behavior', 'Agent payments don’t take weekends off',
-        f'''<p class="figure-line">Small x402 payments ran at <strong class="v">99%</strong> of their weekday pace at weekends in November. Ordinary USDC transfers on Base fell to 76%.</p>
-<p>Software does not keep office hours. For a 2-cent API call that is a curiosity. For a treasury it is the whole point: money that can move at 2 a.m. on a Sunday does not have to sit idle until Monday. The comparison group includes bots too, so the gap with human spending is, if anything, larger.</p>
-{chart('Agents pay at weekends; people mostly don’t', 'Payments per weekend day as a share of payments per weekday, November 2026',
-       hbars(wk, 620, lab6, lambda v: f'{v}%', maxv=100, lw=290, bar=22, ref=100), hbars(wk, 350, lab6, lambda v: f'{v}%', maxv=100, bar=20, ref=100),
-       'Source: <a href="https://dune.com/queries/9233350">Dune query 9233350</a>, November 2026 (9 weekend days, 21 weekdays).',
-       dtable('November 2026', ['Flow', 'Volume', 'Weekend vs weekday'], [[a, n_, f'{v}%'] for a, n_, v in WEEKEND]))}'''))
-
-    # 7
+    # 9 Gas
     lab7 = 'Monthly gas paid by x402 facilitators on Base, US$ thousands'
     gm = [g[0] for g in GAS]
     gs = [g[0][0] for g in GAS]
-    S.append(section('gas', 8, 'Economics', 'Someone else pays the gas',
-        f'''<p class="figure-line">x402 facilitators have paid <strong>$246,000</strong> of gas on Base since October 2025 to settle 142 million payments. Buyers paid none of it.</p>
-<p>Follow one 2-cent call. The agent signs, and a facilitator settles it onchain and pays about $0.0017 of gas, 8.5% of the payment, charging nobody. Facilitators eat it because whoever settles the payments owns the sellers, so the lead keeps changing hands among Coinbase, Virtuals, Meridian, PayAI and FluxA. A subsidy is fine for starting a network. Not for running one.</p>
-{chart('A $102K month, then a steady subsidy', 'Gas paid by x402 facilitators on Base, US$ thousands per month',
-       columns(gm, [([g[1] for g in GAS], C['graphite'], 'fill')], 620, 240, lab7, 110, [0, 25, 50, 75, 100], lambda v: f'${v}K', short=gs),
-       columns(gm, [([g[1] for g in GAS], C['graphite'], 'fill')], 350, 190, lab7, 110, [0, 50, 100], lambda v: f'{v}', xlab_every=2, short=gs),
-       'Source: Enterprise Onchain analysis of facilitator transactions on Base, as of ' + AS_OF + '.',
-       dtable('Facilitator gas', ['Month', 'Gas, US$ thousands', 'Settlements, millions'], [[m, f'{g:.1f}', f'{s_:.1f}'] for m, g, s_ in GAS]))}'''))
+    S.append(finding('gas', 9, 'Economics', 'Someone else pays the gas', '$246K',
+        'of gas paid by x402 facilitators on Base since October 2025, for 142 million payments.',
+        ['<b>$0</b> paid by buyers.',
+         '<b>8.5%</b> of a 2-cent payment goes on gas, about $0.0017, paid by the facilitator.',
+         '<b>Whoever settles owns the sellers</b>, so facilitators eat it. The lead keeps changing hands.'],
+        chart('A $102K month, then a steady subsidy', 'Gas paid by x402 facilitators on Base, US$ thousands per month',
+              columns(gm, [([g[1] for g in GAS], C['graphite'], 'fill')], 620, 240, lab7, 110, [0, 25, 50, 75, 100], lambda v: f'${v}K', short=gs),
+              columns(gm, [([g[1] for g in GAS], C['graphite'], 'fill')], 350, 190, lab7, 110, [0, 50, 100], lambda v: f'{v}', xlab_every=2, short=gs),
+              'Source: Enterprise Onchain analysis of facilitator transactions on Base, as of ' + AS_OF + '.',
+              dtable('Facilitator gas', ['Month', 'Gas, US$ thousands', 'Settlements, millions'], [[m, f'{g:.1f}', f'{s_:.1f}'] for m, g, s_ in GAS])),
+        note('Leaders by value have rotated among Coinbase, Virtuals, Meridian, PayAI and FluxA.')))
 
-    # 8
-    cc = {'real': C['ledger'], 'farmed': C['correction'], 'other': C['pencil']}
-    ch = [(('Polygon, one-cent bot pattern' if a == 'Polygon' else a), v / 1000, cc[k]) for a, v, k in CHAINS]
-    lab8 = 'Value of agent payments under $1 by chain, November 2026, US$'
-    kfmt = lambda v: f'${v * 1000:,.0f}' if v < 1 else (f'${v:,.1f}K' if v < 10 else f'${v:,.0f}K')
-    S.append(section('chains', 9, 'Where', 'Base is the market. Elsewhere, the counts are farmed',
-        f'''<p class="figure-line"><strong class="v">$122,000</strong> of x402-style payments under $1 settled on Base in November. Every other chain combined was about $63,000, almost all of it one bot pattern.</p>
-<p>Polygon's $57,000 came from dozens of relayers each sending about 237,500 one-cent payments among 38 payers and 3 payees. Solana's sub-$1 value fell from $1.5 million in December 2025 to about $6,000. If a headline is built on counts, assume farming.</p>
-{chart('Base carries the real agent micro-payments', 'Agent payments under $1 by chain, November 2026, US$',
-       hbars(ch, 620, lab8, kfmt, lw=230), hbars(ch, 350, lab8, kfmt),
-       'Source: Enterprise Onchain analysis; non-Base EVM chains via an EIP-3009 fingerprint on native USDC.',
-       dtable('November 2026', ['Chain', 'Sub-$1 value, US$'], [[a, f'{v:,}'] for a, v, k in CHAINS]))}''',
-        note('The ERC-8004 agent registry on Base logged 1.05 million registrations from 1.05 million owners in October. A study of registrations through May found only 15% point to a live service.')))
+    # 10 Weekends
+    wk = [(f'{a}', v, C['ledger'] if i == 0 else C['pencil']) for i, (a, n_, v) in enumerate(WEEKEND)]
+    lab6 = 'Average weekend day as a share of average weekday, Base, November 2026'
+    S.append(finding('weekends', 10, 'Behavior', 'Agent payments don’t take weekends off', '99%',
+        'of their weekday pace at weekends: small x402 payments on Base, November.',
+        ['<b>76%</b> for ordinary USDC transfers on Base.',
+         '<b>For a treasury</b>, money that moves on Sunday does not sit idle until Monday.',
+         '<b>Bots are in the comparison too</b>, so the gap with people is larger.'],
+        chart('Agents pay at weekends; people mostly don’t', 'Payments per weekend day as a share of payments per weekday, November 2026',
+              hbars(wk, 620, lab6, lambda v: f'{v}%', maxv=100, lw=290, bar=22, ref=100), hbars(wk, 350, lab6, lambda v: f'{v}%', maxv=100, bar=20, ref=100),
+              'Source: <a href="https://dune.com/queries/9233350">Dune query 9233350</a>, November 2026 (9 weekend days, 21 weekdays).',
+              dtable('November 2026', ['Flow', 'Volume', 'Weekend vs weekday'], [[a, n_, f'{v}%'] for a, n_, v in WEEKEND]))))
 
-    # 9
-    lab9 = 'Monthly MPP charge payments on Tempo, US$ thousands'
-    ms = [m[0] for m in MPP_M]
-    S.append(section('mpp', 10, 'Second rail', 'MPP on Tempo is small and steady',
-        f'''<p class="figure-line"><strong>$11,300</strong> of Machine Payments Protocol charges settled on Tempo in November, excluding one self-funded program.</p>
-<p>Stripe and Tempo launched MPP in March. One wallet funded 194,000 wallets with $335,000; they paid one seller about two cents at a time, and the seller sent $335,000 back. It ran April to August, then stopped. Without it, MPP has been steady at $7,000 to $16,000 a month. Card payments through Stripe never touch a chain, so only Stripe knows how big that part is.</p>
-{chart('Strip out one program and MPP is flat', 'MPP charges on Tempo, US$ thousands per month',
-       columns(MPP_M, [(MPP_REAL, C['ledger'], 'fill'), (MPP_LOOP, C['correction'], 'fill')], 620, 240, lab9, 140, [0, 35, 70, 105, 140], lambda v: f'${v}K', short=ms),
-       columns(MPP_M, [(MPP_REAL, C['ledger'], 'fill'), (MPP_LOOP, C['correction'], 'fill')], 350, 190, lab9, 140, [0, 70, 140], lambda v: f'{v}', short=ms),
-       f'<span style="color:{C["ledger"]}">■</span> Charges excluding the program &nbsp; <span style="color:{C["correction"]}">■</span> One self-funded program. Source: Enterprise Onchain analysis of TIP-20 transfers carrying MPP memos.',
-       dtable('MPP on Tempo, US$ thousands', ['Month', 'Excluding program', 'Self-funded program'], [[m, f'{a:.1f}', f'{b:.1f}'] for m, a, b in zip(MPP_M, MPP_REAL, MPP_LOOP)]))}''',
-        note('Apify read MPPscan on stage in late November at about $3,700 a week, which is consistent.')))
-
-    # 10
+    # 11 Retention
     lab10 = 'Share of x402 sellers still earning three months later, by first month'
     rs = [m[0] for m in RET_M]
-    S.append(section('retention', 11, 'Stickiness', 'The sellers are starting to stick',
-        f'''<p class="figure-line"><strong class="v">39%</strong> of sellers from the August 2026 cohort were still earning three months later. For late-2025 cohorts it was 7.5%.</p>
-<p>This is the finding that changed my mind. Half of sellers now survive their first month, and the survivors carry the money: 92% of the August cohort's revenue came from sellers still earning in November. Buyers are sticking too: Chainalysis found 89% of x402 wallets are topped up again within 30 days, and the median new wallet now pays 18 minutes after funding, down from 73 days.</p>
-{chart('Three-month seller survival rose fivefold', 'Share of sellers still earning three months after their first month, %',
-       line(RET_M, RET, 620, 240, lab10, 40, [0, 10, 20, 30, 40], lambda v: f'{v}%', C['ledger'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', short=rs),
-       line(RET_M, RET, 350, 190, lab10, 40, [0, 20, 40], lambda v: f'{v}%', C['ledger'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', short=rs, xlab_every=2),
-       'Sources: Enterprise Onchain analysis; <a href="https://www.chainalysis.com/blog/north-america-crypto-adoption-2026/">Chainalysis</a>, October 14, 2026.',
-       dtable('Three-month seller survival', ['First month', 'Still earning'], [[m, f'{v}%'] for m, v in zip(RET_M, RET)]))}''',
-        note('Off-chain buyers stick too: 56% of people who buy once through Stripe’s Link agent wallet buy again.') +
-        note('Retention can rise for a bad reason: if tourists leave and nobody new arrives, survivors look stickier while the market shrinks. The test is whether each new cohort is at least as big as the last.')))
+    S.append(finding('retention', 11, 'Stickiness', 'The sellers are starting to stick', '39%',
+        'of August’s new sellers still earned three months later. Late-2025 sellers: 7.5%.',
+        ['<b>Half</b> of sellers now survive their first month.',
+         '<b>92%</b> of the August cohort’s revenue came from sellers still earning.',
+         '<b>89%</b> of x402 wallets top up again within 30 days (Chainalysis).'],
+        chart('Three-month seller survival rose fivefold', 'Share of sellers still earning three months after their first month, %',
+              line(RET_M, RET, 620, 240, lab10, 40, [0, 10, 20, 30, 40], lambda v: f'{v}%', C['ledger'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', short=rs),
+              line(RET_M, RET, 350, 190, lab10, 40, [0, 20, 40], lambda v: f'{v}%', C['ledger'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', short=rs, xlab_every=2),
+              'Sources: Enterprise Onchain analysis; <a href="https://www.chainalysis.com/blog/north-america-crypto-adoption-2026/">Chainalysis</a>, October 14, 2026.',
+              dtable('Three-month seller survival', ['First month', 'Still earning'], [[m, f'{v}%'] for m, v in zip(RET_M, RET)])),
+        note('Retention can rise for a bad reason: if newcomers stop arriving, survivors look stickier. The test is whether each new cohort is at least as big as the last.')))
 
-    # 11
-    S.append(section('back-office', 12, 'Where money moves first', 'The first serious agent money moves in the back office, inside a mandate',
-        f'''<p class="figure-line"><strong>$4 trillion</strong> sits in banks’ pre-funded nostro and vostro accounts to support cross-border payments, by Capgemini’s estimate. Treat it as a ceiling.</p>
-<table class="facts"><tbody>
-<tr><td class="k num">55%</td><td>of 1,110 large corporates report reconciliation delays<small>Capgemini World Payments Report 2027</small></td></tr>
-<tr><td class="k num">57%</td><td>lack live visibility of payment status, cash positions or pricing<small>Capgemini, same survey</small></td></tr>
-<tr><td class="k num">&lt;1 in 10</td><td>corporate treasuries ran AI in daily workflows<small>Coalition Greenwich, 2025 survey</small></td></tr>
-<tr><td class="k num">90%</td><td>of 90,000 agent approval recommendations were accepted by people<small>Ramp’s own data, October 2025</small></td></tr>
-</tbody></table>
-<p>The pain is in reconciliation and liquidity, not shopping. In November a Hyundai Card agent on JPMorgan's Kinexys watched a euro balance, requested FX quotes and asked for a conversion, under a mandate only the company can approve. The bank's agent checked its authority and could escalate to a person. No real money moved. The Financial Stability Board has proposed human approval for agent transactions above set thresholds.</p>''',
+    # 12 Back office
+    S.append(finding('back-office', 12, 'Next', 'The first serious money will move in the back office, inside a mandate', '$4T',
+        'sits in banks’ pre-funded nostro and vostro accounts (Capgemini). Treat it as a ceiling.',
+        ['<b>55%</b> of 1,110 large corporates report reconciliation delays (Capgemini).',
+         '<b>90%</b> of 90,000 agent approval recommendations were accepted by people (Ramp).',
+         '<b>First pilot:</b> a Hyundai Card agent on JPMorgan’s Kinexys asked for FX quotes under a mandate. No real money moved.'],
+        '',
         note('Capgemini does not publish its method for the $4 trillion.') +
-        note('A BIS working paper finds stablecoin rails move trapped liquidity to issuers, exchanges and automated market makers as much as they release it.') +
         note('Kinexys’ own head of insights says agentic commerce “will not scale on autonomy alone.”')))
 
     # Predictions
@@ -468,7 +492,7 @@ def build():
          "author": {"@type": "Person", "name": "James Smith", "url": "https://jamessmith.ai"},
          "publisher": {"@type": "Organization", "name": "Enterprise Onchain", "url": "https://www.enterpriseonchain.com"},
          "about": ["AI agent payments", "x402", "Machine Payments Protocol", "stablecoins", "agentic commerce"],
-         "abstract": "Of $1.99M of x402 payments on Base in November 2026, about $0.25M was organic agent commerce. " + " ".join(s for _, s, _ in idx)},
+         "abstract": "AI agents already spend more than $1 billion a year on cards; onchain agent commerce is about $3 million a year across every chain. " + " ".join(s for _, s, _ in idx)},
         {"@type": "Dataset", "name": "State of Agents 2026 data", "creator": {"@type": "Organization", "name": "Enterprise Onchain"},
          "temporalCoverage": "2025-10/2026-11", "isAccessibleForFree": True,
          "description": "Monthly x402 value on Base by flow type, payment size, seller retention, facilitator gas, chain split and MPP charges on Tempo.",
