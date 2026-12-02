@@ -193,7 +193,9 @@ def money_m(v):
 # ---------- page ----------
 def recon_rows(rows, big=False):
     out = []
-    for lab, v, kind in rows:
+    for row in rows:
+        lab, v, kind = row[:3]
+        why = row[3] if len(row) > 3 else ''
         if kind == 'claimed':
             amt = f'<span class="strike">{fig(f"${v:.2f}")}</span>'
         elif kind == 'verified':
@@ -204,7 +206,7 @@ def recon_rows(rows, big=False):
         prefix = {'less': 'Less ', 'set': 'Set aside: '}.get(kind, '')
         labtxt = prefix + (lab[0].lower() + lab[1:] if prefix else lab)
         tk = TICK if kind == 'verified' else ''
-        out.append(f'<tr class="{cls}"><td class="lbl">{e(labtxt)}</td><td class="amt">{amt}</td><td class="tk">{tk}</td></tr>')
+        out.append(f'<tr class="{cls}"><td class="lbl">{e(labtxt)}{f'<small class="why">{e(why)}</small>' if why else ''}</td><td class="amt">{amt}</td><td class="tk">{tk}</td></tr>')
     return ''.join(out)
 
 
@@ -215,11 +217,11 @@ def build():
 <div class="ref">Enterprise Onchain<br>State of Agents</div>
 <div class="main">
 <h1 class="title" id="top-h">State of Agents 2026</h1>
-<p class="lede">AI agents are paying each other in stablecoins. Most of what the dashboards count is not them buying anything. Here is one month, reconciled.</p>
+<p class="lede">x402 lets AI agents pay for things on the web in stablecoins, a few cents at a time. Dashboards count every payment. Most of that money is not an agent buying anything. Here is November on Base, line by line.</p>
 <table class="recon big" style="margin-top:40px"><caption>x402 payments on Base, November 2026, US$ millions</caption><tbody>{recon_rows(NOV_RECON)}</tbody></table>
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
-<aside class="notes">{note("The unlisted merchant took about $1.2M from more than 400 payers. It settles through what looks like an exchange, so it is counted as commerce but kept out of the headline. One unknown merchant should not set the number for an industry.")}
+<aside class="notes">{note("<b>Why set one merchant aside?</b> It took about $1.2M from more than 400 payers in November, nearly five times the organic commerce of every other seller combined. It has no public listing. One unknown merchant should not set the number for an industry.")}
 {note("<b>How to read this page.</b> Struck figures are claimed. Ticked figures survive the filter. Every chart has its numbers underneath.")}</aside>
 </div></section>''')
 

@@ -84,6 +84,7 @@ Commerce (TRM Labs)             $25.6M  ✓ (ledger green tick)
 - Struck amounts: `text-decoration: line-through 2px var(--correction)`, color graphite-2. The verified amount: graphite 600, followed by a hand-drawn tick SVG (14px, `--ledger`, stroke 2px), with `aria-label="verified"`.
 - The strike line may draw once on page load (420ms, ease-out). This is the only animation on the page, and it is removed under `prefers-reduced-motion`.
 - Used only where a claimed figure is reduced to a verified one.
+- Every row carries a plain-language explanation under its label (Grotesk 15/22 or 14/20, graphite-2): what the line counts and why it is removed. A reader who has never heard of x402 should be able to follow the table without scrolling. Keep each to one or two short sentences.
 
 ## 6. Charts
 

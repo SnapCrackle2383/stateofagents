@@ -47,6 +47,8 @@
 .soa table.recon td.amt{text-align:right;white-space:nowrap;padding-left:24px;width:1%}
 .soa table.recon td.tk{width:28px;padding-left:10px;text-align:left}
 .soa table.recon .lbl small{display:block;font-size:14px;line-height:20px;color:var(--graphite-2);font-weight:500}
+.soa table.recon .lbl small.why{font-size:15px;line-height:22px;margin-top:4px;max-width:46ch;font-weight:500;color:var(--graphite-2)}
+.soa table.recon td.amt,.soa table.recon td.tk{vertical-align:top}
 .soa table.recon tr.less td.lbl{padding-left:20px;color:var(--graphite-2)}
 .soa table.recon tr.less td.amt{color:var(--graphite-2)}
 .soa table.recon tr.claimed td.amt .strike{color:var(--graphite-2)}
