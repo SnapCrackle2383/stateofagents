@@ -470,8 +470,20 @@ if __name__ == '__main__':
     mcss = re.sub(r'\s*([{};,>])\s*', r'\1', mcss)
     mcss = re.sub(r'\s+', ' ', mcss).replace(';}', '}')
     mbody = re.sub(r'>\s+<', '><', body)
-    mbody = re.sub(r'(\d+\.\d)\d*(?=["\s,])', r'\1', mbody)  # trim coordinate precision
-    open(os.path.join(DIST, 'embed.html'), 'w').write(f'<style>{fonts}{mcss}</style>{mbody}{ldtag}')
+    # round SVG geometry to whole pixels inside <svg> elements only
+    mbody = re.sub(r'<svg.*?</svg>', lambda m: re.sub(r'(?<=[="\s,])(-?\d+)\.(\d)(?=["\s,])', lambda n: str(round(float(n.group(1) + '.' + n.group(2)))), m.group(0)), mbody, flags=re.S)
+    # Beehiiv renders a custom HTML block in an iframe (srcdoc) and resizes it via beehiiv_sendHeight. The block on the
+    # page is a small loader (dist/loader.html) that fetches dist/embed.html from jsDelivr at a pinned commit, so an
+    # update is: rebuild, commit, push, then point the loader at the new commit. JSON-LD inside the iframe would not
+    # count for the page, so it is left out.
+    resize = ("<script>(function(){function s(){try{beehiiv_sendHeight('soa')()}catch(e){}}"
+              "if(document.fonts){document.fonts.ready.then(s)}window.addEventListener('load',s);document.addEventListener('toggle',s,true);setTimeout(s,800);setTimeout(s,2500);"
+              # in-page links: the iframe never scrolls, so scroll the host page to the target instead
+              "document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^=\"#\"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;ev.preventDefault();"
+              "try{var f=window.frameElement;var y=f.getBoundingClientRect().top+t.getBoundingClientRect().top+window.parent.scrollY-80;window.parent.scrollTo({top:y,behavior:'smooth'})}catch(e){t.scrollIntoView()}})"
+              "})()</script>")
+    emb = f'<style>{fonts}{mcss}</style>{mbody}{resize}'
+    open(os.path.join(DIST, 'embed.html'), 'w').write(emb)
     fs = '/home/claude/fonts/node_modules/@fontsource'
     local = ''.join(
         f"@font-face{{font-family:'{fam}';font-style:{st};font-weight:{w};src:url('file://{fs}/{pkg}/files/{pkg}-latin-{w}-{st}.woff2') format('woff2')}}"
