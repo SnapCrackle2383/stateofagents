@@ -2,7 +2,7 @@
 
 Direction: **Reconciliation**. Approved by James Smith on December 2, 2026.
 
-State of Agents is a standing report on what AI agents actually pay for onchain, published by Enterprise Onchain and updated monthly. The readers are people on bank digital-asset and treasury teams, payments and AI founders, journalists, and the LLMs that will quote it. The report's argument is that headline agent-payment numbers are mostly noise, and that what is left after filtering is small and real. So the design does what an auditor's working paper does: it shows the working. Headline numbers are struck through, the adjustments are listed, and the number that survives is ticked.
+State of Agents is a standing report on what AI agents actually pay for onchain, published by Enterprise Onchain. The readers are people on bank digital-asset and treasury teams, payments and AI founders, journalists, and the LLMs that will quote it. The report's argument is that headline agent-payment numbers are mostly noise, and that what is left after filtering is small and real. So the design does what an auditor's working paper does: it shows the working. Headline numbers are struck through, the adjustments are listed, and the number that survives is ticked.
 
 Every page and every future edit follows this file. If a change needs something this file does not cover, extend this file first.
 

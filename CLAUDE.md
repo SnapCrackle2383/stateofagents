@@ -1,6 +1,6 @@
 # State of Agents
 
-Standing report on AI agent payments onchain, by Enterprise Onchain (James Smith). Published at enterpriseonchain.com/state-of-agents and updated monthly.
+Standing report on AI agent payments onchain, by Enterprise Onchain (James Smith). Published at enterpriseonchain.com/state-of-agents.
 
 ## Design
 

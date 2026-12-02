@@ -217,7 +217,7 @@ def build():
 <h1 class="title" id="top-h">State of Agents 2026</h1>
 <p class="lede">AI agents are paying each other in stablecoins. Most of what the dashboards count is not them buying anything. Here is one month, reconciled.</p>
 <table class="recon big" style="margin-top:40px"><caption>x402 payments on Base, November 2026, US$ millions</caption><tbody>{recon_rows(NOV_RECON)}</tbody></table>
-<p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}. Updated monthly.</p>
+<p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
 <aside class="notes">{note("The unlisted merchant took about $1.2M from more than 400 payers. It settles through what looks like an exchange, so it is counted as commerce but kept out of the headline. One unknown merchant should not set the number for an industry.")}
 {note("<b>How to read this page.</b> Struck figures are claimed. Ticked figures survive the filter. Every chart has its numbers underneath.")}</aside>
@@ -419,7 +419,7 @@ def build():
         note('Kinexys’ own head of insights says agentic commerce “will not scale on autonomy alone.”')))
 
     # Predictions
-    pr = [("By December 2027, more than 5,000 wallets spend $10 or more a month on onchain agent services, and more than 90% of payments are still under 10 cents.", "Medium", "Wallets spending $10+ a month, tracked here. Around 2,000 today."),
+    pr = [("By December 2027, more than 5,000 wallets spend $10 or more a month on onchain agent services, and more than 90% of payments are still under 10 cents.", "Medium", "Wallets spending $10+ a month. Around 2,000 today."),
           ("Through 2027, agents in banks and corporate finance mostly reconcile, position cash and prepare payments inside mandates a person approves, before they move meaningful money alone.", "High", "Announced bank deployments and whether they auto-execute."),
           ("The first bank to put meaningful money through an agent does it through a card network’s agent program or its own deposit-token rail, with stablecoins behind the scenes.", "Lower", "The rail named in the first bank announcement.")]
     prow = ''.join(f'<tr><td>{e(a)}</td><td class="c">{b}</td><td class="t">{e(c)}</td></tr>' for a, b, c in pr)
@@ -441,7 +441,7 @@ def build():
 <dt>Weekends</dt><dd>All November 2026 x402 payments under $1 against all other Base USDC transfers of $10 to $10,000.</dd>
 </dl>
 <p class="meta">All queries run on Dune’s public tables. Cite as: Smith, J. (2026). State of Agents 2026. Enterprise Onchain. https://www.enterpriseonchain.com/state-of-agents</p>
-<p style="margin-top:32px">If you run one of the anonymous sellers, or you are a bank testing agent spending, I would like to hear from you. <a href="https://www.enterpriseonchain.com/subscribe">Get the monthly update</a> or read the <a href="https://www.enterpriseonchain.com/p/state-of-agents-2026">full report</a>.</p>''',
+<p style="margin-top:32px">If you run one of the anonymous sellers, or you are a bank testing agent spending, I would like to hear from you. <a href="https://www.enterpriseonchain.com/subscribe">Subscribe to Enterprise Onchain</a> or read the <a href="https://www.enterpriseonchain.com/p/state-of-agents-2026">full report</a>.</p>''',
         note('One question the chain cannot answer: who the anonymous sellers are.')))
 
     ld = {"@context": "https://schema.org", "@graph": [
