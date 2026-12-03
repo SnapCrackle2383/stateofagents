@@ -32,6 +32,9 @@
 .soa ul.take{list-style:none;margin:36px 0 0;padding:0;font-family:var(--grot);max-width:62ch;border-top:1px solid var(--graphite)}
 .soa ul.take li,.soa ul.pts li{font-size:19px;line-height:28px;font-weight:500;padding:12px 0;border-bottom:1px solid var(--rule);font-variant-numeric:lining-nums}
 .soa ul.take li b,.soa ul.pts li b{font-weight:600}
+.soa ol.dune{margin:24px 0 0;padding:0 0 0 1.6em;font-family:var(--grot);font-size:16px;line-height:24px;columns:2;column-gap:40px;font-variant-numeric:lining-nums}
+.soa ol.dune li{break-inside:avoid;margin:0 0 8px;color:var(--graphite-2)}
+.soa ol.dune li .small{color:var(--pencil);font-size:13px;margin-left:4px}
 .soa ul.pts{list-style:none;margin:24px 0 0;padding:0;font-family:var(--grot);max-width:62ch;border-top:1px solid var(--rule)}
 .soa .key{margin-top:24px;max-width:none}
 .soa .key-fig{display:block;font-family:var(--grot);font-weight:600;font-size:64px;line-height:64px;letter-spacing:-.02em;color:var(--ledger)}
@@ -152,6 +155,7 @@
   .soa .hero-pair{column-gap:16px}
   .soa .hero-lab{font-size:15px;line-height:21px}
   .soa ul.take li,.soa ul.pts li{font-size:17px;line-height:25px}
+  .soa ol.dune{columns:1}
   .soa .key-fig{font-size:48px;line-height:48px}
   .soa .key-lab{font-size:17px;line-height:24px}
   .soa h2{font-size:23px;line-height:30px}

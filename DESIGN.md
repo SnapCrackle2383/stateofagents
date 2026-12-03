@@ -77,10 +77,10 @@ A working-paper grid: a narrow reference margin, a main column and a notes margi
 ## 5. The reconciliation (signature component)
 
 ```
-Dashboard total                $1.99
-  less: money that comes back   −0.14
-  less: …                        …
-Organic agent commerce          $0.25    (ledger green, 600, double rule above and below)
+Paid through x402 and MPP      $2,276K
+  less: from the seller's side   −524
+  less: …                         …
+Looks like real buying          $159K    (ledger green, 600, double rule above and below)
 ```
 
 - A real `<table>` with a `<caption>`. Label column left, amount column right-aligned, tabular figures.
@@ -95,7 +95,7 @@ Organic agent commerce          $0.25    (ledger green, 600, double rule above a
 - No chart titles inside the SVG. No legends when direct labels fit; label lines at their end, bars at their end.
 - Axes: a graphite baseline only; value gridlines in `--rule` at most 4; tick labels grotesk 13px `--graphite-2`.
 - Bars: square ends, 2px paper gap between stacked segments. Lines: 2px.
-- Color by meaning: ledger for organic commerce or what is real, correction for experimentation or what was removed, pencil for everything else.
+- Color by meaning: ledger for what looks like real buying, correction for money from the seller's side or what was removed, pencil for everything else.
 - Every chart is followed by its source line and a `<details>` table with the same numbers.
 
 ## 7. Components
@@ -104,6 +104,7 @@ Organic agent commerce          $0.25    (ledger green, 600, double rule above a
 - **Quote:** serif italic 24px in the notes margin or the main column, preceded by a 2px `--graphite` rule 32px long; attribution below in grotesk 15px with a link to the timestamped source.
 - **Measures table:** for figures from different counters or windows that must not be read as deductions. Columns: measure (with who counted and what it covers as a sublabel), value right-aligned. No double rule and no green. Our own figures sit in their own group under a thin graphite rule, labeled "Enterprise Onchain". The caption says plainly that the lines are not deductions.
 - **Predictions:** a table with columns Prediction, Confidence, Test (how we will know). Confidence is a word (High, Medium, Lower), never a color badge.
+- **Source list (Enterprise Onchain on Dune):** the last section. A numbered list of every public Dune query behind the page, grotesk 16/24, two columns on desktop and one on mobile, each a linked plain-language name followed by its query number in `--pencil` 13px. No icons, no cards.
 - **Buttons:** only one, the subscribe action, as a graphite text link with underline or the host platform's own signup form. No pill buttons.
 
 ## 8. Writing

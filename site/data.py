@@ -1,7 +1,7 @@
 """Every number on the State of Agents page. Edit here, then run build.py."""
 
 AS_OF = "December 1, 2026"
-PUBLISHED = "December 2, 2026"
+PUBLISHED = "December 3, 2026"
 
 # Opening reconciliation: x402 on Base, November 2026, $ millions. Exact arithmetic.
 NOV_RECON = [
@@ -41,9 +41,44 @@ TRM_SRC = "https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-
 CONCENTRATION = [("One anonymous seller", 60), ("68 other sellers with 3+ buyers", 15), ("11,485 other wallets", 25)]
 
 # Finding 4: Sep to Nov 2026, $K
-CATEGORIES = [("AI computing", 123), ("Crypto token ratings (AX1)", 70), ("Trading tools", 63),
-              ("Games and predictions", 35), ("Wallet and payment tools", 10), ("Data lookups", 4.4),
-              ("Agent tools", 4.1), ("Gift cards (Bitrefill)", 2.9)]
+CATEGORIES = [("AI computing", 123.5), ("Games and predictions", 33.2), ("Agent tools", 8.0),
+              ("Wallet and payment tools", 7.2), ("Data lookups", 4.8), ("Trading tools", 3.2),
+              ("Gift cards (Bitrefill)", 2.7)]
+CAT_TOTAL_EX = 381.1      # all real buying on Base Sep to Nov 2026 except the anonymous seller, $K
+CAT_UNLISTED_PCT = 48     # share of the top 60 sellers' money (anonymous seller left out) to sellers with no public listing
+
+# ---------- The recount (December 3, 2026) ----------
+# One rule on every network, January to November 2026. US$ thousands per month: [total, sent_back, real_buying, too_few_buyers].
+# sent_back: buyer got any money (1 cent or more) from the seller or wallets the seller pays (up to 3 steps along
+# links that moved $1,000+ in transfers of $100+, skipping exchanges, bridges and wallets with 2,000+ such links).
+# real_buying ("looks like real buying"): the rest, paid to sellers with 3+ such buyers that month.
+# Source: Dune query 9237474 and the queries listed in DUNE below.
+RC_M = ["Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026", "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026"]
+RC_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N"]
+RC = {
+    "x402 on Base": [[1203.4, 1046.9, 110.9, 45.7], [2067.0, 1830.0, 219.6, 17.4], [2276.0, 1558.0, 493.7, 224.3], [1938.2, 334.2, 1338.8, 265.1], [1029.6, 892.4, 84.4, 52.8], [788.8, 602.2, 94.2, 92.4], [795.1, 658.3, 94.6, 42.2], [1317.5, 1028.4, 94.2, 194.9], [722.6, 385.9, 141.7, 195.0], [1226.9, 237.9, 135.0, 854.0], [1986.0, 277.6, 1321.1, 387.2]],
+    "x402 on Solana": [[762.7, 730.3, 30.4, 1.9], [194.6, 189.1, 2.2, 3.4], [170.1, 130.5, 38.3, 1.4], [133.3, 128.1, 4.5, 0.7], [134.4, 110.4, 23.1, 0.9], [226.7, 123.9, 100.7, 2.1], [86.9, 19.4, 62.3, 5.2], [450.1, 244.7, 204.2, 1.3], [427.2, 263.5, 159.8, 3.9], [392.6, 216.2, 171.7, 4.7], [278.6, 244.2, 32.1, 2.3]],
+    "MPP on Tempo": [[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [8.8, 1.5, 3.9, 3.5], [35.4, 31.5, 2.7, 1.1], [72.7, 61.4, 6.3, 4.9], [50.9, 38.5, 4.7, 7.8], [127.4, 121.6, 3.9, 1.9], [125.2, 117.5, 4.3, 3.4], [9.5, 4.8, 3.6, 1.1], [6.9, 2.3, 3.8, 0.8], [11.2, 2.4, 8.1, 0.8]],
+}
+# One anonymous seller on Base (first paid October 27, 2026), inside real_buying above, US$ thousands
+ANON = [0, 0, 0, 0, 0, 0, 0, 0, 0, 14.4, 1202.4]
+
+# November 2026 on Base, from query 9231300 (same rule)
+NOV_SELLERS = 11560          # wallets paid through x402 on Base
+NOV_REAL_SELLERS = 2445      # with 3+ buyers they did not fund
+NOV_REAL_SELLERS_100 = 62    # of which $100+ of real buying
+NOV_MEDIAN_SELLER = 0.02     # US$, median wallet paid
+# Buyers in the real-buying count on Base, November 2026 (query 9231577)
+NOV_BUYERS = 12750
+NOV_BUYERS_10 = 1203         # spent $10+ in the month
+NOV_BUYERS_10_EX = 786       # of which did not pay the anonymous seller
+NOV_MEDIAN_SPEND = 0.19      # US$ a month
+
+# New sellers: first month with real buying (3+ buyers they did not fund), share still with real buying 1 and 3 months later, % (query 9231578)
+NS_M = ["Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026", "Jul 2026", "Aug 2026"]
+NS_N = [151, 118, 195, 280, 247, 316, 346, 201]
+NS_M1 = [37.7, 42.4, 36.9, 30.7, 49.0, 48.1, 26.3, 33.8]
+NS_M3 = [24.5, 27.1, 16.9, 10.7, 19.0, 21.2, 23.1, 23.4]
 
 # Finding 5: share of x402 payments on Base under 10 cents, %
 UNDER10 = [39.3, 47.6, 90.9, 81.4, 62.9, 72.8, 92.1, 89.2, 98.4, 98.1, 97.7, 95.0, 95.8, 98.7]
@@ -109,3 +144,29 @@ SOL_TOTAL = [1.09, 6.33, 0.763, 0.194, 0.170, 0.133, 0.134, 0.227, 0.087, 0.450,
 USDC_SHARE = 99.3   # Circle, Q2 2026 results, share of x402 payment volume settled in USDC
 USDC_SRC = "https://crypto.news/usdc-powers-99-3-percent-of-x402-ai-agent-payments/"
 FIREBLOCKS_OCT_K = 274   # Fireblocks, agent payments across 12 chains, October 2026, US$ thousands
+
+# Dune queries behind the page, all public under the Enterprise Onchain team on Dune
+DUNE = [
+    ("The headline count, by network and month", 9237474),
+    ("x402 on Base: buyer-seller pairs", 9231500),
+    ("x402 on Base: buyers funded by their seller", 9237442),
+    ("x402 on Base: money sent to buyers", 9237407),
+    ("Base: USDC links of $100+", 9231520),
+    ("x402 on Solana: buyer-seller pairs", 9237348),
+    ("x402 on Solana: buyers funded by their seller", 9237515),
+    ("Solana: USDC links", 9237406),
+    ("MPP on Tempo: buyer-seller pairs", 9237366),
+    ("MPP on Tempo: buyers funded by their seller", 9237399),
+    ("Tempo: stablecoin links", 9237403),
+    ("x402 on Base: November sellers", 9231300),
+    ("x402 on Base: what agents buy", 9231576),
+    ("x402 on Base: buyers by monthly spend", 9231577),
+    ("x402 on Base: new sellers that last", 9231578),
+    ("x402 on Base: monthly value", 9231233),
+    ("x402 on Base: payment sizes", 9231299),
+    ("x402 on Base: network fees", 9231316),
+    ("Weekends vs weekdays", 9233350),
+    ("x402 on Solana: monthly value", 9231356),
+    ("Payments under $1 by blockchain", 9231342),
+    ("Polygon one-cent pattern", 9231413),
+]
