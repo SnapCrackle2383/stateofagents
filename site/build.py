@@ -240,9 +240,9 @@ def build():
 <div class="few"><dt>{fig(M(few))}</dt><dd><span class="pct">{few_pct}%</span> too few buyers</dd></div>
 </dl></div>
 <ul class="take">
-<li><b>In a loop</b> means the buyer’s money came from the seller, or from a wallet the seller had paid.</li>
-<li><b>Too few buyers</b> means sellers with fewer than three buyers that month: not yet a business.</li>
-<li><b>By network,</b> {net_pct["x402 on Base"]}% looks like real buying on Base, {net_pct["x402 on Solana"]}% on Solana and {net_pct["MPP on Tempo"]}% on Tempo.</li>
+<li><b>{M(rb)} ({rb_pct}%)</b> looks like real buying: {net_pct["x402 on Base"]}% on Base, {net_pct["x402 on Solana"]}% on Solana and {net_pct["MPP on Tempo"]}% on Tempo.</li>
+<li><b>{M(sb)} ({sb_pct}%)</b> went round in a loop.</li>
+<li><b>{M(few)} ({few_pct}%)</b> went to sellers with fewer than three buyers that month.</li>
 <li><b>One anonymous seller</b> took {M(anon)} of the real buying, almost all of it in November. Without that seller, {rb_ex_pct}% looks real.</li>
 <li><b>On cards,</b> Stripe says agent spending grew 115 times since September 1.</li>
 </ul>
