@@ -232,7 +232,7 @@ def build():
 <ul class="take">
 <li><b>{sb_pct}%</b> came from the seller’s own side: the buyer had been given money by the seller, or by a wallet the seller pays.</li>
 <li><b>{few_pct}%</b> went to sellers with fewer than three buyers that month: too few to call a business.</li>
-<li><b>One rule, every network,</b> January to November 2026: {net_pct["x402 on Base"]}% on Base, {net_pct["x402 on Solana"]}% on Solana, {net_pct["MPP on Tempo"]}% on Tempo.</li>
+<li><b>By network,</b> January to November 2026: {net_pct["x402 on Base"]}% looks like real buying on Base, {net_pct["x402 on Solana"]}% on Solana, {net_pct["MPP on Tempo"]}% on Tempo.</li>
 <li><b>{M(anon)}</b> of the real buying went to one anonymous seller in October and November. Without it: {rb_ex_pct}%.</li>
 <li><b>On cards,</b> Stripe says agent spending grew 115 times since September 1.</li>
 </ul>
