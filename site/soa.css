@@ -16,6 +16,7 @@
 .soa .ref b{display:block;font-weight:600;color:var(--graphite);font-size:15px}
 .soa .main{min-width:0}
 .soa .notes{min-width:0;padding-top:6px}
+.soa .notes:empty{display:none}
 
 /* Type */
 .soa .cover{margin-bottom:72px}

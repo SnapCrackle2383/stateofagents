@@ -176,7 +176,7 @@ def quote(k):
 
 
 def note(text):
-    return f'<p class="note">{text}</p>'
+    return ''  # margin notes removed December 3, 2026: they cluttered the page
 
 
 def section(sid, n, topic, title, main, notes=''):
@@ -286,7 +286,7 @@ def build():
         chart('The more people buy through an agent, the more they come back', 'Share who buy again, by purchases made so far, %. Axis starts at 50%',
               line([str(n_) for n_, _ in LINK_REPEAT], [v for _, v in LINK_REPEAT], 620, 200, lab6r, 80, [50, 60, 70, 80], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', ymin=50),
               line([str(n_) for n_, _ in LINK_REPEAT], [v for _, v in LINK_REPEAT], 350, 170, lab6r, 80, [50, 65, 80], lambda v: f'{v}%', C['graphite'], lambda v: f'{v:.0f}%', lambda v: f'{v}%', ymin=50),
-              f'People who first bought through an agent before October 15, data to November 15, 2026. Source: Stripe, posted by <a href="{LINK_NOV20_SRC}">Ernie Tedeschi</a>, November 20, 2026.',
+              f'People who first bought through an agent before October 15, data to November 15, 2026. Source: Stripe, posted by <a href="{LINK_NOV20_SRC}">Ernie Tedeschi</a>, November 20, 2026. Growth and Black Friday: Stripe, posted by <a href="{LINK_SRC}">Ernie Tedeschi</a>, December 2, 2026.',
               dtable('Repeat agent purchases on Link', ['Purchases made so far', 'Bought again'], [[n_, f'{v}%'] for n_, v in LINK_REPEAT])),
         note(f'Source for growth and Black Friday: Stripe, posted by <a href="{LINK_SRC}">Ernie Tedeschi</a>, December 2, 2026.') +
         note(f'Link is Stripe’s wallet, with 250 million+ users. People let agents such as {LINK_AGENTS} pay with it, within limits they set.') +
@@ -307,7 +307,8 @@ def build():
          '<b>It can’t prove intent.</b> A real customer the seller once paid counts against it; a well-hidden loop counts as real. So treat the number as an estimate.',
          '<b>TRM Labs</b>, a blockchain analytics firm, found 49% with a looser test (May 2025 to September 2026). Ours is stricter: any money from the seller or a wallet it had paid rules a buyer out.'],
         f'''<table class="measures" style="margin-top:32px"><caption>Counts of agent payment money, US$ millions. Each measures something different.</caption>
-<tbody>{m_others}<tr class="grp"><th colspan="2" scope="rowgroup">Enterprise Onchain</th></tr>{m_eo}</tbody></table>''' +
+<tbody>{m_others}<tr class="grp"><th colspan="2" scope="rowgroup">Enterprise Onchain</th></tr>{m_eo}</tbody></table>
+<p class="source">Sources: <a href="{REPPEL_SRC}">Erik Reppel at Ai4</a>, October 30, 2026; <a href="{TRM_SRC}">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026.</p>''' +
         dtable('By network, January to November 2026, US$ millions', ['Network', 'Paid', 'In a loop', 'Too few buyers', 'Looks like real buying', 'Share'], nrows),
         note('In March, a16z showed a widely reported $24M month of x402 shrinking to $1.6M once fake trading was filtered out.') +
         note('In October, Coinbase’s finance chief said payments are “not yet material” to its results.') +

@@ -71,7 +71,7 @@ A working-paper grid: a narrow reference margin, a main column and a notes margi
 - Content width 1200px max; columns 2 / 7 / 3 with 32px gutters. Everything is left-aligned. Nothing is centered.
 - **Ref margin:** the finding number and a one- or two-word topic in grotesk 14px, sentence case ("3 Concentration"). Findings are a real sequence (they are cited as "chart 11" in the text), so numbering is meaningful.
 - **Main column:** claim (h2), reconciliation or key figure line, prose, chart, source, data table (in a `<details>` element).
-- **Notes margin:** caveats and quotes, set like auditor's notes. On screens under 960px the notes fall below the main column, indented 24px with a 1px `--rule` left border.
+- **Notes margin:** quotes only. Margin notes (caveats, definitions, asides) were removed on December 3, 2026 because they cluttered the page: a caveat that matters goes in the bullets, a source goes in the source line under the chart or table. On screens under 960px the notes fall below the main column, indented 24px with a 1px `--rule` left border.
 - Sections are separated by a 1px `--rule` line across the content width and 96px of space (64px mobile). No background bands.
 - Charts span the main column and may extend into the notes margin (7 + 3) when the chart is wide; never wider.
 
