@@ -239,7 +239,7 @@ def build():
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
 <aside class="notes">{note("<b>Looks like real buying:</b> payments from buyers the seller didn’t fund, to a seller with at least three such buyers that month. It’s a pattern, not proof of intent.")}
-{note("<b>x402</b> (started at Coinbase) and <b>MPP</b> (Stripe and Tempo) let software pay per use. <b>Base</b>, <b>Solana</b> and <b>Tempo</b> are blockchains. Payments are in dollar stablecoins, mostly USDC.")}</aside>
+{note("<b>x402</b> (created at Coinbase, now run by the x402 Foundation) and <b>MPP</b> (Stripe and Tempo) let software pay per use in dollar stablecoins, mostly USDC.")}</aside>
 </div></section>''')
 
     idx = [("cards", "On cards, agent shopping is taking off.", "115×"),
