@@ -230,12 +230,19 @@ def build():
 <p class="cover-line"><span>Enterprise Onchain</span><span>AI agent payments onchain, January to November 2026</span></p></div>
 <div class="wrap row">
 <div class="main hero-main">
-<div class="hero-stat"><p class="hero-fig">{fig(f"{rb_pct}%")}</p>
-<p class="hero-line">of {fig(M(tot))} in AI agent payments looks like real buying: about {fig(M(rb))}.</p></div>
+<div class="split">
+<p class="split-total"><span>Paid through x402 and MPP, January to November 2026</span> <b>{fig(M(tot))}</b></p>
+<p class="split-src">x402 on Base {M(nt["x402 on Base"])}, x402 on Solana {M(nt["x402 on Solana"])}, MPP on Tempo ${nt["MPP on Tempo"]:,.0f}K</p>
+<div class="split-bar" aria-hidden="true"><span class="real" style="flex:{rb:.0f}"></span><span class="loop" style="flex:{sb:.0f}"></span><span class="few" style="flex:{few:.0f}"></span></div>
+<dl class="split-key" style="grid-template-columns:{rb:.0f}fr {sb:.0f}fr {few:.0f}fr">
+<div class="real"><dt>{fig(M(rb))}</dt><dd><span class="pct">{rb_pct}%</span> looks like real buying</dd></div>
+<div class="loop"><dt>{fig(M(sb))}</dt><dd><span class="pct">{sb_pct}%</span> went round in a loop</dd></div>
+<div class="few"><dt>{fig(M(few))}</dt><dd><span class="pct">{few_pct}%</span> too few buyers</dd></div>
+</dl></div>
 <ul class="take">
-<li><b>{M(tot)}</b> is every payment through x402 on Base ({M(nt["x402 on Base"])}, {net_pct["x402 on Base"]}% real), x402 on Solana ({M(nt["x402 on Solana"])}, {net_pct["x402 on Solana"]}%) and MPP on Tempo (${nt["MPP on Tempo"]:,.0f}K, {net_pct["MPP on Tempo"]}%), January to November 2026.</li>
-<li><b>{M(sb)} ({sb_pct}%)</b> went round in a loop: the buyer’s money came from the seller, or from a wallet the seller had paid.</li>
-<li><b>{M(few)} ({few_pct}%)</b> went to sellers with fewer than three buyers that month: too few to call a business.</li>
+<li><b>In a loop</b> means the buyer’s money came from the seller, or from a wallet the seller had paid.</li>
+<li><b>Too few buyers</b> means sellers with fewer than three buyers that month: not yet a business.</li>
+<li><b>By network,</b> {net_pct["x402 on Base"]}% looks like real buying on Base, {net_pct["x402 on Solana"]}% on Solana and {net_pct["MPP on Tempo"]}% on Tempo.</li>
 <li><b>One anonymous seller</b> took {M(anon)} of the real buying, almost all of it in November. Without that seller, {rb_ex_pct}% looks real.</li>
 <li><b>On cards,</b> Stripe says agent spending grew 115 times since September 1.</li>
 </ul>
@@ -342,7 +349,7 @@ def build():
             out.append(f'<tr class="{cls}"><td class="lbl">{e(labtxt)}<small class="why">{e(why)}</small></td><td class="amt">{amt}</td></tr>')
         return ''.join(out)
     S.append(finding('sent-back', 3, 'Is it real?', 'Most of the money went round in a loop', f'{sb_pct}%',
-        f'of the money was paid by buyers who had been given money by the seller, or by a wallet the seller pays.',
+        f'of the money went round in a loop: the buyer’s money came from the seller, or from a wallet the seller had paid.',
         [f'<b>{sb_h1}%</b> from January to August. <b>{sb_q4}%</b> from September to November: the loops are shrinking.',
          '<b>Likely reasons:</b> tests, free credits, or chasing token rewards that pay for activity.',
          '<b>Real buying</b> outside the one anonymous seller ran at $110K to $540K a month, April aside, with no clear trend.'],

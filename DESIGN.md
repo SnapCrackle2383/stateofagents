@@ -45,7 +45,7 @@ Scale (desktop / mobile), set on a 4px baseline:
 | Role | Family | Size / line-height | Weight | Notes |
 |---|---|---|---|---|
 | Wordmark | Grotesk 600, "of" in Serif italic 400 | 132/120 · 60/58 | 600 | Once, at the very top: "State of Agents" with the year on a second line in `--graphite-2`, -0.045em. The page's h1. The only text bigger than the hero figure. |
-| Hero figure | Grotesk | 144/136 · 88/84 | 600 | One number per page, in `--ledger`: the big takeaway, a16z style. Tabular, -0.03em. Not a heading. |
+| Hero figure | Grotesk | 144/136 · 88/84 | 600 | Retired on State of Agents in favor of the split bar (section 7). |
 | Hero line | Grotesk | 28/36 · 21/28 | 500 | One sentence under the hero figure saying what it means. |
 | Report title | Grotesk | 38/44 · 30/36 | 600 | Used only where a page has no wordmark. |
 | Key figure | Grotesk | 64/64 · 48/48 | 600 | One per finding, in `--ledger`, under the h2, with a one-line label in Grotesk 500 19/26 beside or under it. |
@@ -106,6 +106,7 @@ Looks like real buying          $159K    (ledger green, 600, double rule above a
 - **Measures table:** for figures from different counters or windows that must not be read as deductions. Columns: measure (with who counted and what it covers as a sublabel), value right-aligned. No double rule and no green. Our own figures sit in their own group under a thin graphite rule, labeled "Enterprise Onchain". The caption says plainly that the lines are not deductions.
 - **Predictions:** a table with columns Prediction, Confidence, Test (how we will know). Confidence is a word (High, Medium, Lower), never a color badge.
 - **Source list (Enterprise Onchain on Dune):** the last section. A numbered list of every public Dune query behind the page, grotesk 16/24, two columns on desktop and one on mobile, each a linked plain-language name followed by its query number in `--pencil` 13px. No icons, no cards.
+- **Split bar (the opening):** directly under the cover, the total in one line ("Paid through x402 and MPP, January to November 2026" left, the total right in Grotesk 600 44px), what it is made of below in graphite-2, then one horizontal bar split in proportion: ledger for what looks like real buying, correction for loops, pencil for too few buyers, 3px paper gaps, square ends. Under each segment its dollar figure (Grotesk 600 32px in the segment's color; graphite-2 for pencil) and its share and label. On mobile the key stacks into rows. It replaces the single hero figure: readers must see where the total goes, not one percentage alone.
 - **Cover wordmark:** the report's one logo, in the spirit of a16z's State of Crypto lockup, done in type only. "State *of* Agents" across the full content width, "of" in Source Serif italic, year below in `--graphite-2`. Then one standalone tagline that states the finding in a few words (Grotesk 600, 48/56 · 30/36, no period), as a16z does. Under it a 1px graphite rule and one line: "Enterprise Onchain" (graphite 600) left, the scope and period (graphite-2) right. No color band, no image, no green. The hero figure and takeaways then start at the left edge under it, spanning ref + main.
 - **Buttons:** only one, the subscribe action, as a graphite text link with underline or the host platform's own signup form. No pill buttons.
 

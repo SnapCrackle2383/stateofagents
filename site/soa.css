@@ -26,6 +26,21 @@
 .soa .cover-line{display:flex;justify-content:space-between;column-gap:24px;row-gap:4px;flex-wrap:wrap;max-width:none;margin-top:28px;padding-top:14px;border-top:1px solid var(--graphite);font-family:var(--grot);font-weight:500;font-size:17px;line-height:24px;color:var(--graphite-2);font-variant-numeric:lining-nums}
 .soa .cover-line span:first-child{color:var(--graphite);font-weight:600}
 .soa .hero-main{grid-column:1/3}
+.soa .split{margin:0}
+.soa .split-total{display:flex;justify-content:space-between;align-items:baseline;gap:24px;max-width:none;font-family:var(--grot);font-weight:600;font-size:24px;line-height:32px;font-variant-numeric:lining-nums}
+.soa .split-total b{font-size:44px;line-height:48px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.soa .split-src{max-width:none;margin-top:4px;font-family:var(--grot);font-weight:500;font-size:15px;line-height:22px;color:var(--graphite-2);font-variant-numeric:lining-nums}
+.soa .split-bar{display:flex;gap:3px;height:56px;margin-top:20px}
+.soa .split-bar span{display:block}
+.soa .split-bar .real{background:var(--ledger)}.soa .split-bar .loop{background:var(--correction)}.soa .split-bar .few{background:var(--pencil)}
+.soa .split-key{display:grid;column-gap:3px;margin:12px 0 0;font-family:var(--grot)}
+.soa .split-key>div{min-width:0}
+.soa .split-key dt{font-weight:600;font-size:32px;line-height:38px;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.soa .split-key dd .pct{font-weight:600}
+.soa .split-key .few{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.soa .split-key .few dd{white-space:nowrap}
+.soa .split-key dd{margin:2px 0 0;font-weight:500;font-size:17px;line-height:22px;color:var(--graphite)}
+.soa .split-key .real dt{color:var(--ledger)}.soa .split-key .loop dt{color:var(--correction)}.soa .split-key .few dt{color:var(--graphite-2)}
 .soa .hero-stat{display:grid;grid-template-columns:auto 1fr;column-gap:32px;align-items:center}
 .soa .hero-stat .hero-line{margin:0;max-width:18ch}
 .soa .hero-main ul.take{max-width:none}
@@ -166,6 +181,15 @@
   .soa .wordmark{font-size:60px;line-height:58px;letter-spacing:-.04em}
   .soa .tagline{font-size:30px;line-height:36px;margin-top:20px}
   .soa .hero-stat{column-gap:16px}
+  .soa .split-total{display:block;font-size:17px;line-height:24px}
+  .soa .split-total b{display:block;font-size:40px;line-height:44px;margin-top:4px}
+  .soa .split-bar{height:40px}
+  .soa .split-key{grid-template-columns:1fr!important;row-gap:10px;margin-top:16px}
+  .soa .split-key>div{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+  .soa .split-key dt{font-size:26px;line-height:30px}
+  .soa .split-key .few{flex-direction:row;align-items:baseline;text-align:left}
+  .soa .split-key dd{font-size:16px}
+  .soa .split-key>div:last-child{border-bottom:0;padding-bottom:0}
   .soa .hero-stat .hero-line{font-size:19px;line-height:25px}
   .soa .cover{margin-bottom:40px}
   .soa .cover-line{font-size:15px;line-height:21px;margin-top:20px}
