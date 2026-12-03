@@ -229,8 +229,8 @@ def build():
 <p class="cover-line"><span>Enterprise Onchain</span><span>AI agent payments onchain, January to November 2026</span></p></div>
 <div class="wrap row">
 <div class="main hero-main">
-<p class="hero-fig">{fig(f"{rb_pct}%")}</p>
-<p class="hero-line">of the {fig(M(tot))} paid through x402 and MPP, the payment systems built for AI agents, looks like real buying.</p>
+<div class="hero-stat"><p class="hero-fig">{fig(f"{rb_pct}%")}</p>
+<p class="hero-line">of the {fig(M(tot))} in AI agent payments looks like real buying.</p></div>
 <ul class="take">
 <li><b>{sb_pct}%</b> went round in a loop: the buyer’s money came from the seller, or from a wallet the seller had paid.</li>
 <li><b>{few_pct}%</b> went to sellers with fewer than three buyers that month: too few to call a business.</li>

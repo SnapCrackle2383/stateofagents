@@ -26,7 +26,8 @@
 .soa .cover-line{display:flex;justify-content:space-between;column-gap:24px;row-gap:4px;flex-wrap:wrap;max-width:none;margin-top:28px;padding-top:14px;border-top:1px solid var(--graphite);font-family:var(--grot);font-weight:500;font-size:17px;line-height:24px;color:var(--graphite-2);font-variant-numeric:lining-nums}
 .soa .cover-line span:first-child{color:var(--graphite);font-weight:600}
 .soa .hero-main{grid-column:1/3}
-.soa .hero-main .hero-line{max-width:30ch}
+.soa .hero-stat{display:grid;grid-template-columns:auto 1fr;column-gap:32px;align-items:center}
+.soa .hero-stat .hero-line{margin:0;max-width:18ch}
 .soa .hero-main ul.take{max-width:none}
 .soa .title{font-family:var(--grot);font-weight:600;font-size:38px;line-height:44px;letter-spacing:-.01em;max-width:20ch}
 .soa h2{font-family:var(--grot);font-weight:600;font-size:28px;line-height:34px;letter-spacing:-.01em;max-width:28ch}
@@ -164,6 +165,8 @@
   .soa .title{font-size:30px;line-height:36px}
   .soa .wordmark{font-size:60px;line-height:58px;letter-spacing:-.04em}
   .soa .tagline{font-size:30px;line-height:36px;margin-top:20px}
+  .soa .hero-stat{column-gap:16px}
+  .soa .hero-stat .hero-line{font-size:19px;line-height:25px}
   .soa .cover{margin-bottom:40px}
   .soa .cover-line{font-size:15px;line-height:21px;margin-top:20px}
   .soa .hero-line{font-size:24px;line-height:30px}
@@ -197,8 +200,8 @@
 <p class="cover-line"><span>Enterprise Onchain</span><span>AI agent payments onchain, January to November 2026</span></p></div>
 <div class="wrap row">
 <div class="main hero-main">
-<p class="hero-fig"><span class="fig">26%</span></p>
-<p class="hero-line">of the <span class="fig">$19<span class="p">.</span>1M</span> paid through x402 and MPP, the payment systems built for AI agents, looks like real buying.</p>
+<div class="hero-stat"><p class="hero-fig"><span class="fig">26%</span></p>
+<p class="hero-line">of the <span class="fig">$19<span class="p">.</span>1M</span> in AI agent payments looks like real buying.</p></div>
 <ul class="take">
 <li><b>61%</b> went round in a loop: the buyer’s money came from the seller, or from a wallet the seller had paid.</li>
 <li><b>13%</b> went to sellers with fewer than three buyers that month: too few to call a business.</li>
