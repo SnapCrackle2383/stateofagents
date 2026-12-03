@@ -263,7 +263,7 @@ def build():
            ("gas", "Payment companies pay the network fees.", "$246K"),
            ("weekends", "Agent payments don’t take weekends off.", "99%"),
            ("retention", "Most new sellers don’t last.", "23%"),
-           ("back-office", "Back offices are the likeliest next step.", "55%")]
+           ("back-office", "Back offices are the likeliest next step.", "$4T")]
     rows = ''.join(f'<tr><th scope="row">{i + 1}</th><td><a href="#{a}">{e(s)}</a></td><td class="k">{fig(k)}</td></tr>' for i, (a, s, k) in enumerate(idx))
     S.append(f'''<section class="sec" id="findings" aria-labelledby="findings-h"><div class="wrap row"><div class="ref">Index</div>
 <div class="main"><h2 id="findings-h">Twelve findings</h2>
@@ -499,11 +499,12 @@ def build():
         note('With a looser test that counts every active seller, survival seems to climb from 7.5% in late 2025 to 39% in August. Counting only new sellers with the stricter test, there is no rise.')))
 
     # 12 Back office
-    S.append(finding('back-office', 12, 'Next', 'Back offices are the likeliest next step, within rules a person sets', '55%',
-        'of 1,110 large companies say matching payments to their records runs late (Capgemini).',
-        ['<b>90%</b> of 90,000 agent spending recommendations at Ramp were accepted by a person (Ramp).',
+    S.append(finding('back-office', 12, 'Next', 'Back offices are the likeliest next step, within rules a person sets', '$4T',
+        'sits in banks’ foreign accounts to fund cross-border payments, by Capgemini’s estimate (it does not publish its method). That is the most agents could manage here.',
+        ['<b>55%</b> of 1,110 large companies say matching payments to their records runs late (Capgemini).',
+         '<b>90%</b> of 90,000 agent spending recommendations at Ramp were accepted by a person (Ramp).',
          '<b>First test:</b> a Hyundai Card agent on JPMorgan’s Kinexys asked for currency quotes within limits the company set. No real money moved.',
-         '<b>$4T</b> sits in banks’ foreign accounts for cross-border payments (Capgemini), the upper limit on what agents could manage here.'],
+        ],
         '',
         note('Capgemini does not publish how it got to $4 trillion.') +
         note('Kinexys’ own head of insights says agent shopping “will not scale on autonomy alone.”')))
