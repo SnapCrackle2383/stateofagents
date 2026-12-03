@@ -223,10 +223,11 @@ def build():
     net_pct = {n: round(100 * sum(col(n, 2)) / sum(col(n, 0))) for n in nets}
     assert net_pct == {"x402 on Base": 27, "x402 on Solana": 25, "MPP on Tempo": 9}, net_pct
     M = lambda k: f"${k / 1000:,.1f}M"
-    S.append(f'''<section class="sec open" id="top" aria-labelledby="top-h"><div class="wrap row">
-<div class="ref">Enterprise Onchain<br>State of Agents</div>
-<div class="main">
-<h1 class="title" id="top-h">State of Agents 2026</h1>
+    S.append(f'''<section class="sec open" id="top" aria-labelledby="top-h">
+<div class="wrap cover"><h1 class="wordmark" id="top-h">State <i>of</i> Agents <span class="yr">2026</span></h1>
+<p class="cover-line"><span>Enterprise Onchain</span><span>AI agent payments onchain, January to November 2026</span></p></div>
+<div class="wrap row">
+<div class="main hero-main">
 <p class="hero-fig">{fig(f"{rb_pct}%")}</p>
 <p class="hero-line">of the {fig(M(tot))} paid through x402 and MPP, the payment systems built for AI agents, looks like real buying.</p>
 <ul class="take">

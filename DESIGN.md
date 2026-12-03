@@ -44,9 +44,10 @@ Scale (desktop / mobile), set on a 4px baseline:
 
 | Role | Family | Size / line-height | Weight | Notes |
 |---|---|---|---|---|
+| Wordmark | Grotesk 600, "of" in Serif italic 400 | 132/120 · 60/58 | 600 | Once, at the very top: "State of Agents" with the year on a second line in `--graphite-2`, -0.045em. The page's h1. The only text bigger than the hero figure. |
 | Hero figure | Grotesk | 144/136 · 88/84 | 600 | One number per page, in `--ledger`: the big takeaway, a16z style. Tabular, -0.03em. Not a heading. |
 | Hero line | Grotesk | 28/36 · 21/28 | 500 | One sentence under the hero figure saying what it means. |
-| Report title | Grotesk | 38/44 · 30/36 | 600 | The largest heading on the page. Only the hero figure is bigger. |
+| Report title | Grotesk | 38/44 · 30/36 | 600 | Used only where a page has no wordmark. |
 | Key figure | Grotesk | 64/64 · 48/48 | 600 | One per finding, in `--ledger`, under the h2, with a one-line label in Grotesk 500 19/26 beside or under it. |
 | Finding title (h2) | Grotesk | 28/34 · 23/30 | 600 | States the claim in a sentence, sentence case. |
 | Reconciliation figure | Grotesk | 28/34 · 22/28 | 500 | Tabular. The verified figure is 600. |
@@ -105,6 +106,7 @@ Looks like real buying          $159K    (ledger green, 600, double rule above a
 - **Measures table:** for figures from different counters or windows that must not be read as deductions. Columns: measure (with who counted and what it covers as a sublabel), value right-aligned. No double rule and no green. Our own figures sit in their own group under a thin graphite rule, labeled "Enterprise Onchain". The caption says plainly that the lines are not deductions.
 - **Predictions:** a table with columns Prediction, Confidence, Test (how we will know). Confidence is a word (High, Medium, Lower), never a color badge.
 - **Source list (Enterprise Onchain on Dune):** the last section. A numbered list of every public Dune query behind the page, grotesk 16/24, two columns on desktop and one on mobile, each a linked plain-language name followed by its query number in `--pencil` 13px. No icons, no cards.
+- **Cover wordmark:** the report's one logo, in the spirit of a16z's State of Crypto lockup, done in type only. "State *of* Agents" across the full content width, "of" in Source Serif italic, year below in `--graphite-2`. Under it a 1px graphite rule and one line: "Enterprise Onchain" (graphite 600) left, the scope and period (graphite-2) right. No color band, no image, no green. The hero figure and takeaways then start at the left edge under it, spanning ref + main.
 - **Buttons:** only one, the subscribe action, as a graphite text link with underline or the host platform's own signup form. No pill buttons.
 
 ## 8. Writing
