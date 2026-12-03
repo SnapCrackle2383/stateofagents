@@ -236,7 +236,7 @@ def build():
 <li><b>One anonymous seller</b> took {M(anon)} of the real buying, almost all of it in November. Without that seller, {rb_ex_pct}% looks real.</li>
 <li><b>On cards,</b> Stripe says agent spending grew 115 times since September 1.</li>
 </ul>
-<p class="meta">By James Smith, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
+<p class="meta">By James Smith, Enterprise Onchain. Data as of {AS_OF}.</p>
 </div>
 <aside class="notes">{note("<b>Looks like real buying:</b> payments from buyers the seller didn’t fund, to a seller with at least three such buyers that month. It’s a pattern, not proof of intent.")}
 {note("<b>x402</b> (created at Coinbase, now run by the x402 Foundation) and <b>MPP</b> (Stripe and Tempo) let software pay per use in dollar stablecoins, mostly USDC.")}</aside>
@@ -533,7 +533,7 @@ def build():
 
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Report", "name": "State of Agents 2026", "url": "https://www.enterpriseonchain.com/state-of-agents",
-         "datePublished": "2026-12-02", "inLanguage": "en-US",
+         "inLanguage": "en-US",
          "author": {"@type": "Person", "name": "James Smith"},
          "publisher": {"@type": "Organization", "name": "Enterprise Onchain", "url": "https://www.enterpriseonchain.com"},
          "about": ["AI agent payments", "x402", "Machine Payments Protocol", "stablecoins", "agentic commerce"],
