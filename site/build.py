@@ -369,8 +369,8 @@ def build():
     lab3 = 'Share of November real buying, x402 and MPP, by seller'
     S.append(finding('concentration', 4, 'Who gets paid', 'One seller took almost all of November’s real buying', f'{anon_share}%',
         f'of November’s real buying on all three networks went to one anonymous seller on Base: {fig(M(ANON[-1]))} from 400+ buyers.',
-        [f'<b>{NOV_REAL_SELLERS:,}</b> of {NOV_SELLERS:,} wallets paid through x402 on Base passed the test in November. <b>{NOV_REAL_SELLERS_100}</b> of them made $100 or more.',
-         f'<b>{NOV_MEDIAN_SELLER * 100:.0f} cents</b> is what the typical paid wallet on Base got in November.',
+        [f'<b>{NOV_REAL_SELLERS:,}</b> of the {NOV_SELLERS:,} sellers paid through x402 on Base passed the test in November. <b>{NOV_REAL_SELLERS_100}</b> of them took in $100 or more.',
+         f'<b>{NOV_MEDIAN_SELLER * 100:.0f} cents:</b> what the typical seller on Base took in all November.',
          '<b>We don’t know who the seller is</b> or what it sells. It first got paid on October 27.'],
         chart('One seller, then everyone else', 'Share of November real buying, x402 on Base and Solana plus MPP on Tempo',
               stack100(conc, 620, lab3), stack100(conc, 350, lab3),
@@ -386,7 +386,7 @@ def build():
         f'went to AI computing from September to November, a third of all real buying on Base outside the anonymous seller ({fig(f"${CAT_TOTAL_EX:,.0f}K")}).',
         ['<b>One provider</b>, an AI computing gateway, took $109K of it from 30 buyers.',
          '<b>$33K</b> went to an onchain game’s API, from more than 800 buyers.',
-         f'<b>{CAT_UNLISTED_PCT}%</b> of the money to the top 60 sellers went to sellers with no public listing.'],
+         f'<b>{CAT_UNLISTED_PCT}%</b> of the money to the top 60 sellers went to sellers we could not identify.'],
         chart('Computing leads by far', 'Real buying on Base, by what was bought, September to November 2026, US$',
               hbars(cats, 620, lab4, kf, lw=210), hbars(cats, 350, lab4, kf),
               'Source: Enterprise Onchain analysis; categories from public listings of the top 60 sellers, leaving out the anonymous seller.',
@@ -396,7 +396,7 @@ def build():
     lab5 = 'Share of x402 payments on Base under 10 cents, by month'
     S.append(finding('trust', 6, 'Size', 'Payments are getting smaller, not bigger', '95%+',
         'of x402 payments on Base have been under 10 cents every month since June (by count, bots included). In October 2025: 39%.',
-        [f'<b>{NOV_MEDIAN_SPEND * 100:.0f} cents</b> is what the typical buyer in our real-buying count spent on Base in November.',
+        [f'<b>{NOV_MEDIAN_SPEND * 100:.0f} cents:</b> what the typical real buyer on Base spent in all November.',
          f'<b>About {round(NOV_BUYERS_10, -2):,}</b> buyers spent $10 or more in November, {round(NOV_BUYERS_10_EX, -2):,} of them outside the anonymous seller.',
          '<b>So far</b>, agents are trusted with cents, not dollars.'],
         chart('Agent payments shrank to cents', 'Share of x402 payments on Base under 10 cents, %',
@@ -421,7 +421,7 @@ def build():
         ['<b>Solana led in December 2025</b>, then dropped back. A quarter of its money passed the test this year, about the same as Base.',
          f'<b>{USDC_SHARE}%</b> of x402 money is paid in USDC (Circle, Q2 2026). With USDC the payment company can pay the network fee, so agents need only dollars.',
          '<b>Bots inflate payment counts</b> on every chain, Base included. Compare money, not counts.'],
-        chart('Base is back on top after Solana’s December peak', 'x402 money each month through known payment companies, US$ millions, before our test',
+        chart('Base is back on top after Solana’s peak in December 2025', 'x402 money each month through known payment companies, US$ millions, before our test',
               columns(CH_M, sers, 620, 240, lab7c, 10, [0, 2, 4, 6, 8, 10], lambda v: f'${v}M', short=CH_SHORT),
               columns(CH_M, sers, 350, 190, lab7c, 10, [0, 5, 10], lambda v: f'{v}', xlab_every=2, short=CH_SHORT),
               f'Sources: Enterprise Onchain analysis of the public list of x402 payment companies (129 on Base, 27 on Solana); <a href="{USDC_SRC}">Circle</a>, Q2 2026 results.',
@@ -442,7 +442,7 @@ def build():
     assert mpp_sb == 85, mpp_sb
     lo, hi = min(r[2] for r in mp), max(r[2] for r in mp)
     S.append(finding('mpp', 8, 'Other systems', 'MPP, the newer system, is still tiny', f'${mp[-1][2]:.1f}K',
-        'of MPP payments on Tempo looked like real buying in November. MPP is Stripe and Tempo’s system for agent payments; Tempo is a blockchain.',
+        'of MPP payments on Tempo looked like real buying in November. MPP is Stripe and Tempo’s system for agent payments.',
         [f'<b>${lo:.0f}K to ${hi:.0f}K</b> a month of real buying since March.',
          f'<b>{mpp_sb}%</b> of MPP money went round in a loop, most of it one scheme from April to August: one wallet funded 194,000 wallets to pay one seller, who sent the money back.',
          '<b>MPP payments made by card</b> never touch a blockchain, so only Stripe can count them.'],
@@ -459,7 +459,7 @@ def build():
     gs = [g[0][0] for g in GAS]
     S.append(finding('gas', 9, 'Fees', 'Payment companies pay the network fees', '$246K',
         'in network fees on Base since October 2025, for 142 million payments. Buyers paid nothing.',
-        ['<b>8.5%:</b> the fee on a 2-cent payment, as a share of it. The payment company covers it.',
+        ['<b>8.5%:</b> the network fee on a 2-cent payment. The payment company pays it, not the buyer.',
          '<b>The market runs on this subsidy.</b> Fine for starting a network, not for running one.',
          '<b>The company paying the most fees keeps changing:</b> Coinbase, Virtuals, Meridian, PayAI, FluxA.'],
         chart('A $102K month, then a steady subsidy', 'Network fees paid by x402 payment companies on Base, US$ thousands a month',
@@ -473,9 +473,9 @@ def build():
     wk = [(f'{a}', v, C['ledger'] if i == 0 else C['pencil']) for i, (a, n_, v) in enumerate(WEEKEND)]
     lab6 = 'An average weekend day as a share of an average weekday, Base, November 2026'
     S.append(finding('weekends', 10, 'Weekends', 'Agent payments don’t take weekends off', '99%',
-        'of their weekday pace: small x402-style payments on Base at weekends in November (by count, bots included).',
+        'is how busy small x402 payments on Base were at weekends in November, compared with weekdays (by count, bots included).',
         ['<b>76%</b> for ordinary USDC transfers on Base.',
-         '<b>So what:</b> agents could move a company’s cash at weekends, when people don’t.',
+         '<b>Why it matters:</b> agents could move a company’s cash at weekends, when people don’t.',
          '<b>The 76% includes bots</b>, so people alone pay even less at weekends.'],
         chart('Agents pay at weekends; people mostly don’t', 'Payments per weekend day as a share of payments per weekday, November 2026',
               hbars(wk, 620, lab6, lambda v: f'{v}%', maxv=100, lw=290, bar=22, ref=100), hbars(wk, 350, lab6, lambda v: f'{v}%', maxv=100, bar=20, ref=100),
@@ -501,7 +501,7 @@ def build():
     # 12 Back office
     S.append(finding('back-office', 12, 'Next', 'Back offices are the likeliest next step, within rules a person sets', '55%',
         'of 1,110 large companies say matching payments to their records runs late (Capgemini).',
-        ['<b>90%</b> of 90,000 agent spending approvals were accepted by people (Ramp).',
+        ['<b>90%</b> of 90,000 agent spending recommendations at Ramp were accepted by a person (Ramp).',
          '<b>First test:</b> a Hyundai Card agent on JPMorgan’s Kinexys asked for currency quotes within limits the company set. No real money moved.',
          '<b>$4T</b> sits in banks’ foreign accounts for cross-border payments (Capgemini), the upper limit on what agents could manage here.'],
         '',

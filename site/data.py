@@ -29,7 +29,7 @@ MERCHANT = [0] * 13 + [1.2]   # NOTE: ORGANIC for Nov 2026 includes this merchan
 # Finding 2: narrowing measures of lifetime x402 value, $M (not arithmetic deductions)
 # Finding 2: different counts of x402, not deductions from one another. Values in US$ millions.
 MEASURES_OTHERS = [
-    ("All money moved by x402, his estimate", "Erik Reppel, creator of x402, October 30, 2026. All blockchains, since May 2025.", 250.0, "about "),
+    ("All money x402 has moved, by its creator’s estimate", "Erik Reppel, creator of x402, October 30, 2026. All blockchains, since May 2025.", 250.0, "about "),
     ("Processed by known payment companies", "TRM Labs, September 9, 2026. Base, Solana and Polygon since May 2025.", 52.7, ""),
     ("Of which real buying, after TRM's filter", "Removes wallets paying themselves, flows run by one or two payers, and sellers with fewer than ten buyers.", 25.6, ""),
     ("Of which likely sent by AI agents", "TRM's upper limit: 7.5% of real buying.", 1.9, "up to "),
