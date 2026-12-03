@@ -238,7 +238,7 @@ def build():
 </ul>
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
 </div>
-<aside class="notes">{note("<b>Looks like real buying</b> means a seller had at least three buyers that month who got no money from the seller’s side. The blockchain shows money, not intent, so this is a test of the pattern, not proof.")}
+<aside class="notes">{note("<b>Looks like real buying:</b> payments from buyers the seller didn’t fund, to a seller with at least three such buyers that month. It’s a pattern, not proof of intent.")}
 {note("<b>x402</b> (started at Coinbase) and <b>MPP</b> (Stripe and Tempo) let software pay per use. <b>Base</b>, <b>Solana</b> and <b>Tempo</b> are blockchains. Payments are in dollar stablecoins, mostly USDC.")}</aside>
 </div></section>''')
 
