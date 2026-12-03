@@ -420,7 +420,7 @@ def build():
         f'of the real buying from January to November went through Base ({base_rb_ex}% leaving out the anonymous seller). Solana had {fig(f"${rb_net["x402 on Solana"]:,.0f}K")}, Tempo {fig(f"${rb_net["MPP on Tempo"]:,.0f}K")}.',
         ['<b>Solana led in December 2025</b>, then dropped back. A quarter of its money passed the test this year, about the same as Base.',
          f'<b>{USDC_SHARE}%</b> of x402 money is paid in USDC (Circle, Q2 2026). With USDC the payment company can pay the network fee, so agents need only dollars.',
-         '<b>Bots inflate payment counts</b> on every chain, Base included. Compare money, not counts.'],
+         '<b>Bots inflate payment counts</b> on every chain.'],
         chart('Base is back on top after Solana’s peak in December 2025', 'x402 money each month through known payment companies, US$ millions, before our test',
               columns(CH_M, sers, 620, 240, lab7c, 10, [0, 2, 4, 6, 8, 10], lambda v: f'${v}M', short=CH_SHORT),
               columns(CH_M, sers, 350, 190, lab7c, 10, [0, 5, 10], lambda v: f'{v}', xlab_every=2, short=CH_SHORT),
@@ -503,9 +503,22 @@ def build():
         'sits in banks’ foreign accounts to fund cross-border payments, by Capgemini’s estimate (it does not publish its method). That is the most agents could manage here.',
         ['<b>55%</b> of 1,110 large companies say matching payments to their records runs late (Capgemini).',
          '<b>90%</b> of 90,000 agent spending recommendations at Ramp were accepted by a person (Ramp).',
-         '<b>First test:</b> a Hyundai Card agent on JPMorgan’s Kinexys asked for currency quotes within limits the company set. No real money moved.',
-        ],
-        '',
+         '<b>The first bank test</b> came from Hyundai Card and JPMorgan in November. Details below.'],
+        '''<aside class="case" aria-labelledby="case-h">
+<p class="case-k">Case study</p>
+<h3 id="case-h">Hyundai Card and JPMorgan let an AI agent top up a euro account</h3>
+<p class="case-lede">On November 18, 2026, Hyundai Card and Kinexys, JPMorgan’s blockchain business, finished the first phase of a test in which two AI agents ran a routine treasury task. It ran in a test environment: no real money moved.</p>
+<ol class="case-steps">
+<li><b>A person sets the rules.</b> Hyundai Card’s agent works under a digitally signed mandate: keep enough euros in its Kinexys deposit account in Frankfurt.</li>
+<li><b>The agent spots a gap.</b> It watches the balance, sees a euro shortfall and decides to convert pounds into euros.</li>
+<li><b>It shops for a rate.</b> It compares currency quotes from several banks and sends the order to Kinexys.</li>
+<li><b>The bank’s agent checks it.</b> Kinexys’ own agent confirms who the Hyundai agent is, what it may do, and whether the order fits the mandate.</li>
+<li><b>Execute, escalate or refuse.</b> Orders inside the limits go through; anything outside goes to a person or is refused. This one went through as a simulated trade, with every step logged for audit.</li>
+</ol>
+<p class="case-why"><b>Why it matters:</b> the first big-bank agent test is about moving a company’s cash, not shopping, and the limits set by people are the product. A second phase, with several agents negotiating, is planned for the first half of 2027.</p>
+<blockquote cite="https://www.jpmorgan.com/payments/newsroom/hyundai-card-kinexys-agentic-payments"><p>Agentic commerce will not scale on autonomy alone.</p><footer>Wee Kee Toh, global head of Kinexys Insights, J.P. Morgan</footer></blockquote>
+<p class="source">Sources: <a href="https://www.jpmorgan.com/payments/newsroom/hyundai-card-kinexys-agentic-payments">J.P. Morgan</a>, November 18, 2026; <a href="https://thepaypers.com/payments/news/hyundai-card-and-kinexys-test-ai-agents-for-fx-and-fund-transfers">The Paypers</a>; <a href="https://cryptobriefing.com/hyundai-card-ai-agent-kinexys-test/">Crypto Briefing</a> (2027 phase).</p>
+</aside>''',
         note('Capgemini does not publish how it got to $4 trillion.') +
         note('Kinexys’ own head of insights says agent shopping “will not scale on autonomy alone.”')))
 

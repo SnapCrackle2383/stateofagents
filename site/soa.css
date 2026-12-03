@@ -28,6 +28,18 @@
 .soa .cover-line span:first-child{color:var(--graphite);font-weight:600}
 .soa .hero-main{grid-column:1/3}
 .soa .split{margin:0}
+.soa .case{margin-top:40px;border:1px solid var(--graphite);padding:28px 32px 24px;font-family:var(--grot)}
+.soa .case-k{font-size:14px;line-height:20px;font-weight:600;color:var(--graphite-2);max-width:none}
+.soa .case h3{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.01em;margin-top:6px;max-width:30ch}
+.soa .case-lede{font-family:var(--grot);font-size:17px;line-height:26px;font-weight:500;margin-top:12px;font-variant-numeric:lining-nums}
+.soa .case-steps{margin:20px 0 0;padding:0;list-style:none;counter-reset:st;border-top:1px solid var(--rule)}
+.soa .case-steps li{counter-increment:st;position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--rule);font-size:17px;line-height:25px;font-weight:500;font-variant-numeric:lining-nums}
+.soa .case-steps li::before{content:counter(st);position:absolute;left:0;top:10px;font-size:22px;line-height:28px;font-weight:600;color:var(--ledger);font-variant-numeric:tabular-nums}
+.soa .case-steps li b{font-weight:600}
+.soa .case-why{font-family:var(--grot);font-size:17px;line-height:26px;font-weight:500;margin-top:18px;font-variant-numeric:lining-nums}
+.soa .case blockquote{margin-top:24px}
+.soa .case blockquote p{font-size:20px;line-height:30px}
+.soa .case .source{margin-top:20px}
 .soa .split-total{display:flex;justify-content:space-between;align-items:baseline;gap:24px;max-width:none;font-family:var(--grot);font-weight:600;font-size:24px;line-height:32px;font-variant-numeric:lining-nums}
 .soa .split-total b{font-size:44px;line-height:48px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
 .soa .split-src{max-width:none;margin-top:4px;font-family:var(--grot);font-weight:500;font-size:15px;line-height:22px;color:var(--graphite-2);font-variant-numeric:lining-nums}
@@ -190,6 +202,10 @@
   .soa .split-key dt{font-size:26px;line-height:30px}
   .soa .split-key .few{flex-direction:row;align-items:baseline;text-align:left}
   .soa .split-key dd{font-size:16px}
+  .soa .case{padding:20px 18px 18px}
+  .soa .case h3{font-size:20px;line-height:26px}
+  .soa .case-lede,.soa .case-steps li,.soa .case-why{font-size:16px;line-height:24px}
+  .soa .case-steps li{padding-left:32px}
   .soa .split-key>div:last-child{border-bottom:0;padding-bottom:0}
   .soa .hero-stat .hero-line{font-size:19px;line-height:25px}
   .soa .cover{margin-bottom:40px}
