@@ -225,6 +225,7 @@ def build():
     M = lambda k: f"${k / 1000:,.1f}M"
     S.append(f'''<section class="sec open" id="top" aria-labelledby="top-h">
 <div class="wrap cover"><h1 class="wordmark" id="top-h">State <i>of</i> Agents <span class="yr">2026</span></h1>
+<p class="tagline">A quarter of it looks real</p>
 <p class="cover-line"><span>Enterprise Onchain</span><span>AI agent payments onchain, January to November 2026</span></p></div>
 <div class="wrap row">
 <div class="main hero-main">
