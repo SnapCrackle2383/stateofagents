@@ -223,6 +223,7 @@ def build():
     net_pct = {n: round(100 * sum(col(n, 2)) / sum(col(n, 0))) for n in nets}
     assert net_pct == {"x402 on Base": 27, "x402 on Solana": 25, "MPP on Tempo": 9}, net_pct
     M = lambda k: f"${k / 1000:,.1f}M"
+    nt = {n: sum(col(n, 0)) for n in nets}
     S.append(f'''<section class="sec open" id="top" aria-labelledby="top-h">
 <div class="wrap cover"><h1 class="wordmark" id="top-h">State <i>of</i> Agents <span class="yr">2026</span></h1>
 <p class="tagline">A quarter of it looks real</p>
@@ -230,11 +231,11 @@ def build():
 <div class="wrap row">
 <div class="main hero-main">
 <div class="hero-stat"><p class="hero-fig">{fig(f"{rb_pct}%")}</p>
-<p class="hero-line">of the {fig(M(tot))} in AI agent payments looks like real buying.</p></div>
+<p class="hero-line">of {fig(M(tot))} in AI agent payments looks like real buying: about {fig(M(rb))}.</p></div>
 <ul class="take">
-<li><b>{sb_pct}%</b> went round in a loop: the buyer’s money came from the seller, or from a wallet the seller had paid.</li>
-<li><b>{few_pct}%</b> went to sellers with fewer than three buyers that month: too few to call a business.</li>
-<li><b>By network,</b> January to November 2026: {net_pct["x402 on Base"]}% looks like real buying on Base, {net_pct["x402 on Solana"]}% on Solana, {net_pct["MPP on Tempo"]}% on Tempo.</li>
+<li><b>{M(tot)}</b> is every payment through x402 on Base ({M(nt["x402 on Base"])}, {net_pct["x402 on Base"]}% real), x402 on Solana ({M(nt["x402 on Solana"])}, {net_pct["x402 on Solana"]}%) and MPP on Tempo (${nt["MPP on Tempo"]:,.0f}K, {net_pct["MPP on Tempo"]}%), January to November 2026.</li>
+<li><b>{M(sb)} ({sb_pct}%)</b> went round in a loop: the buyer’s money came from the seller, or from a wallet the seller had paid.</li>
+<li><b>{M(few)} ({few_pct}%)</b> went to sellers with fewer than three buyers that month: too few to call a business.</li>
 <li><b>One anonymous seller</b> took {M(anon)} of the real buying, almost all of it in November. Without that seller, {rb_ex_pct}% looks real.</li>
 <li><b>On cards,</b> Stripe says agent spending grew 115 times since September 1.</li>
 </ul>
