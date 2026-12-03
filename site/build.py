@@ -485,7 +485,7 @@ def build():
               line(NS_M, NS_M3, 350, 190, lab10, 40, [0, 20, 40], lambda v: f'{v}%', C['ledger'], lambda v: f'{v:.0f}%', lambda v: f'{v:.0f}%', short=rs, xlab_every=2),
               'Source: Enterprise Onchain analysis of x402 on Base. January starters include sellers that were already active in 2025.',
               dtable('New sellers on Base', ['Started', 'New sellers', 'Still there 1 month later', 'Still there 3 months later'], [[m, n_, f'{a_:.0f}%', f'{b_:.0f}%'] for m, n_, a_, b_ in zip(NS_M, NS_N, NS_M1, NS_M3)])),
-        note('An earlier version of this page said survival had risen to 39%. That used a looser test and counted every active seller, not only new ones. With the stricter test applied to new sellers, there is no rise.')))
+        note('With a looser test that counts every active seller, survival seems to climb from 7.5% in late 2025 to 39% in August. Counting only new sellers with the stricter test, there is no rise.')))
 
     # 12 Back office
     S.append(finding('back-office', 12, 'Next', 'Back offices are the likeliest next step, within rules a person sets', '55%',
