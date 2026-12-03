@@ -230,10 +230,10 @@ def build():
 <p class="hero-fig">{fig(f"{rb_pct}%")}</p>
 <p class="hero-line">of the {fig(M(tot))} paid through x402 and MPP, the payment systems built for AI agents, looks like real buying.</p>
 <ul class="take">
-<li><b>{sb_pct}%</b> came from the seller’s own side: the buyer had been given money by the seller, or by a wallet the seller pays.</li>
+<li><b>{sb_pct}%</b> went round in a loop: the buyer’s money came from the seller, or from a wallet the seller had paid.</li>
 <li><b>{few_pct}%</b> went to sellers with fewer than three buyers that month: too few to call a business.</li>
 <li><b>By network,</b> January to November 2026: {net_pct["x402 on Base"]}% looks like real buying on Base, {net_pct["x402 on Solana"]}% on Solana, {net_pct["MPP on Tempo"]}% on Tempo.</li>
-<li><b>{M(anon)}</b> of the real buying went to one anonymous seller in October and November. Without it: {rb_ex_pct}%.</li>
+<li><b>One anonymous seller</b> took {M(anon)} of the real buying, almost all of it in November. Without that seller, {rb_ex_pct}% looks real.</li>
 <li><b>On cards,</b> Stripe says agent spending grew 115 times since September 1.</li>
 </ul>
 <p class="meta">By <a href="https://jamessmith.ai">James Smith</a>, Enterprise Onchain. Published {PUBLISHED}. Data as of {AS_OF}.</p>
@@ -244,7 +244,7 @@ def build():
 
     idx = [("cards", "On cards, agent shopping is taking off.", "115×"),
            ("headline", "About a quarter of agent payment money looks like real buying.", f"{rb_pct}%"),
-           ("sent-back", "Most of the money came from the seller’s own side.", f"{sb_pct}%"),
+           ("sent-back", "Most of the money went round in a loop.", f"{sb_pct}%"),
            ("concentration", "One seller took almost all of November’s real buying.", "88%"),
            ("purchases", "Buyers pay for computing and games, a cent at a time.", "$124K"),
            ("trust", "Payments are getting smaller, not bigger.", "95%+"),
@@ -288,17 +288,17 @@ def build():
                 f'<td class="amt">{e(pre)}{fig(f"${v:,.0f}M" if v >= 100 else f"${v:,.1f}M")}</td></tr>')
     m_others = ''.join(mrow(*r) for r in MEASURES_OTHERS)
     m_eo = (mrow('Paid through x402 and MPP', 'Base and Solana (x402), Tempo (MPP). January to November 2026.', tot / 1000)
-            + mrow(f'Of which looks like real buying ({rb_pct}%)', 'Sellers with three or more buyers that got no money from the seller’s side.', rb / 1000))
+            + mrow(f'Of which looks like real buying ({rb_pct}%)', 'Sellers with three or more buyers the seller didn’t fund.', rb / 1000))
     nrows = [[n, f'{sum(col(n, 0)) / 1000:.2f}', f'{sum(col(n, 1)) / 1000:.2f}', f'{sum(col(n, 3)) / 1000:.2f}', f'{sum(col(n, 2)) / 1000:.2f}', f'{net_pct[n]}%'] for n in nets]
     nrows.append(['<b>All</b>', f'<b>{tot / 1000:.2f}</b>', f'<b>{sb / 1000:.2f}</b>', f'<b>{few / 1000:.2f}</b>', f'<b>{rb / 1000:.2f}</b>', f'<b>{rb_pct}%</b>'])
     S.append(finding('headline', 2, 'Is it real?', 'About a quarter of agent payment money looks like real buying', f'{rb_pct}%',
         f'of {fig(M(tot))} paid through x402 and MPP from January to November 2026 passed our test for real buying.',
-        [f'<b>The test:</b> a seller has at least three buyers that month, and none of them had been given money by the seller’s side.',
+        [f'<b>The test:</b> count only buyers the seller didn’t fund, and only sellers with at least three of them that month.',
          '<b>It can’t prove intent.</b> A real customer the seller once paid counts against it; a well-hidden loop counts as real. So treat the number as an estimate.',
-         '<b>TRM Labs</b>, a blockchain analytics firm, found 49% with a looser test (May 2025 to September 2026). Ours is stricter: any money from the seller’s side rules a buyer out.'],
+         '<b>TRM Labs</b>, a blockchain analytics firm, found 49% with a looser test (May 2025 to September 2026). Ours is stricter: any money from the seller or a wallet it had paid rules a buyer out.'],
         f'''<table class="measures" style="margin-top:32px"><caption>Counts of agent payment money, US$ millions. Each measures something different.</caption>
 <tbody>{m_others}<tr class="grp"><th colspan="2" scope="rowgroup">Enterprise Onchain</th></tr>{m_eo}</tbody></table>''' +
-        dtable('By network, January to November 2026, US$ millions', ['Network', 'Paid', 'From the seller’s side', 'Too few buyers', 'Looks like real buying', 'Share'], nrows),
+        dtable('By network, January to November 2026, US$ millions', ['Network', 'Paid', 'In a loop', 'Too few buyers', 'Looks like real buying', 'Share'], nrows),
         note('In March, a16z showed a widely reported $24M month of x402 shrinking to $1.6M once fake trading was filtered out.') +
         note('In October, Coinbase’s finance chief said payments are “not yet material” to its results.') +
         note(f'Sources: <a href="{REPPEL_SRC}">Erik Reppel at Ai4</a>, October 30, 2026; <a href="{TRM_SRC}">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026.')))
@@ -309,11 +309,11 @@ def build():
     to_m = lambda xs: [x / 1000 for x in xs]
     ser = [(to_m(v), c, md) for v, c, md in ser]
     lab1 = 'Agent payment money each month by what it did, x402 on Base and Solana plus MPP on Tempo, January to November 2026'
-    t1 = dtable('All three networks, US$ thousands', ['Month', 'Paid', 'Looks like real buying', 'Anonymous seller', 'Too few buyers', 'From the seller’s side', 'Seller’s side %'],
+    t1 = dtable('All three networks, US$ thousands', ['Month', 'Paid', 'Looks like real buying', 'Anonymous seller', 'Too few buyers', 'In a loop', 'Loop %'],
                 [[m, f'{a_:,.0f}', f'{b_:,.0f}', f'{c_:,.0f}', f'{d_:,.0f}', f'{f_:,.0f}', f'{f_ / a_ * 100:.0f}%'] for m, a_, b_, c_, d_, f_ in zip(RC_M, TOT, rb_ex, ANON, FEW, SB)])
     li = lambda col_, g, txt: f'<span class="li"><span style="color:{col_}">{g}</span> {txt}</span>'
     legend = ('<p class="small legend">' + li(C['ledger'], '■', 'Looks like real buying') + li(C['ledger'], '□', 'One anonymous seller')
-              + li(C['pencil'], '■', 'Too few buyers') + li(C['correction'], '■', 'From the seller’s side') + '</p>')
+              + li(C['pencil'], '■', 'Too few buyers') + li(C['correction'], '■', 'In a loop') + '</p>')
     sb_h1 = round(100 * sum(SB[:8]) / sum(TOT[:8])); sb_q4 = round(100 * sum(SB[8:]) / sum(TOT[8:]))
     assert (sb_h1, sb_q4) == (71, 32), (sb_h1, sb_q4)
     # November, line by line, US$ thousands (largest-remainder rounding so the column adds up exactly)
@@ -325,7 +325,7 @@ def build():
     nv = [round(nov[0])] + fl
     assert nv[0] - nv[1] - nv[2] - nv[3] == nv[4], nv
     recon = [("Paid through x402 and MPP", nv[0], "claimed", "Base, Solana and Tempo, November 2026."),
-             ("From the seller’s side", -nv[1], "less", "The buyer had been given money by the seller, or a wallet it pays."),
+             ("In a loop", -nv[1], "less", "The buyer’s money came from the seller, or a wallet it had paid."),
              ("Too few buyers", -nv[2], "less", "Sellers with fewer than three buyers all month."),
              ("One anonymous seller", -nv[3], "set", "Passes the test. Unknown seller, so counted separately."),
              ("Looks like real buying", nv[4], "verified", f"Every other seller with three or more buyers.")]
@@ -338,12 +338,12 @@ def build():
             labtxt = prefix + (lab[0].lower() + lab[1:] if prefix else lab)
             out.append(f'<tr class="{cls}"><td class="lbl">{e(labtxt)}<small class="why">{e(why)}</small></td><td class="amt">{amt}</td></tr>')
         return ''.join(out)
-    S.append(finding('sent-back', 3, 'Is it real?', 'Most of the money came from the seller’s own side', f'{sb_pct}%',
+    S.append(finding('sent-back', 3, 'Is it real?', 'Most of the money went round in a loop', f'{sb_pct}%',
         f'of the money was paid by buyers who had been given money by the seller, or by a wallet the seller pays.',
         [f'<b>{sb_h1}%</b> from January to August. <b>{sb_q4}%</b> from September to November: the loops are shrinking.',
          '<b>Likely reasons:</b> tests, free credits, or chasing token rewards that pay for activity.',
          '<b>Real buying</b> outside the one anonymous seller ran at $110K to $540K a month, April aside, with no clear trend.'],
-        chart('Money from the seller’s side shrank after August', 'Agent payment money each month, US$ millions, all three networks',
+        chart('Loop money shrank after August', 'Agent payment money each month, US$ millions, all three networks',
               columns(RC_M, ser, 620, 260, lab1, 2.5, [0, 0.5, 1, 1.5, 2, 2.5], lambda v: '$0' if v == 0 else f'${v:g}M', short=RC_SHORT),
               columns(RC_M, ser, 350, 200, lab1, 2.5, [0, 1, 2], lambda v: f'{v:g}', short=RC_SHORT),
               'Source: Enterprise Onchain analysis of x402 on Base and Solana and MPP on Tempo, as of ' + AS_OF + '. In April, three sellers took $810K of the real buying.', t1).replace('</div><svg', '</div>' + legend + '<svg', 1) +
@@ -433,13 +433,13 @@ def build():
     S.append(finding('mpp', 8, 'Other systems', 'MPP, the newer system, is still tiny', f'${mp[-1][2]:.1f}K',
         'of MPP payments on Tempo looked like real buying in November. MPP is Stripe and Tempo’s system for agent payments; Tempo is a blockchain.',
         [f'<b>${lo:.0f}K to ${hi:.0f}K</b> a month of real buying since March.',
-         f'<b>{mpp_sb}%</b> of MPP money came from the seller’s side, most of it one scheme from April to August: one wallet funded 194,000 wallets to pay one seller, who sent the money back.',
+         f'<b>{mpp_sb}%</b> of MPP money went round in a loop, most of it one scheme from April to August: one wallet funded 194,000 wallets to pay one seller, who sent the money back.',
          '<b>MPP payments made by card</b> never touch a blockchain, so only Stripe can count them.'],
         chart('Take out one circular scheme and MPP is a few thousand dollars a month', 'MPP payments on Tempo, US$ thousands a month',
               columns(mppm, mpp_ser, 620, 240, lab9, 140, [0, 35, 70, 105, 140], lambda v: '$0' if v == 0 else f'${v}K', short=ms),
               columns(mppm, mpp_ser, 350, 190, lab9, 140, [0, 70, 140], lambda v: f'{v}', short=ms),
-              f'<span style="color:{C["ledger"]}">■</span> Looks like real buying &nbsp; <span style="color:{C["pencil"]}">■</span> Too few buyers &nbsp; <span style="color:{C["correction"]}">■</span> From the seller’s side. Source: Enterprise Onchain analysis of Tempo payments tagged as MPP.',
-              dtable('MPP on Tempo, US$ thousands', ['Month', 'Paid', 'Looks like real buying', 'Too few buyers', 'From the seller’s side'], [[m, f'{r[0]:.1f}', f'{r[2]:.1f}', f'{r[3]:.1f}', f'{r[1]:.1f}'] for m, r in zip(mppm, mp)])),
+              f'<span style="color:{C["ledger"]}">■</span> Looks like real buying &nbsp; <span style="color:{C["pencil"]}">■</span> Too few buyers &nbsp; <span style="color:{C["correction"]}">■</span> In a loop. Source: Enterprise Onchain analysis of Tempo payments tagged as MPP.',
+              dtable('MPP on Tempo, US$ thousands', ['Month', 'Paid', 'Looks like real buying', 'Too few buyers', 'In a loop'], [[m, f'{r[0]:.1f}', f'{r[2]:.1f}', f'{r[3]:.1f}', f'{r[1]:.1f}'] for m, r in zip(mppm, mp)])),
         ))
 
     # 9 Gas
@@ -516,9 +516,9 @@ def build():
 <dt>x402 on Base</dt><dd>USDC payments sent by the 129 payment-company addresses in x402scan’s public list ({AS_OF}), leaving out wallets paying themselves.</dd>
 <dt>x402 on Solana</dt><dd>USDC payments whose fee was paid by one of the list’s 27 Solana payment companies.</dd>
 <dt>MPP on Tempo</dt><dd>Payments on Tempo tagged as MPP charges.</dd>
-<dt>From the seller’s side</dt><dd>For each seller earning $500 or more in a month, we map the wallets its money goes to, up to three steps (only links that moved $1,000 or more, counting transfers of $100+, and skipping exchanges, bridges and wallets with 2,000+ such links). A buyer that got any money (1 cent or more) from that group is flagged.</dd>
+<dt>In a loop</dt><dd>For each seller earning $500 or more in a month, we map the wallets its money goes to, up to three steps (only links that moved $1,000 or more, counting transfers of $100+, and skipping exchanges, bridges and wallets with 2,000+ such links). A buyer that got any money (1 cent or more) from that group is flagged.</dd>
 <dt>Looks like real buying</dt><dd>Unflagged payments to sellers with three or more unflagged buyers that month. TRM Labs uses ten.</dd>
-<dt>What it can’t tell</dt><dd>Who the buyer is, or whether it is an AI agent. A real customer the seller once paid counts as from the seller’s side; a loop routed through more steps or an exchange is missed.</dd>
+<dt>What it can’t tell</dt><dd>Who the buyer is, or whether it is an AI agent. A real customer the seller once paid counts as a loop; a loop routed through more steps or an exchange is missed.</dd>
 <dt>Other blockchains</dt><dd>Payments using USDC’s sign-to-pay feature (EIP-3009), under $1 only.</dd>
 <dt>Weekends</dt><dd>All November 2026 x402 payments under $1 against all other Base USDC transfers of $10 to $10,000.</dd>
 </dl>

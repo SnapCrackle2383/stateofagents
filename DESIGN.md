@@ -78,7 +78,7 @@ A working-paper grid: a narrow reference margin, a main column and a notes margi
 
 ```
 Paid through x402 and MPP      $2,276K
-  less: from the seller's side   −524
+  less: in a loop   −524
   less: …                         …
 Looks like real buying          $159K    (ledger green, 600, double rule above and below)
 ```
@@ -95,7 +95,7 @@ Looks like real buying          $159K    (ledger green, 600, double rule above a
 - No chart titles inside the SVG. No legends when direct labels fit; label lines at their end, bars at their end.
 - Axes: a graphite baseline only; value gridlines in `--rule` at most 4; tick labels grotesk 13px `--graphite-2`.
 - Bars: square ends, 2px paper gap between stacked segments. Lines: 2px.
-- Color by meaning: ledger for what looks like real buying, correction for money from the seller's side or what was removed, pencil for everything else.
+- Color by meaning: ledger for what looks like real buying, correction for money that went round in a loop or what was removed, pencil for everything else.
 - Every chart is followed by its source line and a `<details>` table with the same numbers.
 
 ## 7. Components
