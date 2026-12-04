@@ -259,7 +259,7 @@ def build():
            ("purchases", "Buyers pay for computing and games, a cent at a time.", "$124K"),
            ("trust", "Payments are getting smaller, not bigger.", "95%+"),
            ("chains", "Base carries most of the money, paid in USDC.", "83%"),
-           ("mpp", "MPP, the newer system, is still tiny.", "$8.1K"),
+           ("mpp", "MPP, the newer system, is still early.", "$8.1K"),
            ("gas", "Payment companies pay the network fees.", "$246K"),
            ("weekends", "Agent payments don’t take weekends off.", "99%"),
            ("retention", "Most new sellers don’t last.", "23%"),
@@ -311,7 +311,6 @@ def build():
 <p class="source">Sources: <a href="{REPPEL_SRC}">Erik Reppel at Ai4</a>, October 30, 2026; <a href="{TRM_SRC}">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026.</p>''' +
         dtable('By network, January to November 2026, US$ millions', ['Network', 'Paid', 'In a loop', 'Too few buyers', 'Looks like real buying', 'Share'], nrows),
         note('In March, a16z showed a widely reported $24M month of x402 shrinking to $1.6M once fake trading was filtered out.') +
-        note('In October, Coinbase’s finance chief said payments are “not yet material” to its results.') +
         note(f'Sources: <a href="{REPPEL_SRC}">Erik Reppel at Ai4</a>, October 30, 2026; <a href="{TRM_SRC}">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026.')))
 
     # 3 Sent back
@@ -441,12 +440,12 @@ def build():
     mpp_sb = round(100 * sum(r[1] for r in mp) / sum(r[0] for r in mp))
     assert mpp_sb == 85, mpp_sb
     lo, hi = min(r[2] for r in mp), max(r[2] for r in mp)
-    S.append(finding('mpp', 8, 'Other systems', 'MPP, the newer system, is still tiny', f'${mp[-1][2]:.1f}K',
+    S.append(finding('mpp', 8, 'Other systems', 'MPP, the newer system, is still early', f'${mp[-1][2]:.1f}K',
         'of MPP payments on Tempo looked like real buying in November. MPP is Stripe and Tempo’s system for agent payments.',
         [f'<b>${lo:.0f}K to ${hi:.0f}K</b> a month of real buying since March.',
-         f'<b>{mpp_sb}%</b> of MPP money went round in a loop, most of it one scheme from April to August: one wallet funded 194,000 wallets to pay one seller, who sent the money back.',
+         f'<b>{mpp_sb}%</b> of MPP money went round in a loop, most of it from April to August, when one wallet funded 194,000 wallets that paid one seller, who sent the money back. New networks often see this from tests and launch incentives.',
          '<b>MPP payments made by card</b> never touch a blockchain, so only Stripe can count them.'],
-        chart('Take out one circular scheme and MPP is a few thousand dollars a month', 'MPP payments on Tempo, US$ thousands a month',
+        chart('Outside one large loop, MPP is a few thousand dollars a month', 'MPP payments on Tempo, US$ thousands a month',
               columns(mppm, mpp_ser, 620, 240, lab9, 140, [0, 35, 70, 105, 140], lambda v: '$0' if v == 0 else f'${v}K', short=ms),
               columns(mppm, mpp_ser, 350, 190, lab9, 140, [0, 70, 140], lambda v: f'{v}', short=ms),
               f'<span style="color:{C["ledger"]}">■</span> Looks like real buying &nbsp; <span style="color:{C["pencil"]}">■</span> Too few buyers &nbsp; <span style="color:{C["correction"]}">■</span> In a loop. Source: Enterprise Onchain analysis of Tempo payments tagged as MPP.',
@@ -460,7 +459,7 @@ def build():
     S.append(finding('gas', 9, 'Fees', 'Payment companies pay the network fees', '$246K',
         'in network fees on Base since October 2025, for 142 million payments. Buyers paid nothing.',
         ['<b>8.5%:</b> the network fee on a 2-cent payment. The payment company pays it, not the buyer.',
-         '<b>The market runs on this subsidy.</b> Fine for starting a network, not for running one.',
+         '<b>Normal for a new network.</b> Payment companies cover fees to win sellers; the test is whether buyers stay when that ends.',
          '<b>The company paying the most fees keeps changing:</b> Coinbase, Virtuals, Meridian, PayAI, FluxA.'],
         chart('A $102K month, then a steady subsidy', 'Network fees paid by x402 payment companies on Base, US$ thousands a month',
               columns(gm, [([g[1] for g in GAS], C['graphite'], 'fill')], 620, 240, lab7, 110, [0, 25, 50, 75, 100], lambda v: f'${v}K', short=gs),
