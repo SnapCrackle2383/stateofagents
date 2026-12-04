@@ -303,10 +303,10 @@ def build():
     nrows = [[n, f'{sum(col(n, 0)) / 1000:.2f}', f'{sum(col(n, 1)) / 1000:.2f}', f'{sum(col(n, 3)) / 1000:.2f}', f'{sum(col(n, 2)) / 1000:.2f}', f'{net_pct[n]}%'] for n in nets]
     nrows.append(['<b>All</b>', f'<b>{tot / 1000:.2f}</b>', f'<b>{sb / 1000:.2f}</b>', f'<b>{few / 1000:.2f}</b>', f'<b>{rb / 1000:.2f}</b>', f'<b>{rb_pct}%</b>'])
     S.append(finding('headline', 2, 'Is it real?', 'About a quarter of agent payment money looks like real buying', f'{rb_pct}%',
-        f'of {fig(M(tot))} paid through x402 and MPP from January to November 2026 passed our test for real buying.',
-        [f'<b>The test:</b> count only buyers the seller didn’t fund, and only sellers with at least three of them that month.',
+        f'of {fig(M(tot))} paid through x402 and MPP from January to November 2026 looks like real buying under our rule.',
+        [f'<b>The rule:</b> count only buyers the seller didn’t fund, and only sellers with at least three of them that month.',
          '<b>It can’t prove intent.</b> A real customer the seller once paid counts against it; a well-hidden loop counts as real. So treat the number as an estimate.',
-         '<b>TRM Labs</b>, a blockchain analytics firm, found 49% with a looser test (May 2025 to September 2026). Ours is stricter: any money from the seller or a wallet it had paid rules a buyer out.'],
+         '<b>TRM Labs</b>, a blockchain analytics firm, found 49% with a looser filter (May 2025 to September 2026). Ours is stricter: any money from the seller or a wallet it had paid rules a buyer out.'],
         f'''<table class="measures" style="margin-top:32px"><caption>Counts of agent payment money, US$ millions. Each measures something different.</caption>
 <tbody>{m_others}<tr class="grp"><th colspan="2" scope="rowgroup">Enterprise Onchain</th></tr>{m_eo}</tbody></table>
 <p class="source">Sources: <a href="{REPPEL_SRC}">Erik Reppel at Ai4</a>, October 30, 2026; <a href="{TRM_SRC}">TRM Labs</a>, September 9, 2026; <a href="https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/">a16z</a>, March 11, 2026.</p>''' +
@@ -338,7 +338,7 @@ def build():
     recon = [("Paid through x402 and MPP", nv[0], "claimed", "Base, Solana and Tempo, November 2026."),
              ("In a loop", -nv[1], "less", "The buyer’s money came from the seller, or a wallet it had paid."),
              ("Too few buyers", -nv[2], "less", "Sellers with fewer than three buyers all month."),
-             ("One anonymous seller", -nv[3], "set", "Passes the test. Unknown seller, so counted separately."),
+             ("One anonymous seller", -nv[3], "set", "Meets the rule. Unknown seller, so counted separately."),
              ("Looks like real buying", nv[4], "verified", f"Every other seller with three or more buyers.")]
     def krows(rows):
         out = []
@@ -365,11 +365,11 @@ def build():
     nov_rb = RB[-1]
     anon_share = round(100 * ANON[-1] / nov_rb)
     assert anon_share == 88, anon_share
-    conc = [("One anonymous seller", anon_share, C['ledger'], 'outline'), (f"Every other seller that passed the test", 100 - anon_share, C['ledger'], 'fill')]
+    conc = [("One anonymous seller", anon_share, C['ledger'], 'outline'), (f"Every other seller with real buying", 100 - anon_share, C['ledger'], 'fill')]
     lab3 = 'Share of November real buying, x402 and MPP, by seller'
     S.append(finding('concentration', 4, 'Who gets paid', 'One seller took almost all of November’s real buying', f'{anon_share}%',
         f'of November’s real buying on all three networks went to one anonymous seller on Base: {fig(M(ANON[-1]))} from 400+ buyers.',
-        [f'<b>{NOV_REAL_SELLERS:,}</b> of the {NOV_SELLERS:,} sellers paid through x402 on Base passed the test in November. <b>{NOV_REAL_SELLERS_100}</b> of them took in $100 or more.',
+        [f'<b>{NOV_REAL_SELLERS:,}</b> of the {NOV_SELLERS:,} sellers paid through x402 on Base met the rule in November. <b>{NOV_REAL_SELLERS_100}</b> of them took in $100 or more.',
          f'<b>{NOV_MEDIAN_SELLER * 100:.0f} cents:</b> what the typical seller on Base took in all November.',
          '<b>We don’t know who the seller is</b> or what it sells. It first got paid on October 27.'],
         chart('One seller, then everyone else', 'Share of November real buying, x402 on Base and Solana plus MPP on Tempo',
@@ -418,10 +418,10 @@ def build():
     leg7 = '<p class="small legend">' + li(C['ledger'], '■', 'Base') + li(C['pencil'], '■', 'Solana') + '</p>'
     S.append(finding('chains', 7, 'Where', 'Base carries most of the money, paid in USDC', f'{base_rb}%',
         f'of the real buying from January to November went through Base ({base_rb_ex}% leaving out the anonymous seller). Solana had {fig(f"${rb_net["x402 on Solana"]:,.0f}K")}, Tempo {fig(f"${rb_net["MPP on Tempo"]:,.0f}K")}.',
-        ['<b>Solana led in December 2025</b>, then dropped back. A quarter of its money passed the test this year, about the same as Base.',
+        ['<b>Solana led in December 2025</b>, then dropped back. A quarter of its money looked like real buying this year, about the same as Base.',
          f'<b>{USDC_SHARE}%</b> of x402 money is paid in USDC (Circle, Q2 2026). With USDC the payment company can pay the network fee, so agents need only dollars.',
          '<b>Bots inflate payment counts</b> on every chain.'],
-        chart('Base is back on top after Solana’s peak in December 2025', 'x402 money each month through known payment companies, US$ millions, before our test',
+        chart('Base is back on top after Solana’s peak in December 2025', 'x402 money each month through known payment companies, US$ millions, before our rule is applied',
               columns(CH_M, sers, 620, 240, lab7c, 10, [0, 2, 4, 6, 8, 10], lambda v: f'${v}M', short=CH_SHORT),
               columns(CH_M, sers, 350, 190, lab7c, 10, [0, 5, 10], lambda v: f'{v}', xlab_every=2, short=CH_SHORT),
               f'Sources: Enterprise Onchain analysis of the public list of x402 payment companies (129 on Base, 27 on Solana); <a href="{USDC_SRC}">Circle</a>, Q2 2026 results.',
@@ -460,7 +460,7 @@ def build():
     S.append(finding('gas', 9, 'Fees', 'Payment companies pay the network fees', '$246K',
         'in network fees on Base since October 2025, for 142 million payments. Buyers paid nothing.',
         ['<b>8.5%:</b> the network fee on a 2-cent payment. The payment company pays it, not the buyer.',
-         '<b>Normal for a new network.</b> Payment companies cover fees to win sellers; the test is whether buyers stay when that ends.',
+         '<b>Normal for a new network.</b> Payment companies cover fees to win sellers; the question is whether buyers stay when that ends.',
          '<b>The company paying the most fees keeps changing:</b> Coinbase, Virtuals, Meridian, PayAI, FluxA.'],
         chart('A $102K month, then a steady subsidy', 'Network fees paid by x402 payment companies on Base, US$ thousands a month',
               columns(gm, [([g[1] for g in GAS], C['graphite'], 'fill')], 620, 240, lab7, 110, [0, 25, 50, 75, 100], lambda v: f'${v}K', short=gs),
@@ -482,28 +482,28 @@ def build():
               'Source: <a href="https://dune.com/queries/9233350">Dune query 9233350</a>, November 2026 (9 weekend days, 21 weekdays).',
               dtable('November 2026', ['Flow', 'Volume', 'Weekend vs weekday'], [[a, n_, f'{v}%'] for a, n_, v in WEEKEND]))))
 
-    # 11 Retention (new sellers, same test)
-    lab10 = 'Share of new x402 sellers on Base still passing the test three months later, by the month they started'
+    # 11 Retention (new sellers, same rule)
+    lab10 = 'Share of new x402 sellers on Base still with real buyers three months later, by the month they started'
     rs = [m[0] for m in NS_M]
     m1_lo, m1_hi = min(NS_M1), max(NS_M1)
     S.append(finding('retention', 11, 'Sellers', 'Most new sellers don’t last', f'{NS_M3[-1]:.0f}%',
-        f'of sellers that first passed our test in August 2026 still passed it three months later. January starters: {NS_M3[0]:.0f}%.',
+        f'of new sellers with real buyers in August 2026 still had them three months later. January starters: {NS_M3[0]:.0f}%.',
         [f'<b>{round(m1_lo)}% to {round(m1_hi)}%</b> make it past their first month.',
          f'<b>No improvement this year:</b> between {min(NS_M3):.0f}% and {max(NS_M3):.0f}% of each month’s starters were still there three months on.',
-         f'<b>{sum(NS_N):,}</b> sellers passed the test for the first time between January and August.'],
-        chart('About one new seller in five lasts three months', 'Share of new sellers still passing the test three months after they started, %',
+         f'<b>{sum(NS_N):,}</b> sellers had real buyers for the first time between January and August.'],
+        chart('About one new seller in five lasts three months', 'Share of new sellers still with real buyers three months after they started, %',
               line(NS_M, NS_M3, 620, 240, lab10, 40, [0, 10, 20, 30, 40], lambda v: f'{v}%', C['ledger'], lambda v: f'{v:.0f}%', lambda v: f'{v:.0f}%', short=rs),
               line(NS_M, NS_M3, 350, 190, lab10, 40, [0, 20, 40], lambda v: f'{v}%', C['ledger'], lambda v: f'{v:.0f}%', lambda v: f'{v:.0f}%', short=rs, xlab_every=2),
               'Source: Enterprise Onchain analysis of x402 on Base. January starters include sellers that were already active in 2025.',
               dtable('New sellers on Base', ['Started', 'New sellers', 'Still there 1 month later', 'Still there 3 months later'], [[m, n_, f'{a_:.0f}%', f'{b_:.0f}%'] for m, n_, a_, b_ in zip(NS_M, NS_N, NS_M1, NS_M3)])),
-        note('With a looser test that counts every active seller, survival seems to climb from 7.5% in late 2025 to 39% in August. Counting only new sellers with the stricter test, there is no rise.')))
+        note('With a looser filter that counts every active seller, survival seems to climb from 7.5% in late 2025 to 39% in August. Counting only new sellers with the stricter rule, there is no rise.')))
 
     # 12 Back office
     S.append(finding('back-office', 12, 'Next', 'Back offices are the likeliest next step, within rules a person sets', '$4T',
         'sits in banks’ foreign accounts to fund cross-border payments, by Capgemini’s estimate (it does not publish its method). That is the most agents could manage here.',
         ['<b>55%</b> of 1,110 large companies say matching payments to their records runs late (Capgemini).',
          '<b>90%</b> of 90,000 agent spending recommendations at Ramp were accepted by a person (Ramp).',
-         '<b>The first bank test</b> came from Hyundai Card and JPMorgan in November. Details below.'],
+         '<b>The first bank pilot</b> came from Hyundai Card and JPMorgan in November. Details below.'],
         '''<aside class="case" aria-labelledby="case-h">
 <p class="case-k">Case study</p>
 <h3 id="case-h">Hyundai Card and JPMorgan let an AI agent top up a euro account</h3>
@@ -515,7 +515,7 @@ def build():
 <li><b>The bank’s agent checks it.</b> Kinexys’ own agent confirms who the Hyundai agent is, what it may do, and whether the order fits the mandate.</li>
 <li><b>Execute, escalate or refuse.</b> Orders inside the limits go through; anything outside goes to a person or is refused. This one went through as a simulated trade, with every step logged for audit.</li>
 </ol>
-<p class="case-why"><b>Why it matters:</b> the first big-bank agent test is about moving a company’s cash, not shopping, and the limits set by people are the product. A second phase, with several agents negotiating, is planned for the first half of 2027.</p>
+<p class="case-why"><b>Why it matters:</b> the first big-bank agent pilot is about moving a company’s cash, not shopping, and the limits set by people are the product. A second phase, with several agents negotiating, is planned for the first half of 2027.</p>
 <blockquote cite="https://www.jpmorgan.com/payments/newsroom/hyundai-card-kinexys-agentic-payments"><p>Agentic commerce will not scale on autonomy alone.</p><footer>Wee Kee Toh, global head of Kinexys Insights, J.P. Morgan</footer></blockquote>
 <p class="source">Sources: <a href="https://www.jpmorgan.com/payments/newsroom/hyundai-card-kinexys-agentic-payments">J.P. Morgan</a>, November 18, 2026; <a href="https://thepaypers.com/payments/news/hyundai-card-and-kinexys-test-ai-agents-for-fx-and-fund-transfers">The Paypers</a>; <a href="https://cryptobriefing.com/hyundai-card-ai-agent-kinexys-test/">Crypto Briefing</a> (2027 phase).</p>
 </aside>''',
@@ -523,7 +523,7 @@ def build():
         note('Kinexys’ own head of insights says agent shopping “will not scale on autonomy alone.”')))
 
     # Predictions
-    pr = [("By December 2027, more than 3,000 buyers a month spend $10 or more on agent services on blockchains in a way that passes our test, and more than 90% of payments are still under 10 cents.", "Medium", f"Buyers spending $10+ a month. About {round(NOV_BUYERS_10, -2):,} today."),
+    pr = [("By December 2027, more than 3,000 buyers a month spend $10 or more on agent services on blockchains in a way that counts as real buying under our rule, and more than 90% of payments are still under 10 cents.", "Medium", f"Buyers spending $10+ a month. About {round(NOV_BUYERS_10, -2):,} today."),
           ("Through 2027, agents in banks and finance teams mostly match payments, manage cash and prepare payments within rules a person approves, before they move real money on their own.", "High", "Bank announcements, and whether the agent pays without a person."),
           ("The first bank to move real money through an agent does it through a card network’s agent program or its own digital-dollar system, with stablecoins behind the scenes.", "Lower", "The payment system named in the first bank announcement.")]
     prow = ''.join(f'<tr><td>{e(a)}</td><td class="c">{b}</td><td class="t">{e(c)}</td></tr>' for a, b, c in pr)
@@ -536,7 +536,7 @@ def build():
     # Method
     dl = ''.join(f'<li><a href="https://dune.com/queries/{q}">{e(n_)}</a> <span class="small">{q}</span></li>' for n_, q in DUNE)
     S.append(section('method', '', 'Method', 'How this was measured',
-        f'''<p class="figure-line" style="max-width:60ch">In short: we took every payment through x402 on Base and Solana and through MPP on Tempo, January to November 2026, and applied one test to all of them.</p>
+        f'''<p class="figure-line" style="max-width:60ch">In short: we took every payment through x402 on Base and Solana and through MPP on Tempo, January to November 2026, and applied one rule to all of them.</p>
 <dl class="method">
 <dt>x402 on Base</dt><dd>USDC payments sent by the 129 payment-company addresses in x402scan’s public list ({AS_OF}), leaving out wallets paying themselves.</dd>
 <dt>x402 on Solana</dt><dd>USDC payments whose fee was paid by one of the list’s 27 Solana payment companies.</dd>
@@ -548,7 +548,7 @@ def build():
 <dt>Weekends</dt><dd>All November 2026 x402 payments under $1 against all other Base USDC transfers of $10 to $10,000.</dd>
 </dl>
 <p class="meta">Cite as: Smith, J. (2026). State of Agents 2026. Enterprise Onchain. https://www.enterpriseonchain.com/state-of-agents</p>
-<p style="margin-top:32px">If you run one of the anonymous sellers, or you are a bank testing agent spending, I would like to hear from you. <a href="https://www.enterpriseonchain.com/subscribe">Subscribe to Enterprise Onchain</a> or read the <a href="https://www.enterpriseonchain.com/p/state-of-agents-2026">full report</a>.</p>''',
+<p style="margin-top:32px">If you run one of the anonymous sellers, or you are a bank piloting agent spending, I would like to hear from you. <a href="https://www.enterpriseonchain.com/subscribe">Subscribe to Enterprise Onchain</a> or read the <a href="https://www.enterpriseonchain.com/p/state-of-agents-2026">full report</a>.</p>''',
         note('One question the chain cannot answer: who the anonymous sellers are.')))
 
     S.append(section('dune', '', 'Data', 'Enterprise Onchain on Dune',
